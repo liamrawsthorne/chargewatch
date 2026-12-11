@@ -1,0 +1,6488 @@
+{
+ "about": "ChargePlace Scotland's published monthly uptime and charger counts by council area. Uptime is weighted by chargers. Built by tools/backfill_official.py.",
+ "built": "2026-12-11",
+ "months": [
+  {
+   "month": "2022-10",
+   "uptime": 97.09,
+   "uptime_published": 96.8,
+   "chargers": 2318,
+   "repeats_previous": null,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.08,
+     "chargers": 63
+    },
+    "Aberdeenshire": {
+     "uptime": 96.58,
+     "chargers": 87
+    },
+    "Angus": {
+     "uptime": 97.92,
+     "chargers": 62
+    },
+    "Argyll and Bute": {
+     "uptime": 98.35,
+     "chargers": 61
+    },
+    "Clackmannanshire": {
+     "uptime": 97.12,
+     "chargers": 29
+    },
+    "Dumfries and Galloway": {
+     "uptime": 96.65,
+     "chargers": 130
+    },
+    "Dundee": {
+     "uptime": 97.4,
+     "chargers": 100
+    },
+    "East Ayrshire": {
+     "uptime": 97.2,
+     "chargers": 67
+    },
+    "East Dunbartonshire": {
+     "uptime": 97.72,
+     "chargers": 19
+    },
+    "East Lothian": {
+     "uptime": 97.9,
+     "chargers": 110
+    },
+    "East Renfrewshire": {
+     "uptime": 96.5,
+     "chargers": 12
+    },
+    "Edinburgh": {
+     "uptime": 96.46,
+     "chargers": 146
+    },
+    "Falkirk": {
+     "uptime": 98.36,
+     "chargers": 63
+    },
+    "Fife": {
+     "uptime": 96.72,
+     "chargers": 98
+    },
+    "Glasgow": {
+     "uptime": 96.78,
+     "chargers": 181
+    },
+    "Highland": {
+     "uptime": 97.06,
+     "chargers": 165
+    },
+    "Inverclyde": {
+     "uptime": 97.48,
+     "chargers": 25
+    },
+    "Midlothian": {
+     "uptime": 99.28,
+     "chargers": 39
+    },
+    "Moray": {
+     "uptime": 96.39,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 99.22,
+     "chargers": 36
+    },
+    "North Ayrshire": {
+     "uptime": 97.8,
+     "chargers": 45
+    },
+    "North Lanarkshire": {
+     "uptime": 96.68,
+     "chargers": 122
+    },
+    "Orkney": {
+     "uptime": 97.71,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 96.48,
+     "chargers": 68
+    },
+    "Renfrewshire": {
+     "uptime": 94.08,
+     "chargers": 74
+    },
+    "Scottish Borders": {
+     "uptime": 98.55,
+     "chargers": 48
+    },
+    "Shetland": {
+     "uptime": 98.27,
+     "chargers": 26
+    },
+    "South Ayrshire": {
+     "uptime": 97.46,
+     "chargers": 40
+    },
+    "South Lanarkshire": {
+     "uptime": 96.86,
+     "chargers": 138
+    },
+    "Stirling": {
+     "uptime": 96.57,
+     "chargers": 115
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.73,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 97.7,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/october-charge-point-performance-summary/"
+  },
+  {
+   "month": "2022-11",
+   "uptime": 96.52,
+   "uptime_published": 96.51,
+   "chargers": 2357,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.21,
+     "chargers": 66
+    },
+    "Aberdeenshire": {
+     "uptime": 96.49,
+     "chargers": 89
+    },
+    "Angus": {
+     "uptime": 98.07,
+     "chargers": 62
+    },
+    "Argyll and Bute": {
+     "uptime": 99.25,
+     "chargers": 61
+    },
+    "Clackmannanshire": {
+     "uptime": 95.69,
+     "chargers": 29
+    },
+    "Dumfries and Galloway": {
+     "uptime": 97.47,
+     "chargers": 138
+    },
+    "Dundee": {
+     "uptime": 95.37,
+     "chargers": 102
+    },
+    "East Ayrshire": {
+     "uptime": 94.75,
+     "chargers": 68
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.84,
+     "chargers": 19
+    },
+    "East Lothian": {
+     "uptime": 97.63,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 91.11,
+     "chargers": 13
+    },
+    "Edinburgh": {
+     "uptime": 97.03,
+     "chargers": 159
+    },
+    "Falkirk": {
+     "uptime": 97.31,
+     "chargers": 65
+    },
+    "Fife": {
+     "uptime": 98.03,
+     "chargers": 97
+    },
+    "Glasgow": {
+     "uptime": 94.09,
+     "chargers": 182
+    },
+    "Highland": {
+     "uptime": 97.86,
+     "chargers": 165
+    },
+    "Inverclyde": {
+     "uptime": 98.4,
+     "chargers": 25
+    },
+    "Midlothian": {
+     "uptime": 98.75,
+     "chargers": 32
+    },
+    "Moray": {
+     "uptime": 98.71,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 98.28,
+     "chargers": 39
+    },
+    "North Ayrshire": {
+     "uptime": 95.82,
+     "chargers": 46
+    },
+    "North Lanarkshire": {
+     "uptime": 92.77,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 99.13,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 95.54,
+     "chargers": 67
+    },
+    "Renfrewshire": {
+     "uptime": 95.4,
+     "chargers": 81
+    },
+    "Scottish Borders": {
+     "uptime": 96.2,
+     "chargers": 48
+    },
+    "Shetland": {
+     "uptime": 98.11,
+     "chargers": 26
+    },
+    "South Ayrshire": {
+     "uptime": 96.72,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 96.95,
+     "chargers": 138
+    },
+    "Stirling": {
+     "uptime": 95.62,
+     "chargers": 116
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.74,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 94.9,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/november-charge-point-performance-summary/"
+  },
+  {
+   "month": "2022-12",
+   "uptime": 96.13,
+   "uptime_published": 96.14,
+   "chargers": 2353,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.88,
+     "chargers": 67
+    },
+    "Aberdeenshire": {
+     "uptime": 97.56,
+     "chargers": 89
+    },
+    "Angus": {
+     "uptime": 97.25,
+     "chargers": 62
+    },
+    "Argyll and Bute": {
+     "uptime": 97.91,
+     "chargers": 56
+    },
+    "Clackmannanshire": {
+     "uptime": 94.89,
+     "chargers": 29
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.36,
+     "chargers": 138
+    },
+    "Dundee": {
+     "uptime": 95.63,
+     "chargers": 102
+    },
+    "East Ayrshire": {
+     "uptime": 93.14,
+     "chargers": 68
+    },
+    "East Dunbartonshire": {
+     "uptime": 94.24,
+     "chargers": 19
+    },
+    "East Lothian": {
+     "uptime": 97.01,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 86.1,
+     "chargers": 14
+    },
+    "Edinburgh": {
+     "uptime": 94.75,
+     "chargers": 159
+    },
+    "Falkirk": {
+     "uptime": 96.41,
+     "chargers": 65
+    },
+    "Fife": {
+     "uptime": 98.21,
+     "chargers": 97
+    },
+    "Glasgow": {
+     "uptime": 93.77,
+     "chargers": 181
+    },
+    "Highland": {
+     "uptime": 97.96,
+     "chargers": 166
+    },
+    "Inverclyde": {
+     "uptime": 99.47,
+     "chargers": 25
+    },
+    "Midlothian": {
+     "uptime": 99.82,
+     "chargers": 32
+    },
+    "Moray": {
+     "uptime": 99.04,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 97.8,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 97.28,
+     "chargers": 46
+    },
+    "North Lanarkshire": {
+     "uptime": 92.78,
+     "chargers": 126
+    },
+    "Orkney": {
+     "uptime": 99.5,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 95.98,
+     "chargers": 67
+    },
+    "Renfrewshire": {
+     "uptime": 94.96,
+     "chargers": 81
+    },
+    "Scottish Borders": {
+     "uptime": 95.9,
+     "chargers": 48
+    },
+    "Shetland": {
+     "uptime": 97.24,
+     "chargers": 27
+    },
+    "South Ayrshire": {
+     "uptime": 94.97,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 95.07,
+     "chargers": 138
+    },
+    "Stirling": {
+     "uptime": 95.78,
+     "chargers": 116
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.94,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 94.1,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/december-charge-point-performance-summary/"
+  },
+  {
+   "month": "2023-01",
+   "uptime": 96.49,
+   "uptime_published": 96.8,
+   "chargers": 2373,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.99,
+     "chargers": 67
+    },
+    "Aberdeenshire": {
+     "uptime": 97.97,
+     "chargers": 89
+    },
+    "Angus": {
+     "uptime": 97.33,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 97.01,
+     "chargers": 60
+    },
+    "Edinburgh": {
+     "uptime": 99.55,
+     "chargers": 159
+    },
+    "Clackmannanshire": {
+     "uptime": 96.54,
+     "chargers": 29
+    },
+    "Dumfries and Galloway": {
+     "uptime": 93.33,
+     "chargers": 137
+    },
+    "Dundee": {
+     "uptime": 98.94,
+     "chargers": 99
+    },
+    "East Ayrshire": {
+     "uptime": 95.69,
+     "chargers": 75
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.6,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 95.63,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 98.02,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 85.62,
+     "chargers": 66
+    },
+    "Fife": {
+     "uptime": 97.69,
+     "chargers": 97
+    },
+    "Glasgow": {
+     "uptime": 97.85,
+     "chargers": 189
+    },
+    "Highland": {
+     "uptime": 94.18,
+     "chargers": 166
+    },
+    "Inverclyde": {
+     "uptime": 98.21,
+     "chargers": 25
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 31
+    },
+    "Moray": {
+     "uptime": 98.86,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 98.31,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 95.96,
+     "chargers": 47
+    },
+    "North Lanarkshire": {
+     "uptime": 96.46,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.23,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 97.89,
+     "chargers": 67
+    },
+    "Renfrewshire": {
+     "uptime": 94.34,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 96.7,
+     "chargers": 48
+    },
+    "Shetland": {
+     "uptime": 96.45,
+     "chargers": 28
+    },
+    "South Ayrshire": {
+     "uptime": 95.78,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.18,
+     "chargers": 139
+    },
+    "Stirling": {
+     "uptime": 96.12,
+     "chargers": 116
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.28,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 93.74,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/january-charge-point-performance-summary/"
+  },
+  {
+   "month": "2023-02",
+   "uptime": 96.95,
+   "uptime_published": 96.7,
+   "chargers": 2421,
+   "repeats_previous": 0.47,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.99,
+     "chargers": 68
+    },
+    "Aberdeenshire": {
+     "uptime": 97.33,
+     "chargers": 91
+    },
+    "Angus": {
+     "uptime": 97.01,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 99.55,
+     "chargers": 62
+    },
+    "Edinburgh": {
+     "uptime": 96.54,
+     "chargers": 160
+    },
+    "Clackmannanshire": {
+     "uptime": 93.33,
+     "chargers": 30
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.94,
+     "chargers": 137
+    },
+    "Dundee": {
+     "uptime": 95.69,
+     "chargers": 100
+    },
+    "East Ayrshire": {
+     "uptime": 95.6,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.63,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.02,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 85.62,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.69,
+     "chargers": 68
+    },
+    "Fife": {
+     "uptime": 97.85,
+     "chargers": 96
+    },
+    "Glasgow": {
+     "uptime": 94.18,
+     "chargers": 188
+    },
+    "Highland": {
+     "uptime": 98.21,
+     "chargers": 169
+    },
+    "Inverclyde": {
+     "uptime": 98.89,
+     "chargers": 25
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 31
+    },
+    "Moray": {
+     "uptime": 98.86,
+     "chargers": 52
+    },
+    "Western Isles": {
+     "uptime": 98.31,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 95.96,
+     "chargers": 49
+    },
+    "North Lanarkshire": {
+     "uptime": 96.46,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.23,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 97.89,
+     "chargers": 73
+    },
+    "Renfrewshire": {
+     "uptime": 94.34,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 96.7,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 96.45,
+     "chargers": 28
+    },
+    "South Ayrshire": {
+     "uptime": 95.78,
+     "chargers": 40
+    },
+    "South Lanarkshire": {
+     "uptime": 97.18,
+     "chargers": 146
+    },
+    "Stirling": {
+     "uptime": 97.91,
+     "chargers": 118
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.28,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 93.74,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/february-charge-point-performance-summary/"
+  },
+  {
+   "month": "2023-03",
+   "uptime": 96.93,
+   "uptime_published": 97.0,
+   "chargers": 2407,
+   "repeats_previous": 1.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.99,
+     "chargers": 68
+    },
+    "Aberdeenshire": {
+     "uptime": 97.33,
+     "chargers": 94
+    },
+    "Angus": {
+     "uptime": 97.01,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 99.55,
+     "chargers": 62
+    },
+    "Edinburgh": {
+     "uptime": 96.54,
+     "chargers": 160
+    },
+    "Clackmannanshire": {
+     "uptime": 93.33,
+     "chargers": 30
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.94,
+     "chargers": 137
+    },
+    "Dundee": {
+     "uptime": 95.69,
+     "chargers": 100
+    },
+    "East Ayrshire": {
+     "uptime": 95.6,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.63,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.02,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 85.62,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.69,
+     "chargers": 70
+    },
+    "Fife": {
+     "uptime": 97.85,
+     "chargers": 95
+    },
+    "Glasgow": {
+     "uptime": 94.18,
+     "chargers": 193
+    },
+    "Highland": {
+     "uptime": 98.21,
+     "chargers": 169
+    },
+    "Inverclyde": {
+     "uptime": 98.89,
+     "chargers": 15
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 34
+    },
+    "Moray": {
+     "uptime": 98.86,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 98.31,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 95.96,
+     "chargers": 48
+    },
+    "North Lanarkshire": {
+     "uptime": 96.46,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.23,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 97.89,
+     "chargers": 71
+    },
+    "Renfrewshire": {
+     "uptime": 94.34,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 96.7,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 96.45,
+     "chargers": 28
+    },
+    "South Ayrshire": {
+     "uptime": 95.78,
+     "chargers": 40
+    },
+    "South Lanarkshire": {
+     "uptime": 97.18,
+     "chargers": 146
+    },
+    "Stirling": {
+     "uptime": 97.91,
+     "chargers": 117
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.28,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 93.74,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/march-charge-point-performance-summary/"
+  },
+  {
+   "month": "2023-04",
+   "uptime": 96.87,
+   "uptime_published": null,
+   "chargers": 2470,
+   "repeats_previous": 0.97,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.99,
+     "chargers": 72
+    },
+    "Aberdeenshire": {
+     "uptime": 97.33,
+     "chargers": 95
+    },
+    "Angus": {
+     "uptime": 97.01,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 99.55,
+     "chargers": 64
+    },
+    "Edinburgh": {
+     "uptime": 96.54,
+     "chargers": 162
+    },
+    "Clackmannanshire": {
+     "uptime": 93.33,
+     "chargers": 31
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.94,
+     "chargers": 150
+    },
+    "Dundee": {
+     "uptime": 95.69,
+     "chargers": 107
+    },
+    "East Ayrshire": {
+     "uptime": 95.6,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.63,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.02,
+     "chargers": 110
+    },
+    "East Renfrewshire": {
+     "uptime": 85.62,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.69,
+     "chargers": 81
+    },
+    "Fife": {
+     "uptime": 97.85,
+     "chargers": 95
+    },
+    "Glasgow": {
+     "uptime": 94.18,
+     "chargers": 195
+    },
+    "Highland": {
+     "uptime": 98.21,
+     "chargers": 168
+    },
+    "Inverclyde": {
+     "uptime": 98.89,
+     "chargers": 24
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 41
+    },
+    "Moray": {
+     "uptime": 98.86,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 98.31,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 95.96,
+     "chargers": 48
+    },
+    "North Lanarkshire": {
+     "uptime": 96.46,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.23,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 97.89,
+     "chargers": 72
+    },
+    "Renfrewshire": {
+     "uptime": 94.34,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 96.7,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 96.45,
+     "chargers": 28
+    },
+    "South Ayrshire": {
+     "uptime": 95.78,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.18,
+     "chargers": 147
+    },
+    "Stirling": {
+     "uptime": 96.06,
+     "chargers": 120
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.28,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 93.74,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/april-charge-point-performance-summary/"
+  },
+  {
+   "month": "2023-05",
+   "uptime": 96.87,
+   "uptime_published": null,
+   "chargers": 2470,
+   "repeats_previous": 1.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.99,
+     "chargers": 72
+    },
+    "Aberdeenshire": {
+     "uptime": 97.33,
+     "chargers": 95
+    },
+    "Angus": {
+     "uptime": 97.01,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 99.55,
+     "chargers": 64
+    },
+    "Edinburgh": {
+     "uptime": 96.54,
+     "chargers": 162
+    },
+    "Clackmannanshire": {
+     "uptime": 93.33,
+     "chargers": 31
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.94,
+     "chargers": 150
+    },
+    "Dundee": {
+     "uptime": 95.69,
+     "chargers": 107
+    },
+    "East Ayrshire": {
+     "uptime": 95.6,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.63,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.02,
+     "chargers": 110
+    },
+    "East Renfrewshire": {
+     "uptime": 85.62,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.69,
+     "chargers": 81
+    },
+    "Fife": {
+     "uptime": 97.85,
+     "chargers": 95
+    },
+    "Glasgow": {
+     "uptime": 94.18,
+     "chargers": 195
+    },
+    "Highland": {
+     "uptime": 98.21,
+     "chargers": 168
+    },
+    "Inverclyde": {
+     "uptime": 98.89,
+     "chargers": 24
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 41
+    },
+    "Moray": {
+     "uptime": 98.86,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 98.31,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 95.96,
+     "chargers": 48
+    },
+    "North Lanarkshire": {
+     "uptime": 96.46,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.23,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 97.89,
+     "chargers": 72
+    },
+    "Renfrewshire": {
+     "uptime": 94.34,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 96.7,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 96.45,
+     "chargers": 28
+    },
+    "South Ayrshire": {
+     "uptime": 95.78,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.18,
+     "chargers": 147
+    },
+    "Stirling": {
+     "uptime": 96.06,
+     "chargers": 120
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.28,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 93.74,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/may-charge-point-performance-summary/"
+  },
+  {
+   "month": "2023-06",
+   "uptime": 97.15,
+   "uptime_published": null,
+   "chargers": 2451,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.53,
+     "chargers": 69
+    },
+    "Aberdeenshire": {
+     "uptime": 97.84,
+     "chargers": 98
+    },
+    "Angus": {
+     "uptime": 96.21,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.64,
+     "chargers": 63
+    },
+    "Edinburgh": {
+     "uptime": 97.15,
+     "chargers": 164
+    },
+    "Clackmannanshire": {
+     "uptime": 95.77,
+     "chargers": 33
+    },
+    "Dumfries and Galloway": {
+     "uptime": 97.75,
+     "chargers": 156
+    },
+    "Dundee": {
+     "uptime": 96.5,
+     "chargers": 107
+    },
+    "East Ayrshire": {
+     "uptime": 95.25,
+     "chargers": 80
+    },
+    "East Dunbartonshire": {
+     "uptime": 92.84,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.51,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 83.96,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.93,
+     "chargers": 78
+    },
+    "Fife": {
+     "uptime": 97.66,
+     "chargers": 96
+    },
+    "Glasgow": {
+     "uptime": 97.49,
+     "chargers": 198
+    },
+    "Highland": {
+     "uptime": 97.22,
+     "chargers": 181
+    },
+    "Inverclyde": {
+     "uptime": 99.66,
+     "chargers": 23
+    },
+    "Moray": {
+     "uptime": 95.17,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 99.57,
+     "chargers": 39
+    },
+    "North Ayrshire": {
+     "uptime": 96.76,
+     "chargers": 47
+    },
+    "North Lanarkshire": {
+     "uptime": 97.9,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.81,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 96.66,
+     "chargers": 71
+    },
+    "Renfrewshire": {
+     "uptime": 96.2,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 94.57,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 99.22,
+     "chargers": 31
+    },
+    "South Ayrshire": {
+     "uptime": 94.19,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.93,
+     "chargers": 146
+    },
+    "Stirling": {
+     "uptime": 96.81,
+     "chargers": 113
+    },
+    "West Dunbartonshire": {
+     "uptime": 99.02,
+     "chargers": 29
+    },
+    "West Lothian": {
+     "uptime": 95.75,
+     "chargers": 53
+    }
+   },
+   "source": "https://chargeplacescotland.org/june-charge-point-performance/"
+  },
+  {
+   "month": "2023-07",
+   "uptime": 96.84,
+   "uptime_published": null,
+   "chargers": 2487,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.97,
+     "chargers": 66
+    },
+    "Aberdeenshire": {
+     "uptime": 97.33,
+     "chargers": 99
+    },
+    "Angus": {
+     "uptime": 97.01,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 99.55,
+     "chargers": 63
+    },
+    "Edinburgh": {
+     "uptime": 96.54,
+     "chargers": 162
+    },
+    "Clackmannanshire": {
+     "uptime": 93.33,
+     "chargers": 32
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.94,
+     "chargers": 150
+    },
+    "Dundee": {
+     "uptime": 95.69,
+     "chargers": 106
+    },
+    "East Ayrshire": {
+     "uptime": 95.6,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.63,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.02,
+     "chargers": 110
+    },
+    "East Renfrewshire": {
+     "uptime": 85.62,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.69,
+     "chargers": 81
+    },
+    "Fife": {
+     "uptime": 97.85,
+     "chargers": 98
+    },
+    "Glasgow": {
+     "uptime": 94.18,
+     "chargers": 200
+    },
+    "Highland": {
+     "uptime": 98.21,
+     "chargers": 178
+    },
+    "Inverclyde": {
+     "uptime": 98.89,
+     "chargers": 24
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 42
+    },
+    "Moray": {
+     "uptime": 98.86,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 98.31,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 95.96,
+     "chargers": 48
+    },
+    "North Lanarkshire": {
+     "uptime": 96.46,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.23,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 97.89,
+     "chargers": 73
+    },
+    "Renfrewshire": {
+     "uptime": 94.34,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 96.7,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 96.45,
+     "chargers": 31
+    },
+    "South Ayrshire": {
+     "uptime": 95.78,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.18,
+     "chargers": 146
+    },
+    "Stirling": {
+     "uptime": 96.06,
+     "chargers": 118
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.27,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 93.74,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/july-charge-point-performance/"
+  },
+  {
+   "month": "2023-08",
+   "uptime": 97.17,
+   "uptime_published": null,
+   "chargers": 2487,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.53,
+     "chargers": 66
+    },
+    "Aberdeenshire": {
+     "uptime": 97.84,
+     "chargers": 99
+    },
+    "Angus": {
+     "uptime": 96.21,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.64,
+     "chargers": 63
+    },
+    "Edinburgh": {
+     "uptime": 97.15,
+     "chargers": 162
+    },
+    "Clackmannanshire": {
+     "uptime": 95.77,
+     "chargers": 32
+    },
+    "Dumfries and Galloway": {
+     "uptime": 97.75,
+     "chargers": 150
+    },
+    "Dundee": {
+     "uptime": 96.5,
+     "chargers": 106
+    },
+    "East Ayrshire": {
+     "uptime": 95.25,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 92.84,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.51,
+     "chargers": 110
+    },
+    "East Renfrewshire": {
+     "uptime": 83.96,
+     "chargers": 14
+    },
+    "Falkirk": {
+     "uptime": 97.93,
+     "chargers": 81
+    },
+    "Fife": {
+     "uptime": 97.66,
+     "chargers": 98
+    },
+    "Glasgow": {
+     "uptime": 97.49,
+     "chargers": 200
+    },
+    "Highland": {
+     "uptime": 97.22,
+     "chargers": 178
+    },
+    "Inverclyde": {
+     "uptime": 99.66,
+     "chargers": 24
+    },
+    "Midlothian": {
+     "uptime": 98.12,
+     "chargers": 42
+    },
+    "Moray": {
+     "uptime": 95.17,
+     "chargers": 40
+    },
+    "Western Isles": {
+     "uptime": 99.57,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 96.76,
+     "chargers": 48
+    },
+    "North Lanarkshire": {
+     "uptime": 97.9,
+     "chargers": 127
+    },
+    "Orkney": {
+     "uptime": 98.81,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 96.66,
+     "chargers": 73
+    },
+    "Renfrewshire": {
+     "uptime": 96.2,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 94.57,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 99.22,
+     "chargers": 31
+    },
+    "South Ayrshire": {
+     "uptime": 94.19,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.93,
+     "chargers": 146
+    },
+    "Stirling": {
+     "uptime": 96.81,
+     "chargers": 118
+    },
+    "West Dunbartonshire": {
+     "uptime": 99.02,
+     "chargers": 25
+    },
+    "West Lothian": {
+     "uptime": 95.75,
+     "chargers": 51
+    }
+   },
+   "source": "https://chargeplacescotland.org/august-charge-point-performance/"
+  },
+  {
+   "month": "2023-09",
+   "uptime": 97.69,
+   "uptime_published": null,
+   "chargers": 2639,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.38,
+     "chargers": 69
+    },
+    "Aberdeenshire": {
+     "uptime": 98.64,
+     "chargers": 98
+    },
+    "Angus": {
+     "uptime": 97.99,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.68,
+     "chargers": 67
+    },
+    "Edinburgh": {
+     "uptime": 96.41,
+     "chargers": 170
+    },
+    "Clackmannanshire": {
+     "uptime": 98.92,
+     "chargers": 34
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.21,
+     "chargers": 188
+    },
+    "Dundee": {
+     "uptime": 96.69,
+     "chargers": 110
+    },
+    "East Ayrshire": {
+     "uptime": 95.82,
+     "chargers": 79
+    },
+    "East Dunbartonshire": {
+     "uptime": 97.52,
+     "chargers": 17
+    },
+    "East Lothian": {
+     "uptime": 98.12,
+     "chargers": 110
+    },
+    "East Renfrewshire": {
+     "uptime": 90.68,
+     "chargers": 21
+    },
+    "Falkirk": {
+     "uptime": 98.29,
+     "chargers": 95
+    },
+    "Fife": {
+     "uptime": 97.77,
+     "chargers": 101
+    },
+    "Glasgow": {
+     "uptime": 98.24,
+     "chargers": 212
+    },
+    "Highland": {
+     "uptime": 97.03,
+     "chargers": 189
+    },
+    "Inverclyde": {
+     "uptime": 99.26,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.83,
+     "chargers": 42
+    },
+    "Moray": {
+     "uptime": 98.15,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 99.52,
+     "chargers": 39
+    },
+    "North Ayrshire": {
+     "uptime": 97.36,
+     "chargers": 48
+    },
+    "North Lanarkshire": {
+     "uptime": 97.27,
+     "chargers": 139
+    },
+    "Orkney": {
+     "uptime": 98.34,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 96.07,
+     "chargers": 73
+    },
+    "Renfrewshire": {
+     "uptime": 98.37,
+     "chargers": 83
+    },
+    "Scottish Borders": {
+     "uptime": 96.72,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.22,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 94.06,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.75,
+     "chargers": 163
+    },
+    "Stirling": {
+     "uptime": 98.06,
+     "chargers": 116
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.61,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 97.14,
+     "chargers": 53
+    }
+   },
+   "source": "https://chargeplacescotland.org/september-charge-point-performance/"
+  },
+  {
+   "month": "2023-10",
+   "uptime": 96.41,
+   "uptime_published": null,
+   "chargers": 2684,
+   "repeats_previous": 0.69,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 92.05,
+     "chargers": 73
+    },
+    "Aberdeenshire": {
+     "uptime": 98.64,
+     "chargers": 98
+    },
+    "Angus": {
+     "uptime": 97.99,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.68,
+     "chargers": 67
+    },
+    "Edinburgh": {
+     "uptime": 91.05,
+     "chargers": 180
+    },
+    "Clackmannanshire": {
+     "uptime": 88.51,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 97.65,
+     "chargers": 191
+    },
+    "Dundee": {
+     "uptime": 96.69,
+     "chargers": 110
+    },
+    "East Ayrshire": {
+     "uptime": 94.62,
+     "chargers": 80
+    },
+    "East Dunbartonshire": {
+     "uptime": 78.95,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 99.02,
+     "chargers": 109
+    },
+    "East Renfrewshire": {
+     "uptime": 90.68,
+     "chargers": 21
+    },
+    "Falkirk": {
+     "uptime": 92.45,
+     "chargers": 101
+    },
+    "Fife": {
+     "uptime": 97.77,
+     "chargers": 101
+    },
+    "Glasgow": {
+     "uptime": 96.87,
+     "chargers": 215
+    },
+    "Highland": {
+     "uptime": 96.52,
+     "chargers": 190
+    },
+    "Inverclyde": {
+     "uptime": 99.26,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.83,
+     "chargers": 42
+    },
+    "Moray": {
+     "uptime": 98.15,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 99.52,
+     "chargers": 41
+    },
+    "North Ayrshire": {
+     "uptime": 97.36,
+     "chargers": 49
+    },
+    "North Lanarkshire": {
+     "uptime": 97.27,
+     "chargers": 139
+    },
+    "Orkney": {
+     "uptime": 98.34,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 96.07,
+     "chargers": 75
+    },
+    "Renfrewshire": {
+     "uptime": 98.37,
+     "chargers": 84
+    },
+    "Scottish Borders": {
+     "uptime": 96.72,
+     "chargers": 52
+    },
+    "Shetland": {
+     "uptime": 99.22,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 94.06,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.75,
+     "chargers": 165
+    },
+    "Stirling": {
+     "uptime": 98.06,
+     "chargers": 116
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.61,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 97.14,
+     "chargers": 53
+    }
+   },
+   "source": "https://chargeplacescotland.org/october-charge-point-performance/"
+  },
+  {
+   "month": "2023-11",
+   "uptime": 97.76,
+   "uptime_published": null,
+   "chargers": 2675,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.84,
+     "chargers": 70
+    },
+    "Aberdeenshire": {
+     "uptime": 98.7,
+     "chargers": 96
+    },
+    "Angus": {
+     "uptime": 98.11,
+     "chargers": 63
+    },
+    "Argyll and Bute": {
+     "uptime": 98.55,
+     "chargers": 67
+    },
+    "Edinburgh": {
+     "uptime": 96.48,
+     "chargers": 174
+    },
+    "Clackmannanshire": {
+     "uptime": 99.37,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.49,
+     "chargers": 190
+    },
+    "Dundee": {
+     "uptime": 96.38,
+     "chargers": 110
+    },
+    "East Ayrshire": {
+     "uptime": 94.74,
+     "chargers": 82
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.6,
+     "chargers": 18
+    },
+    "East Lothian": {
+     "uptime": 97.98,
+     "chargers": 106
+    },
+    "East Renfrewshire": {
+     "uptime": 97.4,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.1,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 97.9,
+     "chargers": 103
+    },
+    "Glasgow": {
+     "uptime": 98.6,
+     "chargers": 209
+    },
+    "Highland": {
+     "uptime": 98.03,
+     "chargers": 184
+    },
+    "Inverclyde": {
+     "uptime": 96.99,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.75,
+     "chargers": 50
+    },
+    "Moray": {
+     "uptime": 97.64,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 98.61,
+     "chargers": 41
+    },
+    "North Ayrshire": {
+     "uptime": 97.61,
+     "chargers": 50
+    },
+    "North Lanarkshire": {
+     "uptime": 96.98,
+     "chargers": 139
+    },
+    "Orkney": {
+     "uptime": 99.28,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 96.61,
+     "chargers": 83
+    },
+    "Renfrewshire": {
+     "uptime": 97.06,
+     "chargers": 85
+    },
+    "Scottish Borders": {
+     "uptime": 96.69,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.77,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 93.61,
+     "chargers": 40
+    },
+    "South Lanarkshire": {
+     "uptime": 97.67,
+     "chargers": 165
+    },
+    "Stirling": {
+     "uptime": 97.69,
+     "chargers": 116
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.61,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.3,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/november-charge-point-performance/"
+  },
+  {
+   "month": "2023-12",
+   "uptime": 97.71,
+   "uptime_published": null,
+   "chargers": 2711,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 96.54,
+     "chargers": 70
+    },
+    "Aberdeenshire": {
+     "uptime": 98.87,
+     "chargers": 99
+    },
+    "Angus": {
+     "uptime": 98.31,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 96.84,
+     "chargers": 78
+    },
+    "Edinburgh": {
+     "uptime": 97.81,
+     "chargers": 179
+    },
+    "Clackmannanshire": {
+     "uptime": 99.55,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.14,
+     "chargers": 187
+    },
+    "Dundee": {
+     "uptime": 96.39,
+     "chargers": 110
+    },
+    "East Ayrshire": {
+     "uptime": 95.42,
+     "chargers": 82
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.36,
+     "chargers": 18
+    },
+    "East Lothian": {
+     "uptime": 98.21,
+     "chargers": 107
+    },
+    "East Renfrewshire": {
+     "uptime": 95.78,
+     "chargers": 21
+    },
+    "Falkirk": {
+     "uptime": 97.98,
+     "chargers": 98
+    },
+    "Fife": {
+     "uptime": 98.09,
+     "chargers": 105
+    },
+    "Glasgow": {
+     "uptime": 99.0,
+     "chargers": 208
+    },
+    "Highland": {
+     "uptime": 97.05,
+     "chargers": 189
+    },
+    "Inverclyde": {
+     "uptime": 97.3,
+     "chargers": 28
+    },
+    "Midlothian": {
+     "uptime": 99.8,
+     "chargers": 50
+    },
+    "Moray": {
+     "uptime": 95.0,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 96.41,
+     "chargers": 41
+    },
+    "North Ayrshire": {
+     "uptime": 96.61,
+     "chargers": 51
+    },
+    "North Lanarkshire": {
+     "uptime": 97.47,
+     "chargers": 147
+    },
+    "Orkney": {
+     "uptime": 99.56,
+     "chargers": 35
+    },
+    "Perth and Kinross": {
+     "uptime": 96.93,
+     "chargers": 84
+    },
+    "Renfrewshire": {
+     "uptime": 96.8,
+     "chargers": 86
+    },
+    "Scottish Borders": {
+     "uptime": 96.78,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.08,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 94.79,
+     "chargers": 39
+    },
+    "South Lanarkshire": {
+     "uptime": 97.99,
+     "chargers": 164
+    },
+    "Stirling": {
+     "uptime": 97.78,
+     "chargers": 126
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.11,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.06,
+     "chargers": 53
+    }
+   },
+   "source": "https://chargeplacescotland.org/december-2023-charge-point-performance/"
+  },
+  {
+   "month": "2024-01",
+   "uptime": 97.64,
+   "uptime_published": 97.68,
+   "chargers": 2761,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 96.54,
+     "chargers": 70
+    },
+    "Aberdeenshire": {
+     "uptime": 97.99,
+     "chargers": 97
+    },
+    "Angus": {
+     "uptime": 97.78,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.2,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 96.2,
+     "chargers": 179
+    },
+    "Clackmannanshire": {
+     "uptime": 99.37,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.22,
+     "chargers": 203
+    },
+    "Dundee": {
+     "uptime": 96.05,
+     "chargers": 117
+    },
+    "East Ayrshire": {
+     "uptime": 92.83,
+     "chargers": 82
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.65,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 98.04,
+     "chargers": 107
+    },
+    "East Renfrewshire": {
+     "uptime": 97.38,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.53,
+     "chargers": 98
+    },
+    "Fife": {
+     "uptime": 98.03,
+     "chargers": 105
+    },
+    "Glasgow": {
+     "uptime": 98.28,
+     "chargers": 209
+    },
+    "Highland": {
+     "uptime": 97.94,
+     "chargers": 200
+    },
+    "Inverclyde": {
+     "uptime": 97.65,
+     "chargers": 28
+    },
+    "Midlothian": {
+     "uptime": 99.36,
+     "chargers": 50
+    },
+    "Moray": {
+     "uptime": 97.63,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 99.21,
+     "chargers": 47
+    },
+    "North Ayrshire": {
+     "uptime": 97.89,
+     "chargers": 51
+    },
+    "North Lanarkshire": {
+     "uptime": 98.19,
+     "chargers": 155
+    },
+    "Orkney": {
+     "uptime": 99.67,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 95.68,
+     "chargers": 83
+    },
+    "Renfrewshire": {
+     "uptime": 96.85,
+     "chargers": 86
+    },
+    "Scottish Borders": {
+     "uptime": 97.33,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 98.72,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 96.03,
+     "chargers": 38
+    },
+    "South Lanarkshire": {
+     "uptime": 97.57,
+     "chargers": 164
+    },
+    "Stirling": {
+     "uptime": 97.47,
+     "chargers": 131
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.64,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.4,
+     "chargers": 53
+    }
+   },
+   "source": "https://chargeplacescotland.org/january-2024-charge-point-performance/"
+  },
+  {
+   "month": "2024-02",
+   "uptime": 97.95,
+   "uptime_published": 97.99,
+   "chargers": 2796,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.55,
+     "chargers": 72
+    },
+    "Aberdeenshire": {
+     "uptime": 98.65,
+     "chargers": 97
+    },
+    "Angus": {
+     "uptime": 97.11,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.39,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 98.08,
+     "chargers": 188
+    },
+    "Clackmannanshire": {
+     "uptime": 98.06,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.34,
+     "chargers": 204
+    },
+    "Dundee": {
+     "uptime": 96.02,
+     "chargers": 112
+    },
+    "East Ayrshire": {
+     "uptime": 95.39,
+     "chargers": 82
+    },
+    "East Dunbartonshire": {
+     "uptime": 96.25,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 98.79,
+     "chargers": 107
+    },
+    "East Renfrewshire": {
+     "uptime": 98.19,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.63,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 98.11,
+     "chargers": 103
+    },
+    "Glasgow": {
+     "uptime": 98.82,
+     "chargers": 216
+    },
+    "Highland": {
+     "uptime": 98.7,
+     "chargers": 209
+    },
+    "Inverclyde": {
+     "uptime": 97.18,
+     "chargers": 28
+    },
+    "Midlothian": {
+     "uptime": 99.22,
+     "chargers": 54
+    },
+    "Moray": {
+     "uptime": 97.58,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 99.15,
+     "chargers": 47
+    },
+    "North Ayrshire": {
+     "uptime": 96.95,
+     "chargers": 52
+    },
+    "North Lanarkshire": {
+     "uptime": 98.26,
+     "chargers": 159
+    },
+    "Orkney": {
+     "uptime": 98.89,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 96.39,
+     "chargers": 84
+    },
+    "Renfrewshire": {
+     "uptime": 95.68,
+     "chargers": 87
+    },
+    "Scottish Borders": {
+     "uptime": 97.45,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.68,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 94.02,
+     "chargers": 38
+    },
+    "South Lanarkshire": {
+     "uptime": 97.38,
+     "chargers": 169
+    },
+    "Stirling": {
+     "uptime": 98.14,
+     "chargers": 126
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.43,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 97.96,
+     "chargers": 54
+    }
+   },
+   "source": "https://chargeplacescotland.org/february-2024-charge-point-performance/"
+  },
+  {
+   "month": "2024-03",
+   "uptime": 97.77,
+   "uptime_published": 97.78,
+   "chargers": 2830,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.23,
+     "chargers": 78
+    },
+    "Aberdeenshire": {
+     "uptime": 98.54,
+     "chargers": 98
+    },
+    "Angus": {
+     "uptime": 97.98,
+     "chargers": 64
+    },
+    "Argyll and Bute": {
+     "uptime": 98.38,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 97.22,
+     "chargers": 189
+    },
+    "Clackmannanshire": {
+     "uptime": 99.47,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.9,
+     "chargers": 206
+    },
+    "Dundee": {
+     "uptime": 96.23,
+     "chargers": 112
+    },
+    "East Ayrshire": {
+     "uptime": 92.22,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 97.29,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 98.88,
+     "chargers": 107
+    },
+    "East Renfrewshire": {
+     "uptime": 98.15,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 97.94,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 98.05,
+     "chargers": 104
+    },
+    "Glasgow": {
+     "uptime": 98.4,
+     "chargers": 216
+    },
+    "Highland": {
+     "uptime": 97.86,
+     "chargers": 211
+    },
+    "Inverclyde": {
+     "uptime": 97.29,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.13,
+     "chargers": 52
+    },
+    "Moray": {
+     "uptime": 98.62,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 99.55,
+     "chargers": 47
+    },
+    "North Ayrshire": {
+     "uptime": 96.34,
+     "chargers": 63
+    },
+    "North Lanarkshire": {
+     "uptime": 98.18,
+     "chargers": 158
+    },
+    "Orkney": {
+     "uptime": 99.43,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 97.64,
+     "chargers": 95
+    },
+    "Renfrewshire": {
+     "uptime": 96.96,
+     "chargers": 88
+    },
+    "Scottish Borders": {
+     "uptime": 96.62,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.46,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 94.38,
+     "chargers": 41
+    },
+    "South Lanarkshire": {
+     "uptime": 97.1,
+     "chargers": 169
+    },
+    "Stirling": {
+     "uptime": 97.74,
+     "chargers": 125
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.15,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.38,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/march-2024-charge-point-performance/"
+  },
+  {
+   "month": "2024-04",
+   "uptime": 97.91,
+   "uptime_published": 97.88,
+   "chargers": 2837,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 99.21,
+     "chargers": 76
+    },
+    "Aberdeenshire": {
+     "uptime": 97.88,
+     "chargers": 97
+    },
+    "Angus": {
+     "uptime": 97.43,
+     "chargers": 63
+    },
+    "Argyll and Bute": {
+     "uptime": 96.81,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 97.88,
+     "chargers": 188
+    },
+    "Clackmannanshire": {
+     "uptime": 99.36,
+     "chargers": 38
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.96,
+     "chargers": 204
+    },
+    "Dundee": {
+     "uptime": 96.16,
+     "chargers": 112
+    },
+    "East Ayrshire": {
+     "uptime": 97.16,
+     "chargers": 78
+    },
+    "East Dunbartonshire": {
+     "uptime": 96.47,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.55,
+     "chargers": 107
+    },
+    "East Renfrewshire": {
+     "uptime": 98.17,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.18,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 97.46,
+     "chargers": 106
+    },
+    "Glasgow": {
+     "uptime": 98.85,
+     "chargers": 217
+    },
+    "Highland": {
+     "uptime": 97.91,
+     "chargers": 210
+    },
+    "Inverclyde": {
+     "uptime": 97.6,
+     "chargers": 28
+    },
+    "Midlothian": {
+     "uptime": 99.01,
+     "chargers": 56
+    },
+    "Moray": {
+     "uptime": 97.53,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 99.53,
+     "chargers": 47
+    },
+    "North Ayrshire": {
+     "uptime": 96.81,
+     "chargers": 57
+    },
+    "North Lanarkshire": {
+     "uptime": 97.54,
+     "chargers": 157
+    },
+    "Orkney": {
+     "uptime": 99.6,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 97.66,
+     "chargers": 90
+    },
+    "Renfrewshire": {
+     "uptime": 97.18,
+     "chargers": 87
+    },
+    "Scottish Borders": {
+     "uptime": 96.02,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.65,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 95.89,
+     "chargers": 41
+    },
+    "South Lanarkshire": {
+     "uptime": 98.09,
+     "chargers": 169
+    },
+    "Stirling": {
+     "uptime": 97.85,
+     "chargers": 145
+    },
+    "West Dunbartonshire": {
+     "uptime": 96.18,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.97,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/april-2024-network-performance-data/"
+  },
+  {
+   "month": "2024-05",
+   "uptime": 95.64,
+   "uptime_published": 97.98,
+   "chargers": 2858,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 93.65,
+     "chargers": 76
+    },
+    "Aberdeenshire": {
+     "uptime": 98.65,
+     "chargers": 97
+    },
+    "Angus": {
+     "uptime": 98.65,
+     "chargers": 63
+    },
+    "Argyll and Bute": {
+     "uptime": 99.7,
+     "chargers": 75
+    },
+    "Edinburgh": {
+     "uptime": 94.07,
+     "chargers": 196
+    },
+    "Clackmannanshire": {
+     "uptime": 93.15,
+     "chargers": 40
+    },
+    "Dumfries and Galloway": {
+     "uptime": 96.5,
+     "chargers": 210
+    },
+    "Dundee": {
+     "uptime": 96.02,
+     "chargers": 112
+    },
+    "East Ayrshire": {
+     "uptime": 99.15,
+     "chargers": 74
+    },
+    "East Dunbartonshire": {
+     "uptime": 96.25,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 99.73,
+     "chargers": 106
+    },
+    "East Renfrewshire": {
+     "uptime": 98.19,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.63,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 96.24,
+     "chargers": 105
+    },
+    "Glasgow": {
+     "uptime": 97.47,
+     "chargers": 219
+    },
+    "Highland": {
+     "uptime": 90.47,
+     "chargers": 228
+    },
+    "Inverclyde": {
+     "uptime": 93.83,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 94.0,
+     "chargers": 57
+    },
+    "Moray": {
+     "uptime": 97.58,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 95.1,
+     "chargers": 49
+    },
+    "North Ayrshire": {
+     "uptime": 86.92,
+     "chargers": 58
+    },
+    "North Lanarkshire": {
+     "uptime": 99.18,
+     "chargers": 156
+    },
+    "Orkney": {
+     "uptime": 98.89,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 85.23,
+     "chargers": 95
+    },
+    "Renfrewshire": {
+     "uptime": 95.68,
+     "chargers": 87
+    },
+    "Scottish Borders": {
+     "uptime": 97.45,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.68,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 83.09,
+     "chargers": 43
+    },
+    "South Lanarkshire": {
+     "uptime": 96.81,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 98.92,
+     "chargers": 125
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.43,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 91.21,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/may-2024-network-performance-summary/"
+  },
+  {
+   "month": "2024-06",
+   "uptime": 97.97,
+   "uptime_published": null,
+   "chargers": 2876,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.47,
+     "chargers": 76
+    },
+    "Aberdeenshire": {
+     "uptime": 97.67,
+     "chargers": 98
+    },
+    "Angus": {
+     "uptime": 98.57,
+     "chargers": 63
+    },
+    "Argyll and Bute": {
+     "uptime": 96.39,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 97.63,
+     "chargers": 195
+    },
+    "Clackmannanshire": {
+     "uptime": 99.73,
+     "chargers": 40
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.31,
+     "chargers": 208
+    },
+    "Dundee": {
+     "uptime": 96.82,
+     "chargers": 111
+    },
+    "East Ayrshire": {
+     "uptime": 96.55,
+     "chargers": 74
+    },
+    "East Dunbartonshire": {
+     "uptime": 97.06,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.95,
+     "chargers": 107
+    },
+    "East Renfrewshire": {
+     "uptime": 97.34,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.28,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 98.38,
+     "chargers": 117
+    },
+    "Glasgow": {
+     "uptime": 97.96,
+     "chargers": 220
+    },
+    "Highland": {
+     "uptime": 97.27,
+     "chargers": 221
+    },
+    "Inverclyde": {
+     "uptime": 98.69,
+     "chargers": 30
+    },
+    "Midlothian": {
+     "uptime": 99.61,
+     "chargers": 71
+    },
+    "Moray": {
+     "uptime": 96.86,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 95.8,
+     "chargers": 48
+    },
+    "North Ayrshire": {
+     "uptime": 98.01,
+     "chargers": 62
+    },
+    "North Lanarkshire": {
+     "uptime": 97.7,
+     "chargers": 156
+    },
+    "Orkney": {
+     "uptime": 99.52,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 97.94,
+     "chargers": 94
+    },
+    "Renfrewshire": {
+     "uptime": 98.27,
+     "chargers": 86
+    },
+    "Scottish Borders": {
+     "uptime": 97.56,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.49,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 95.44,
+     "chargers": 41
+    },
+    "South Lanarkshire": {
+     "uptime": 98.38,
+     "chargers": 169
+    },
+    "Stirling": {
+     "uptime": 98.54,
+     "chargers": 125
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.83,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.67,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/june-2024-network-performance-summary/"
+  },
+  {
+   "month": "2024-07",
+   "uptime": 97.72,
+   "uptime_published": null,
+   "chargers": 2888,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 97.63,
+     "chargers": 76
+    },
+    "Aberdeenshire": {
+     "uptime": 98.21,
+     "chargers": 98
+    },
+    "Angus": {
+     "uptime": 97.79,
+     "chargers": 63
+    },
+    "Argyll and Bute": {
+     "uptime": 97.8,
+     "chargers": 74
+    },
+    "Edinburgh": {
+     "uptime": 97.48,
+     "chargers": 197
+    },
+    "Clackmannanshire": {
+     "uptime": 99.22,
+     "chargers": 39
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.16,
+     "chargers": 210
+    },
+    "Dundee": {
+     "uptime": 96.1,
+     "chargers": 111
+    },
+    "East Ayrshire": {
+     "uptime": 97.33,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.78,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.65,
+     "chargers": 97
+    },
+    "East Renfrewshire": {
+     "uptime": 96.26,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 97.54,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 98.2,
+     "chargers": 116
+    },
+    "Glasgow": {
+     "uptime": 98.0,
+     "chargers": 221
+    },
+    "Highland": {
+     "uptime": 96.92,
+     "chargers": 208
+    },
+    "Inverclyde": {
+     "uptime": 99.03,
+     "chargers": 31
+    },
+    "Midlothian": {
+     "uptime": 99.68,
+     "chargers": 71
+    },
+    "Moray": {
+     "uptime": 97.62,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 98.42,
+     "chargers": 48
+    },
+    "North Ayrshire": {
+     "uptime": 97.18,
+     "chargers": 58
+    },
+    "North Lanarkshire": {
+     "uptime": 98.18,
+     "chargers": 157
+    },
+    "Orkney": {
+     "uptime": 98.71,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 96.93,
+     "chargers": 101
+    },
+    "Renfrewshire": {
+     "uptime": 96.89,
+     "chargers": 87
+    },
+    "Scottish Borders": {
+     "uptime": 95.54,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.09,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 98.7,
+     "chargers": 41
+    },
+    "South Lanarkshire": {
+     "uptime": 98.01,
+     "chargers": 174
+    },
+    "Stirling": {
+     "uptime": 97.59,
+     "chargers": 147
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.58,
+     "chargers": 29
+    },
+    "West Lothian": {
+     "uptime": 98.18,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/july-2024-network-performance-summary/"
+  },
+  {
+   "month": "2024-08",
+   "uptime": 97.38,
+   "uptime_published": null,
+   "chargers": 2869,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.06,
+     "chargers": 87
+    },
+    "Aberdeenshire": {
+     "uptime": 97.69,
+     "chargers": 99
+    },
+    "Angus": {
+     "uptime": 97.72,
+     "chargers": 62
+    },
+    "Argyll and Bute": {
+     "uptime": 97.06,
+     "chargers": 73
+    },
+    "Edinburgh": {
+     "uptime": 96.62,
+     "chargers": 197
+    },
+    "Clackmannanshire": {
+     "uptime": 99.48,
+     "chargers": 39
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.66,
+     "chargers": 212
+    },
+    "Dundee": {
+     "uptime": 96.14,
+     "chargers": 111
+    },
+    "East Ayrshire": {
+     "uptime": 98.14,
+     "chargers": 74
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.8,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.01,
+     "chargers": 96
+    },
+    "East Renfrewshire": {
+     "uptime": 97.55,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 97.52,
+     "chargers": 99
+    },
+    "Fife": {
+     "uptime": 98.85,
+     "chargers": 111
+    },
+    "Glasgow": {
+     "uptime": 97.51,
+     "chargers": 220
+    },
+    "Highland": {
+     "uptime": 96.45,
+     "chargers": 206
+    },
+    "Inverclyde": {
+     "uptime": 99.6,
+     "chargers": 31
+    },
+    "Midlothian": {
+     "uptime": 99.55,
+     "chargers": 71
+    },
+    "Moray": {
+     "uptime": 97.01,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 97.09,
+     "chargers": 48
+    },
+    "North Ayrshire": {
+     "uptime": 96.01,
+     "chargers": 59
+    },
+    "North Lanarkshire": {
+     "uptime": 96.38,
+     "chargers": 152
+    },
+    "Orkney": {
+     "uptime": 98.9,
+     "chargers": 34
+    },
+    "Perth and Kinross": {
+     "uptime": 95.77,
+     "chargers": 100
+    },
+    "Renfrewshire": {
+     "uptime": 96.8,
+     "chargers": 87
+    },
+    "Scottish Borders": {
+     "uptime": 95.02,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 98.51,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 97.93,
+     "chargers": 43
+    },
+    "South Lanarkshire": {
+     "uptime": 97.13,
+     "chargers": 175
+    },
+    "Stirling": {
+     "uptime": 97.33,
+     "chargers": 129
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.81,
+     "chargers": 29
+    },
+    "West Lothian": {
+     "uptime": 97.9,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/august-2024-network-performance-summary/"
+  },
+  {
+   "month": "2024-09",
+   "uptime": 97.54,
+   "uptime_published": null,
+   "chargers": 2861,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.46,
+     "chargers": 86
+    },
+    "Aberdeenshire": {
+     "uptime": 98.91,
+     "chargers": 97
+    },
+    "Angus": {
+     "uptime": 97.82,
+     "chargers": 62
+    },
+    "Argyll and Bute": {
+     "uptime": 97.43,
+     "chargers": 73
+    },
+    "Edinburgh": {
+     "uptime": 96.34,
+     "chargers": 191
+    },
+    "Clackmannanshire": {
+     "uptime": 98.32,
+     "chargers": 39
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.19,
+     "chargers": 210
+    },
+    "Dundee": {
+     "uptime": 96.99,
+     "chargers": 109
+    },
+    "East Ayrshire": {
+     "uptime": 94.47,
+     "chargers": 73
+    },
+    "East Dunbartonshire": {
+     "uptime": 95.74,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.66,
+     "chargers": 96
+    },
+    "East Renfrewshire": {
+     "uptime": 97.25,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.03,
+     "chargers": 97
+    },
+    "Fife": {
+     "uptime": 98.61,
+     "chargers": 111
+    },
+    "Glasgow": {
+     "uptime": 97.81,
+     "chargers": 217
+    },
+    "Highland": {
+     "uptime": 97.29,
+     "chargers": 201
+    },
+    "Inverclyde": {
+     "uptime": 99.63,
+     "chargers": 30
+    },
+    "Midlothian": {
+     "uptime": 99.35,
+     "chargers": 71
+    },
+    "Moray": {
+     "uptime": 97.95,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 98.33,
+     "chargers": 48
+    },
+    "North Ayrshire": {
+     "uptime": 94.84,
+     "chargers": 56
+    },
+    "North Lanarkshire": {
+     "uptime": 97.14,
+     "chargers": 156
+    },
+    "Orkney": {
+     "uptime": 99.33,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 96.44,
+     "chargers": 96
+    },
+    "Renfrewshire": {
+     "uptime": 98.65,
+     "chargers": 90
+    },
+    "Scottish Borders": {
+     "uptime": 95.82,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 96.46,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 97.81,
+     "chargers": 41
+    },
+    "South Lanarkshire": {
+     "uptime": 96.8,
+     "chargers": 174
+    },
+    "Stirling": {
+     "uptime": 96.5,
+     "chargers": 150
+    },
+    "West Dunbartonshire": {
+     "uptime": 99.18,
+     "chargers": 29
+    },
+    "West Lothian": {
+     "uptime": 98.36,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/september-2024-charge-point-performance-summary/"
+  },
+  {
+   "month": "2024-10",
+   "uptime": 97.69,
+   "uptime_published": null,
+   "chargers": 2876,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.04,
+     "chargers": 89
+    },
+    "Aberdeenshire": {
+     "uptime": 98.01,
+     "chargers": 100
+    },
+    "Angus": {
+     "uptime": 98.14,
+     "chargers": 62
+    },
+    "Argyll and Bute": {
+     "uptime": 97.46,
+     "chargers": 74
+    },
+    "Edinburgh": {
+     "uptime": 96.23,
+     "chargers": 193
+    },
+    "Clackmannanshire": {
+     "uptime": 98.94,
+     "chargers": 39
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.2,
+     "chargers": 212
+    },
+    "Dundee": {
+     "uptime": 96.58,
+     "chargers": 109
+    },
+    "East Ayrshire": {
+     "uptime": 96.87,
+     "chargers": 75
+    },
+    "East Dunbartonshire": {
+     "uptime": 97.54,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 96.67,
+     "chargers": 97
+    },
+    "East Renfrewshire": {
+     "uptime": 97.59,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 97.96,
+     "chargers": 97
+    },
+    "Fife": {
+     "uptime": 98.81,
+     "chargers": 113
+    },
+    "Glasgow": {
+     "uptime": 98.66,
+     "chargers": 223
+    },
+    "Highland": {
+     "uptime": 97.41,
+     "chargers": 207
+    },
+    "Inverclyde": {
+     "uptime": 99.67,
+     "chargers": 31
+    },
+    "Midlothian": {
+     "uptime": 99.13,
+     "chargers": 71
+    },
+    "Moray": {
+     "uptime": 98.32,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 95.66,
+     "chargers": 48
+    },
+    "North Ayrshire": {
+     "uptime": 97.34,
+     "chargers": 62
+    },
+    "North Lanarkshire": {
+     "uptime": 97.22,
+     "chargers": 155
+    },
+    "Orkney": {
+     "uptime": 98.87,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 95.7,
+     "chargers": 97
+    },
+    "Renfrewshire": {
+     "uptime": 98.01,
+     "chargers": 90
+    },
+    "Scottish Borders": {
+     "uptime": 97.09,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 98.29,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 98.11,
+     "chargers": 42
+    },
+    "South Lanarkshire": {
+     "uptime": 97.31,
+     "chargers": 175
+    },
+    "Stirling": {
+     "uptime": 96.97,
+     "chargers": 128
+    },
+    "West Dunbartonshire": {
+     "uptime": 99.3,
+     "chargers": 29
+    },
+    "West Lothian": {
+     "uptime": 98.74,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/october-2024-network-performance-summary/"
+  },
+  {
+   "month": "2024-11",
+   "uptime": 98.05,
+   "uptime_published": null,
+   "chargers": 2898,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.55,
+     "chargers": 98
+    },
+    "Aberdeenshire": {
+     "uptime": 99.31,
+     "chargers": 102
+    },
+    "Angus": {
+     "uptime": 97.8,
+     "chargers": 61
+    },
+    "Argyll and Bute": {
+     "uptime": 97.65,
+     "chargers": 75
+    },
+    "Edinburgh": {
+     "uptime": 96.31,
+     "chargers": 193
+    },
+    "Clackmannanshire": {
+     "uptime": 99.35,
+     "chargers": 40
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.3,
+     "chargers": 214
+    },
+    "Dundee": {
+     "uptime": 96.2,
+     "chargers": 110
+    },
+    "East Ayrshire": {
+     "uptime": 97.91,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.7,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.42,
+     "chargers": 96
+    },
+    "East Renfrewshire": {
+     "uptime": 93.39,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 97.59,
+     "chargers": 97
+    },
+    "Fife": {
+     "uptime": 99.49,
+     "chargers": 112
+    },
+    "Glasgow": {
+     "uptime": 98.26,
+     "chargers": 218
+    },
+    "Highland": {
+     "uptime": 97.77,
+     "chargers": 212
+    },
+    "Inverclyde": {
+     "uptime": 99.77,
+     "chargers": 31
+    },
+    "Midlothian": {
+     "uptime": 99.68,
+     "chargers": 70
+    },
+    "Moray": {
+     "uptime": 98.67,
+     "chargers": 41
+    },
+    "Western Isles": {
+     "uptime": 98.25,
+     "chargers": 49
+    },
+    "North Ayrshire": {
+     "uptime": 97.48,
+     "chargers": 66
+    },
+    "North Lanarkshire": {
+     "uptime": 97.84,
+     "chargers": 159
+    },
+    "Orkney": {
+     "uptime": 98.74,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 97.03,
+     "chargers": 98
+    },
+    "Renfrewshire": {
+     "uptime": 97.76,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 97.1,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 98.95,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 96.68,
+     "chargers": 42
+    },
+    "South Lanarkshire": {
+     "uptime": 98.13,
+     "chargers": 175
+    },
+    "Stirling": {
+     "uptime": 98.98,
+     "chargers": 128
+    },
+    "West Dunbartonshire": {
+     "uptime": 98.59,
+     "chargers": 29
+    },
+    "West Lothian": {
+     "uptime": 98.94,
+     "chargers": 58
+    }
+   },
+   "source": "https://chargeplacescotland.org/november-2024-network-performance-summary/"
+  },
+  {
+   "month": "2024-12",
+   "uptime": 98.09,
+   "uptime_published": null,
+   "chargers": 2795,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.77,
+     "chargers": 93
+    },
+    "Aberdeenshire": {
+     "uptime": 99.32,
+     "chargers": 108
+    },
+    "Angus": {
+     "uptime": 97.65,
+     "chargers": 61
+    },
+    "Argyll and Bute": {
+     "uptime": 98.55,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 96.96,
+     "chargers": 187
+    },
+    "Clackmannanshire": {
+     "uptime": 99.2,
+     "chargers": 40
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.15,
+     "chargers": 213
+    },
+    "Dundee": {
+     "uptime": 96.51,
+     "chargers": 118
+    },
+    "East Ayrshire": {
+     "uptime": 96.91,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.52,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 97.15,
+     "chargers": 49
+    },
+    "East Renfrewshire": {
+     "uptime": 97.26,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.45,
+     "chargers": 101
+    },
+    "Fife": {
+     "uptime": 98.98,
+     "chargers": 110
+    },
+    "Glasgow": {
+     "uptime": 98.25,
+     "chargers": 212
+    },
+    "Highland": {
+     "uptime": 97.3,
+     "chargers": 203
+    },
+    "Inverclyde": {
+     "uptime": 99.77,
+     "chargers": 32
+    },
+    "Midlothian": {
+     "uptime": 99.54,
+     "chargers": 59
+    },
+    "Moray": {
+     "uptime": 96.76,
+     "chargers": 38
+    },
+    "Western Isles": {
+     "uptime": 99.12,
+     "chargers": 45
+    },
+    "North Ayrshire": {
+     "uptime": 98.05,
+     "chargers": 62
+    },
+    "North Lanarkshire": {
+     "uptime": 98.06,
+     "chargers": 140
+    },
+    "Orkney": {
+     "uptime": 98.57,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 97.14,
+     "chargers": 92
+    },
+    "Renfrewshire": {
+     "uptime": 98.41,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 96.82,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 98.74,
+     "chargers": 32
+    },
+    "South Ayrshire": {
+     "uptime": 95.75,
+     "chargers": 45
+    },
+    "South Lanarkshire": {
+     "uptime": 98.3,
+     "chargers": 174
+    },
+    "Stirling": {
+     "uptime": 98.6,
+     "chargers": 127
+    },
+    "West Dunbartonshire": {
+     "uptime": 99.14,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 98.0,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/december-2024-network-performance-summary/"
+  },
+  {
+   "month": "2025-01",
+   "uptime": 99.58,
+   "uptime_published": null,
+   "chargers": 2851,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 98.04,
+     "chargers": 80
+    },
+    "Aberdeenshire": {
+     "uptime": 99.89,
+     "chargers": 124
+    },
+    "Angus": {
+     "uptime": 99.47,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.76,
+     "chargers": 79
+    },
+    "Edinburgh": {
+     "uptime": 99.9,
+     "chargers": 192
+    },
+    "Clackmannanshire": {
+     "uptime": 99.96,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 99.99,
+     "chargers": 47
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.72,
+     "chargers": 215
+    },
+    "Dundee": {
+     "uptime": 99.38,
+     "chargers": 116
+    },
+    "East Ayrshire": {
+     "uptime": 99.98,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 48
+    },
+    "East Renfrewshire": {
+     "uptime": 99.99,
+     "chargers": 24
+    },
+    "Falkirk": {
+     "uptime": 99.99,
+     "chargers": 101
+    },
+    "Fife": {
+     "uptime": 99.81,
+     "chargers": 118
+    },
+    "Glasgow": {
+     "uptime": 99.81,
+     "chargers": 212
+    },
+    "Highland": {
+     "uptime": 99.32,
+     "chargers": 208
+    },
+    "Inverclyde": {
+     "uptime": 99.83,
+     "chargers": 33
+    },
+    "Midlothian": {
+     "uptime": 97.42,
+     "chargers": 57
+    },
+    "Moray": {
+     "uptime": 98.36,
+     "chargers": 41
+    },
+    "North Ayrshire": {
+     "uptime": 99.74,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 99.99,
+     "chargers": 142
+    },
+    "Orkney": {
+     "uptime": 99.99,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 99.97,
+     "chargers": 91
+    },
+    "Renfrewshire": {
+     "uptime": 99.53,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 100.0,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 98.06,
+     "chargers": 47
+    },
+    "South Lanarkshire": {
+     "uptime": 99.88,
+     "chargers": 175
+    },
+    "Stirling": {
+     "uptime": 99.71,
+     "chargers": 149
+    },
+    "West Dunbartonshire": {
+     "uptime": 94.11,
+     "chargers": 31
+    },
+    "West Lothian": {
+     "uptime": 99.99,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/january-2025-performance-summary/"
+  },
+  {
+   "month": "2025-02",
+   "uptime": 99.57,
+   "uptime_published": null,
+   "chargers": 2858,
+   "repeats_previous": 0.09,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 81
+    },
+    "Aberdeenshire": {
+     "uptime": 99.78,
+     "chargers": 123
+    },
+    "Angus": {
+     "uptime": 99.9,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.59,
+     "chargers": 79
+    },
+    "Edinburgh": {
+     "uptime": 99.57,
+     "chargers": 193
+    },
+    "Clackmannanshire": {
+     "uptime": 99.96,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 99.98,
+     "chargers": 46
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.95,
+     "chargers": 216
+    },
+    "Dundee": {
+     "uptime": 99.95,
+     "chargers": 116
+    },
+    "East Ayrshire": {
+     "uptime": 99.01,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.99,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 98.59,
+     "chargers": 47
+    },
+    "East Renfrewshire": {
+     "uptime": 99.99,
+     "chargers": 24
+    },
+    "Falkirk": {
+     "uptime": 100.0,
+     "chargers": 101
+    },
+    "Fife": {
+     "uptime": 99.55,
+     "chargers": 122
+    },
+    "Glasgow": {
+     "uptime": 99.72,
+     "chargers": 214
+    },
+    "Highland": {
+     "uptime": 99.36,
+     "chargers": 210
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Midlothian": {
+     "uptime": 99.06,
+     "chargers": 60
+    },
+    "Moray": {
+     "uptime": 97.96,
+     "chargers": 41
+    },
+    "North Ayrshire": {
+     "uptime": 99.43,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 99.35,
+     "chargers": 142
+    },
+    "Orkney": {
+     "uptime": 99.99,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 99.41,
+     "chargers": 92
+    },
+    "Renfrewshire": {
+     "uptime": 98.9,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.93,
+     "chargers": 32
+    },
+    "South Ayrshire": {
+     "uptime": 99.43,
+     "chargers": 46
+    },
+    "South Lanarkshire": {
+     "uptime": 99.78,
+     "chargers": 171
+    },
+    "Stirling": {
+     "uptime": 99.79,
+     "chargers": 152
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.01,
+     "chargers": 31
+    },
+    "West Lothian": {
+     "uptime": 99.08,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/february-2025-charge-point-performance-summary/"
+  },
+  {
+   "month": "2025-03",
+   "uptime": 99.32,
+   "uptime_published": null,
+   "chargers": 2846,
+   "repeats_previous": 0.09,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 84
+    },
+    "Aberdeenshire": {
+     "uptime": 99.13,
+     "chargers": 125
+    },
+    "Angus": {
+     "uptime": 99.96,
+     "chargers": 61
+    },
+    "Argyll and Bute": {
+     "uptime": 98.69,
+     "chargers": 79
+    },
+    "Edinburgh": {
+     "uptime": 99.6,
+     "chargers": 185
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 98.2,
+     "chargers": 49
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.96,
+     "chargers": 216
+    },
+    "Dundee": {
+     "uptime": 98.98,
+     "chargers": 119
+    },
+    "East Ayrshire": {
+     "uptime": 98.54,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.23,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 99.99,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 99.99,
+     "chargers": 24
+    },
+    "Falkirk": {
+     "uptime": 100.0,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.67,
+     "chargers": 121
+    },
+    "Glasgow": {
+     "uptime": 99.03,
+     "chargers": 218
+    },
+    "Highland": {
+     "uptime": 98.55,
+     "chargers": 216
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Midlothian": {
+     "uptime": 99.98,
+     "chargers": 64
+    },
+    "Moray": {
+     "uptime": 98.25,
+     "chargers": 41
+    },
+    "North Ayrshire": {
+     "uptime": 98.58,
+     "chargers": 63
+    },
+    "North Lanarkshire": {
+     "uptime": 99.75,
+     "chargers": 142
+    },
+    "Orkney": {
+     "uptime": 99.99,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 99.06,
+     "chargers": 92
+    },
+    "Renfrewshire": {
+     "uptime": 97.94,
+     "chargers": 92
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.6,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 99.8,
+     "chargers": 46
+    },
+    "South Lanarkshire": {
+     "uptime": 99.6,
+     "chargers": 171
+    },
+    "Stirling": {
+     "uptime": 99.9,
+     "chargers": 153
+    },
+    "West Dunbartonshire": {
+     "uptime": 95.55,
+     "chargers": 31
+    },
+    "West Lothian": {
+     "uptime": 99.98,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/march-2025-charge-point-performance-summary/"
+  },
+  {
+   "month": "2025-04",
+   "uptime": 99.35,
+   "uptime_published": null,
+   "chargers": 2824,
+   "repeats_previous": 0.09,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 85
+    },
+    "Aberdeenshire": {
+     "uptime": 99.63,
+     "chargers": 121
+    },
+    "Angus": {
+     "uptime": 100.0,
+     "chargers": 61
+    },
+    "Argyll and Bute": {
+     "uptime": 99.83,
+     "chargers": 79
+    },
+    "Edinburgh": {
+     "uptime": 99.77,
+     "chargers": 185
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 98.55,
+     "chargers": 46
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.32,
+     "chargers": 221
+    },
+    "Dundee": {
+     "uptime": 99.13,
+     "chargers": 121
+    },
+    "East Ayrshire": {
+     "uptime": 98.34,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 97.32,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 99.99,
+     "chargers": 24
+    },
+    "Falkirk": {
+     "uptime": 99.95,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.67,
+     "chargers": 120
+    },
+    "Glasgow": {
+     "uptime": 99.66,
+     "chargers": 215
+    },
+    "Highland": {
+     "uptime": 98.92,
+     "chargers": 202
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 31
+    },
+    "Midlothian": {
+     "uptime": 99.89,
+     "chargers": 64
+    },
+    "Moray": {
+     "uptime": 99.04,
+     "chargers": 42
+    },
+    "North Ayrshire": {
+     "uptime": 98.24,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 99.58,
+     "chargers": 142
+    },
+    "Orkney": {
+     "uptime": 99.94,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 98.45,
+     "chargers": 92
+    },
+    "Renfrewshire": {
+     "uptime": 98.32,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 99.63,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 98.93,
+     "chargers": 34
+    },
+    "South Ayrshire": {
+     "uptime": 99.32,
+     "chargers": 45
+    },
+    "South Lanarkshire": {
+     "uptime": 99.6,
+     "chargers": 172
+    },
+    "Stirling": {
+     "uptime": 99.41,
+     "chargers": 153
+    },
+    "West Dunbartonshire": {
+     "uptime": 95.92,
+     "chargers": 31
+    },
+    "West Lothian": {
+     "uptime": 99.7,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/april-2025-charge-point-performance-summary/"
+  },
+  {
+   "month": "2025-05",
+   "uptime": 99.55,
+   "uptime_published": null,
+   "chargers": 2813,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 85
+    },
+    "Aberdeenshire": {
+     "uptime": 99.72,
+     "chargers": 122
+    },
+    "Angus": {
+     "uptime": 99.8,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.82,
+     "chargers": 78
+    },
+    "Edinburgh": {
+     "uptime": 99.08,
+     "chargers": 186
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 99.99,
+     "chargers": 44
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.72,
+     "chargers": 219
+    },
+    "Dundee": {
+     "uptime": 99.58,
+     "chargers": 121
+    },
+    "East Ayrshire": {
+     "uptime": 99.2,
+     "chargers": 75
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 24
+    },
+    "Falkirk": {
+     "uptime": 99.63,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.54,
+     "chargers": 120
+    },
+    "Glasgow": {
+     "uptime": 99.9,
+     "chargers": 215
+    },
+    "Highland": {
+     "uptime": 99.21,
+     "chargers": 200
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 31
+    },
+    "Midlothian": {
+     "uptime": 99.37,
+     "chargers": 64
+    },
+    "Moray": {
+     "uptime": 99.34,
+     "chargers": 40
+    },
+    "North Ayrshire": {
+     "uptime": 99.98,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 99.52,
+     "chargers": 141
+    },
+    "Orkney": {
+     "uptime": 99.93,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 99.89,
+     "chargers": 92
+    },
+    "Renfrewshire": {
+     "uptime": 97.94,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 99.25,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.99,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 99.86,
+     "chargers": 44
+    },
+    "South Lanarkshire": {
+     "uptime": 99.97,
+     "chargers": 172
+    },
+    "Stirling": {
+     "uptime": 99.76,
+     "chargers": 153
+    },
+    "West Dunbartonshire": {
+     "uptime": 94.79,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 99.48,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2025/07/May-Network-Performane-Summary-2025.xlsx"
+  },
+  {
+   "month": "2025-07",
+   "uptime": 99.82,
+   "uptime_published": null,
+   "chargers": 2791,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 84
+    },
+    "Aberdeenshire": {
+     "uptime": 99.69,
+     "chargers": 121
+    },
+    "Angus": {
+     "uptime": 99.94,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.98,
+     "chargers": 78
+    },
+    "Edinburgh": {
+     "uptime": 99.91,
+     "chargers": 174
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 99.96,
+     "chargers": 44
+    },
+    "Dumfries and Galloway": {
+     "uptime": 100.0,
+     "chargers": 217
+    },
+    "Dundee": {
+     "uptime": 99.57,
+     "chargers": 120
+    },
+    "East Ayrshire": {
+     "uptime": 99.94,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.99,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 99.87,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.78,
+     "chargers": 120
+    },
+    "Glasgow": {
+     "uptime": 100.0,
+     "chargers": 232
+    },
+    "Highland": {
+     "uptime": 100.0,
+     "chargers": 194
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 30
+    },
+    "Midlothian": {
+     "uptime": 99.98,
+     "chargers": 61
+    },
+    "Moray": {
+     "uptime": 99.11,
+     "chargers": 39
+    },
+    "North Ayrshire": {
+     "uptime": 99.82,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 99.82,
+     "chargers": 137
+    },
+    "Orkney": {
+     "uptime": 99.75,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 100.0,
+     "chargers": 87
+    },
+    "Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 99.62,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 99.98,
+     "chargers": 45
+    },
+    "South Lanarkshire": {
+     "uptime": 100.0,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 99.69,
+     "chargers": 153
+    },
+    "West Dunbartonshire": {
+     "uptime": 94.24,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 99.51,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/july-2025-charge-point-performance-summary/"
+  },
+  {
+   "month": "2025-08",
+   "uptime": 99.83,
+   "uptime_published": null,
+   "chargers": 2785,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 84
+    },
+    "Aberdeenshire": {
+     "uptime": 99.9,
+     "chargers": 121
+    },
+    "Angus": {
+     "uptime": 100.0,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 98.84,
+     "chargers": 77
+    },
+    "Edinburgh": {
+     "uptime": 99.9,
+     "chargers": 173
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 44
+    },
+    "Dumfries and Galloway": {
+     "uptime": 100.0,
+     "chargers": 216
+    },
+    "Dundee": {
+     "uptime": 99.98,
+     "chargers": 120
+    },
+    "East Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 100.0,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 100.0,
+     "chargers": 120
+    },
+    "Glasgow": {
+     "uptime": 100.0,
+     "chargers": 232
+    },
+    "Highland": {
+     "uptime": 99.97,
+     "chargers": 191
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 30
+    },
+    "Midlothian": {
+     "uptime": 99.99,
+     "chargers": 61
+    },
+    "Moray": {
+     "uptime": 99.72,
+     "chargers": 39
+    },
+    "North Ayrshire": {
+     "uptime": 99.76,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 99.99,
+     "chargers": 137
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 100.0,
+     "chargers": 87
+    },
+    "Renfrewshire": {
+     "uptime": 99.27,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 99.49,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.99,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 45
+    },
+    "South Lanarkshire": {
+     "uptime": 99.99,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 99.59,
+     "chargers": 153
+    },
+    "West Dunbartonshire": {
+     "uptime": 94.29,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 100.0,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2025/09/Network-Performane-Summary-August-2025.xlsx"
+  },
+  {
+   "month": "2025-10",
+   "uptime": 99.9,
+   "uptime_published": null,
+   "chargers": 2782,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 84
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 120
+    },
+    "Angus": {
+     "uptime": 100.0,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 100.0,
+     "chargers": 76
+    },
+    "Edinburgh": {
+     "uptime": 99.82,
+     "chargers": 173
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 44
+    },
+    "Dumfries and Galloway": {
+     "uptime": 100.0,
+     "chargers": 216
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 120
+    },
+    "East Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 100.0,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.47,
+     "chargers": 120
+    },
+    "Glasgow": {
+     "uptime": 100.0,
+     "chargers": 232
+    },
+    "Highland": {
+     "uptime": 100.0,
+     "chargers": 191
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 30
+    },
+    "Midlothian": {
+     "uptime": 99.97,
+     "chargers": 61
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 61
+    },
+    "North Lanarkshire": {
+     "uptime": 100.0,
+     "chargers": 137
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 100.0,
+     "chargers": 87
+    },
+    "Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 89
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 45
+    },
+    "South Lanarkshire": {
+     "uptime": 100.0,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 100.0,
+     "chargers": 153
+    },
+    "West Dunbartonshire": {
+     "uptime": 94.01,
+     "chargers": 30
+    },
+    "West Lothian": {
+     "uptime": 100.0,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2025/11/Network-Performane-Summary-October-2025.xlsx"
+  },
+  {
+   "month": "2025-11",
+   "uptime": 99.84,
+   "uptime_published": null,
+   "chargers": 2738,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 69
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 115
+    },
+    "Angus": {
+     "uptime": 100.0,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.39,
+     "chargers": 75
+    },
+    "Edinburgh": {
+     "uptime": 100.0,
+     "chargers": 171
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 41
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.79,
+     "chargers": 216
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 119
+    },
+    "East Ayrshire": {
+     "uptime": 99.99,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 100.0,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.47,
+     "chargers": 119
+    },
+    "Glasgow": {
+     "uptime": 99.95,
+     "chargers": 232
+    },
+    "Highland": {
+     "uptime": 100.0,
+     "chargers": 189
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 100.0,
+     "chargers": 59
+    },
+    "Moray": {
+     "uptime": 99.96,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 99.66,
+     "chargers": 58
+    },
+    "North Lanarkshire": {
+     "uptime": 99.89,
+     "chargers": 137
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 100.0,
+     "chargers": 87
+    },
+    "Renfrewshire": {
+     "uptime": 98.22,
+     "chargers": 85
+    },
+    "Scottish Borders": {
+     "uptime": 100.0,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.98,
+     "chargers": 35
+    },
+    "South Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 44
+    },
+    "South Lanarkshire": {
+     "uptime": 99.94,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 100.0,
+     "chargers": 152
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.44,
+     "chargers": 28
+    },
+    "West Lothian": {
+     "uptime": 100.0,
+     "chargers": 57
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/02/Network-Performance-Summary-November-2025.xlsx"
+  },
+  {
+   "month": "2025-12",
+   "uptime": 99.82,
+   "uptime_published": null,
+   "chargers": 2613,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 65
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 114
+    },
+    "Angus": {
+     "uptime": 99.99,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.67,
+     "chargers": 70
+    },
+    "Edinburgh": {
+     "uptime": 99.8,
+     "chargers": 171
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 41
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.63,
+     "chargers": 215
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "East Ayrshire": {
+     "uptime": 99.89,
+     "chargers": 76
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.98,
+     "chargers": 21
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 99.99,
+     "chargers": 102
+    },
+    "Fife": {
+     "uptime": 99.5,
+     "chargers": 118
+    },
+    "Glasgow": {
+     "uptime": 99.96,
+     "chargers": 232
+    },
+    "Highland": {
+     "uptime": 99.98,
+     "chargers": 168
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.92,
+     "chargers": 59
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 38
+    },
+    "North Ayrshire": {
+     "uptime": 99.81,
+     "chargers": 58
+    },
+    "North Lanarkshire": {
+     "uptime": 99.83,
+     "chargers": 136
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 99.99,
+     "chargers": 87
+    },
+    "Renfrewshire": {
+     "uptime": 98.32,
+     "chargers": 85
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 99.99,
+     "chargers": 34
+    },
+    "South Ayrshire": {
+     "uptime": 99.99,
+     "chargers": 43
+    },
+    "South Lanarkshire": {
+     "uptime": 99.99,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 100.0,
+     "chargers": 152
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.17,
+     "chargers": 27
+    },
+    "West Lothian": {
+     "uptime": 100.0,
+     "chargers": 56
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/02/Network-Performance-Summary-December-2025.xlsx"
+  },
+  {
+   "month": "2026-01",
+   "uptime": 98.96,
+   "uptime_published": null,
+   "chargers": 2529,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 99.99,
+     "chargers": 57
+    },
+    "Aberdeenshire": {
+     "uptime": 99.98,
+     "chargers": 113
+    },
+    "Angus": {
+     "uptime": 96.72,
+     "chargers": 60
+    },
+    "Argyll and Bute": {
+     "uptime": 99.42,
+     "chargers": 63
+    },
+    "Edinburgh": {
+     "uptime": 98.91,
+     "chargers": 168
+    },
+    "Clackmannanshire": {
+     "uptime": 98.17,
+     "chargers": 39
+    },
+    "Western Isles": {
+     "uptime": 93.17,
+     "chargers": 41
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.42,
+     "chargers": 179
+    },
+    "Dundee": {
+     "uptime": 97.03,
+     "chargers": 33
+    },
+    "East Ayrshire": {
+     "uptime": 99.93,
+     "chargers": 75
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.18,
+     "chargers": 20
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "East Renfrewshire": {
+     "uptime": 96.22,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 98.96,
+     "chargers": 101
+    },
+    "Fife": {
+     "uptime": 99.49,
+     "chargers": 119
+    },
+    "Glasgow": {
+     "uptime": 99.23,
+     "chargers": 231
+    },
+    "Highland": {
+     "uptime": 99.24,
+     "chargers": 144
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.98,
+     "chargers": 59
+    },
+    "Moray": {
+     "uptime": 99.16,
+     "chargers": 37
+    },
+    "North Ayrshire": {
+     "uptime": 99.24,
+     "chargers": 58
+    },
+    "North Lanarkshire": {
+     "uptime": 98.8,
+     "chargers": 136
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Perth and Kinross": {
+     "uptime": 96.9,
+     "chargers": 87
+    },
+    "Renfrewshire": {
+     "uptime": 99.24,
+     "chargers": 85
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 49
+    },
+    "Shetland": {
+     "uptime": 99.94,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 97.75,
+     "chargers": 43
+    },
+    "South Lanarkshire": {
+     "uptime": 98.37,
+     "chargers": 170
+    },
+    "Stirling": {
+     "uptime": 99.96,
+     "chargers": 152
+    },
+    "West Dunbartonshire": {
+     "uptime": 94.28,
+     "chargers": 27
+    },
+    "West Lothian": {
+     "uptime": 100.0,
+     "chargers": 56
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/02/Network-Performance-Summary-January-2026.xlsx"
+  },
+  {
+   "month": "2026-02",
+   "uptime": 99.26,
+   "uptime_published": null,
+   "chargers": 2523,
+   "repeats_previous": 0.06,
+   "areas": {
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 113
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "Aberdeen": {
+     "uptime": 99.99,
+     "chargers": 57
+    },
+    "Edinburgh": {
+     "uptime": 99.99,
+     "chargers": 165
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.99,
+     "chargers": 23
+    },
+    "Moray": {
+     "uptime": 99.99,
+     "chargers": 37
+    },
+    "Renfrewshire": {
+     "uptime": 99.99,
+     "chargers": 85
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 49
+    },
+    "Stirling": {
+     "uptime": 99.98,
+     "chargers": 152
+    },
+    "East Renfrewshire": {
+     "uptime": 99.97,
+     "chargers": 22
+    },
+    "East Ayrshire": {
+     "uptime": 99.94,
+     "chargers": 75
+    },
+    "Shetland": {
+     "uptime": 99.88,
+     "chargers": 33
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.83,
+     "chargers": 178
+    },
+    "Argyll and Bute": {
+     "uptime": 99.82,
+     "chargers": 62
+    },
+    "Midlothian": {
+     "uptime": 99.77,
+     "chargers": 59
+    },
+    "South Ayrshire": {
+     "uptime": 99.73,
+     "chargers": 43
+    },
+    "Highland": {
+     "uptime": 99.44,
+     "chargers": 141
+    },
+    "Fife": {
+     "uptime": 99.38,
+     "chargers": 118
+    },
+    "West Lothian": {
+     "uptime": 99.28,
+     "chargers": 57
+    },
+    "Glasgow": {
+     "uptime": 99.11,
+     "chargers": 231
+    },
+    "North Lanarkshire": {
+     "uptime": 99.05,
+     "chargers": 136
+    },
+    "North Ayrshire": {
+     "uptime": 98.96,
+     "chargers": 58
+    },
+    "Falkirk": {
+     "uptime": 98.93,
+     "chargers": 101
+    },
+    "Perth and Kinross": {
+     "uptime": 98.58,
+     "chargers": 86
+    },
+    "South Lanarkshire": {
+     "uptime": 98.21,
+     "chargers": 170
+    },
+    "Clackmannanshire": {
+     "uptime": 97.75,
+     "chargers": 39
+    },
+    "Angus": {
+     "uptime": 97.31,
+     "chargers": 60
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.29,
+     "chargers": 27
+    },
+    "Western Isles": {
+     "uptime": 96.34,
+     "chargers": 41
+    },
+    "Inverclyde": {
+     "uptime": 93.79,
+     "chargers": 29
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/03/Network-Performance-Summary-February-2026.xlsx"
+  },
+  {
+   "month": "2026-03",
+   "uptime": 99.09,
+   "uptime_published": null,
+   "chargers": 2310,
+   "repeats_previous": 0.16,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 34
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 67
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 30
+    },
+    "East Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 73
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 8
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 33
+    },
+    "South Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 43
+    },
+    "Edinburgh": {
+     "uptime": 99.99,
+     "chargers": 164
+    },
+    "Renfrewshire": {
+     "uptime": 99.99,
+     "chargers": 82
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 47
+    },
+    "East Renfrewshire": {
+     "uptime": 99.97,
+     "chargers": 22
+    },
+    "Orkney": {
+     "uptime": 99.97,
+     "chargers": 33
+    },
+    "Stirling": {
+     "uptime": 99.96,
+     "chargers": 144
+    },
+    "Midlothian": {
+     "uptime": 99.65,
+     "chargers": 59
+    },
+    "Argyll and Bute": {
+     "uptime": 99.41,
+     "chargers": 49
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.26,
+     "chargers": 174
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.19,
+     "chargers": 23
+    },
+    "North Ayrshire": {
+     "uptime": 99.08,
+     "chargers": 56
+    },
+    "Glasgow": {
+     "uptime": 98.93,
+     "chargers": 231
+    },
+    "Highland": {
+     "uptime": 98.9,
+     "chargers": 86
+    },
+    "Falkirk": {
+     "uptime": 98.8,
+     "chargers": 87
+    },
+    "North Lanarkshire": {
+     "uptime": 98.64,
+     "chargers": 136
+    },
+    "Perth and Kinross": {
+     "uptime": 98.64,
+     "chargers": 81
+    },
+    "West Lothian": {
+     "uptime": 98.35,
+     "chargers": 57
+    },
+    "Fife": {
+     "uptime": 98.34,
+     "chargers": 118
+    },
+    "Inverclyde": {
+     "uptime": 98.2,
+     "chargers": 29
+    },
+    "Clackmannanshire": {
+     "uptime": 97.83,
+     "chargers": 38
+    },
+    "South Lanarkshire": {
+     "uptime": 97.79,
+     "chargers": 169
+    },
+    "Western Isles": {
+     "uptime": 97.74,
+     "chargers": 39
+    },
+    "Angus": {
+     "uptime": 97.31,
+     "chargers": 55
+    },
+    "West Dunbartonshire": {
+     "uptime": 96.51,
+     "chargers": 22
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/04/Network-Performance-Summary-March-2026.xlsx"
+  },
+  {
+   "month": "2026-04",
+   "uptime": 99.13,
+   "uptime_published": null,
+   "chargers": 2063,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 13
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Midlothian": {
+     "uptime": 100.0,
+     "chargers": 58
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 28
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 8
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 19
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 30
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 20
+    },
+    "Inverclyde": {
+     "uptime": 99.99,
+     "chargers": 29
+    },
+    "Aberdeenshire": {
+     "uptime": 99.99,
+     "chargers": 52
+    },
+    "Perth and Kinross": {
+     "uptime": 99.98,
+     "chargers": 80
+    },
+    "Scottish Borders": {
+     "uptime": 99.98,
+     "chargers": 41
+    },
+    "Stirling": {
+     "uptime": 99.96,
+     "chargers": 144
+    },
+    "East Ayrshire": {
+     "uptime": 99.95,
+     "chargers": 72
+    },
+    "Argyll and Bute": {
+     "uptime": 99.94,
+     "chargers": 25
+    },
+    "Edinburgh": {
+     "uptime": 99.94,
+     "chargers": 67
+    },
+    "Highland": {
+     "uptime": 99.85,
+     "chargers": 76
+    },
+    "Moray": {
+     "uptime": 99.62,
+     "chargers": 21
+    },
+    "Glasgow": {
+     "uptime": 99.47,
+     "chargers": 231
+    },
+    "Fife": {
+     "uptime": 99.39,
+     "chargers": 118
+    },
+    "Renfrewshire": {
+     "uptime": 99.25,
+     "chargers": 71
+    },
+    "South Ayrshire": {
+     "uptime": 98.77,
+     "chargers": 43
+    },
+    "North Ayrshire": {
+     "uptime": 98.63,
+     "chargers": 54
+    },
+    "Falkirk": {
+     "uptime": 98.62,
+     "chargers": 87
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.57,
+     "chargers": 173
+    },
+    "North Lanarkshire": {
+     "uptime": 98.33,
+     "chargers": 136
+    },
+    "Angus": {
+     "uptime": 98.14,
+     "chargers": 55
+    },
+    "Clackmannanshire": {
+     "uptime": 97.94,
+     "chargers": 38
+    },
+    "West Lothian": {
+     "uptime": 97.92,
+     "chargers": 51
+    },
+    "South Lanarkshire": {
+     "uptime": 97.51,
+     "chargers": 169
+    },
+    "West Dunbartonshire": {
+     "uptime": 96.74,
+     "chargers": 22
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/05/Network-Performance-Summary-April-2026.xlsx"
+  },
+  {
+   "month": "2026-05",
+   "uptime": 99.03,
+   "uptime_published": null,
+   "chargers": 2014,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 28
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 47
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 23
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 19
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 12
+    },
+    "South Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 42
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 38
+    },
+    "West Lothian": {
+     "uptime": 99.99,
+     "chargers": 50
+    },
+    "Shetland": {
+     "uptime": 99.99,
+     "chargers": 10
+    },
+    "Scottish Borders": {
+     "uptime": 99.98,
+     "chargers": 44
+    },
+    "Midlothian": {
+     "uptime": 99.96,
+     "chargers": 58
+    },
+    "Fife": {
+     "uptime": 99.96,
+     "chargers": 105
+    },
+    "Perth and Kinross": {
+     "uptime": 99.96,
+     "chargers": 80
+    },
+    "Highland": {
+     "uptime": 99.88,
+     "chargers": 57
+    },
+    "East Ayrshire": {
+     "uptime": 99.87,
+     "chargers": 72
+    },
+    "Edinburgh": {
+     "uptime": 99.79,
+     "chargers": 65
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.73,
+     "chargers": 25
+    },
+    "East Lothian": {
+     "uptime": 99.64,
+     "chargers": 17
+    },
+    "Argyll and Bute": {
+     "uptime": 99.56,
+     "chargers": 23
+    },
+    "Stirling": {
+     "uptime": 99.56,
+     "chargers": 143
+    },
+    "Falkirk": {
+     "uptime": 99.27,
+     "chargers": 86
+    },
+    "Glasgow": {
+     "uptime": 99.18,
+     "chargers": 229
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.6,
+     "chargers": 173
+    },
+    "East Renfrewshire": {
+     "uptime": 98.57,
+     "chargers": 22
+    },
+    "Renfrewshire": {
+     "uptime": 98.55,
+     "chargers": 70
+    },
+    "Inverclyde": {
+     "uptime": 98.03,
+     "chargers": 29
+    },
+    "Moray": {
+     "uptime": 97.93,
+     "chargers": 20
+    },
+    "South Lanarkshire": {
+     "uptime": 97.88,
+     "chargers": 162
+    },
+    "North Ayrshire": {
+     "uptime": 97.4,
+     "chargers": 54
+    },
+    "North Lanarkshire": {
+     "uptime": 97.26,
+     "chargers": 136
+    },
+    "Angus": {
+     "uptime": 96.84,
+     "chargers": 53
+    },
+    "West Dunbartonshire": {
+     "uptime": 96.57,
+     "chargers": 22
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/06/Network-Performance-Summary-May-2026.xlsx"
+  },
+  {
+   "month": "2026-06",
+   "uptime": 99.0,
+   "uptime_published": null,
+   "chargers": 1946,
+   "repeats_previous": 0.06,
+   "areas": {
+    "Argyll and Bute": {
+     "uptime": 100.0,
+     "chargers": 20
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 12
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 23
+    },
+    "East Ayrshire": {
+     "uptime": 100.0,
+     "chargers": 72
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 17
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 19
+    },
+    "Inverclyde": {
+     "uptime": 99.99,
+     "chargers": 29
+    },
+    "Shetland": {
+     "uptime": 99.99,
+     "chargers": 9
+    },
+    "Aberdeenshire": {
+     "uptime": 99.98,
+     "chargers": 33
+    },
+    "East Dunbartonshire": {
+     "uptime": 99.98,
+     "chargers": 25
+    },
+    "Scottish Borders": {
+     "uptime": 99.98,
+     "chargers": 41
+    },
+    "Edinburgh": {
+     "uptime": 99.97,
+     "chargers": 57
+    },
+    "Perth and Kinross": {
+     "uptime": 99.97,
+     "chargers": 80
+    },
+    "South Ayrshire": {
+     "uptime": 99.87,
+     "chargers": 38
+    },
+    "Clackmannanshire": {
+     "uptime": 99.86,
+     "chargers": 38
+    },
+    "Falkirk": {
+     "uptime": 99.86,
+     "chargers": 86
+    },
+    "Aberdeen": {
+     "uptime": 99.7,
+     "chargers": 23
+    },
+    "Stirling": {
+     "uptime": 99.68,
+     "chargers": 139
+    },
+    "Fife": {
+     "uptime": 99.67,
+     "chargers": 102
+    },
+    "Midlothian": {
+     "uptime": 99.67,
+     "chargers": 58
+    },
+    "Glasgow": {
+     "uptime": 99.06,
+     "chargers": 225
+    },
+    "South Lanarkshire": {
+     "uptime": 98.88,
+     "chargers": 162
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.63,
+     "chargers": 172
+    },
+    "Renfrewshire": {
+     "uptime": 98.56,
+     "chargers": 69
+    },
+    "East Lothian": {
+     "uptime": 98.3,
+     "chargers": 17
+    },
+    "West Lothian": {
+     "uptime": 98.02,
+     "chargers": 50
+    },
+    "Highland": {
+     "uptime": 97.81,
+     "chargers": 45
+    },
+    "West Dunbartonshire": {
+     "uptime": 97.26,
+     "chargers": 22
+    },
+    "North Ayrshire": {
+     "uptime": 97.03,
+     "chargers": 53
+    },
+    "North Lanarkshire": {
+     "uptime": 96.65,
+     "chargers": 135
+    },
+    "Angus": {
+     "uptime": 96.48,
+     "chargers": 53
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/07/Network-Performance-Summary-June-2026.xlsx"
+  },
+  {
+   "month": "2026-07",
+   "uptime": 98.93,
+   "uptime_published": null,
+   "chargers": 1903,
+   "repeats_previous": 0.03,
+   "areas": {
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 27
+    },
+    "Dundee": {
+     "uptime": 100.0,
+     "chargers": 23
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 19
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 9
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 11
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 37
+    },
+    "Inverclyde": {
+     "uptime": 100.0,
+     "chargers": 29
+    },
+    "South Ayrshire": {
+     "uptime": 99.99,
+     "chargers": 38
+    },
+    "Argyll and Bute": {
+     "uptime": 99.99,
+     "chargers": 19
+    },
+    "Highland": {
+     "uptime": 99.99,
+     "chargers": 40
+    },
+    "Scottish Borders": {
+     "uptime": 99.98,
+     "chargers": 40
+    },
+    "Moray": {
+     "uptime": 99.97,
+     "chargers": 17
+    },
+    "Midlothian": {
+     "uptime": 99.93,
+     "chargers": 58
+    },
+    "Fife": {
+     "uptime": 99.88,
+     "chargers": 102
+    },
+    "Falkirk": {
+     "uptime": 99.8,
+     "chargers": 86
+    },
+    "Perth and Kinross": {
+     "uptime": 99.66,
+     "chargers": 80
+    },
+    "South Lanarkshire": {
+     "uptime": 99.57,
+     "chargers": 162
+    },
+    "East Ayrshire": {
+     "uptime": 99.32,
+     "chargers": 72
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.2,
+     "chargers": 172
+    },
+    "Stirling": {
+     "uptime": 99.14,
+     "chargers": 138
+    },
+    "Edinburgh": {
+     "uptime": 98.96,
+     "chargers": 40
+    },
+    "North Ayrshire": {
+     "uptime": 98.82,
+     "chargers": 53
+    },
+    "East Dunbartonshire": {
+     "uptime": 98.74,
+     "chargers": 25
+    },
+    "Renfrewshire": {
+     "uptime": 98.72,
+     "chargers": 69
+    },
+    "Aberdeen": {
+     "uptime": 98.59,
+     "chargers": 13
+    },
+    "Glasgow": {
+     "uptime": 97.72,
+     "chargers": 225
+    },
+    "West Lothian": {
+     "uptime": 97.39,
+     "chargers": 50
+    },
+    "North Lanarkshire": {
+     "uptime": 97.09,
+     "chargers": 135
+    },
+    "Angus": {
+     "uptime": 96.52,
+     "chargers": 53
+    },
+    "West Dunbartonshire": {
+     "uptime": 96.4,
+     "chargers": 22
+    },
+    "East Lothian": {
+     "uptime": 96.35,
+     "chargers": 17
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/08/Network-Performance-Summary-July-2026.xlsx"
+  },
+  {
+   "month": "2026-08",
+   "uptime": 98.85,
+   "uptime_published": null,
+   "chargers": 1851,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 21
+    },
+    "Argyll and Bute": {
+     "uptime": 100.0,
+     "chargers": 17
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 11
+    },
+    "East Lothian": {
+     "uptime": 100.0,
+     "chargers": 17
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 11
+    },
+    "Midlothian": {
+     "uptime": 100.0,
+     "chargers": 57
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 25
+    },
+    "Edinburgh": {
+     "uptime": 100.0,
+     "chargers": 35
+    },
+    "Falkirk": {
+     "uptime": 100.0,
+     "chargers": 86
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 8
+    },
+    "Fife": {
+     "uptime": 100.0,
+     "chargers": 99
+    },
+    "Highland": {
+     "uptime": 100.0,
+     "chargers": 38
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 7
+    },
+    "Scottish Borders": {
+     "uptime": 100.0,
+     "chargers": 40
+    },
+    "Clackmannanshire": {
+     "uptime": 99.89,
+     "chargers": 37
+    },
+    "North Ayrshire": {
+     "uptime": 99.64,
+     "chargers": 53
+    },
+    "South Ayrshire": {
+     "uptime": 99.58,
+     "chargers": 38
+    },
+    "Perth and Kinross": {
+     "uptime": 99.23,
+     "chargers": 81
+    },
+    "Stirling": {
+     "uptime": 99.21,
+     "chargers": 137
+    },
+    "South Lanarkshire": {
+     "uptime": 99.16,
+     "chargers": 162
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.1,
+     "chargers": 172
+    },
+    "Glasgow": {
+     "uptime": 98.88,
+     "chargers": 215
+    },
+    "East Ayrshire": {
+     "uptime": 98.85,
+     "chargers": 72
+    },
+    "Inverclyde": {
+     "uptime": 97.92,
+     "chargers": 29
+    },
+    "Angus": {
+     "uptime": 97.88,
+     "chargers": 52
+    },
+    "Renfrewshire": {
+     "uptime": 97.18,
+     "chargers": 69
+    },
+    "West Lothian": {
+     "uptime": 96.9,
+     "chargers": 50
+    },
+    "West Dunbartonshire": {
+     "uptime": 96.5,
+     "chargers": 22
+    },
+    "North Lanarkshire": {
+     "uptime": 95.52,
+     "chargers": 135
+    },
+    "Dundee": {
+     "uptime": 95.27,
+     "chargers": 23
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/10/Network-Performance-Summary-Aug-2026.xlsx"
+  },
+  {
+   "month": "2026-09",
+   "uptime": 98.52,
+   "uptime_published": null,
+   "chargers": 1784,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 5
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 17
+    },
+    "Angus": {
+     "uptime": 98.06,
+     "chargers": 51
+    },
+    "Argyll and Bute": {
+     "uptime": 100.0,
+     "chargers": 13
+    },
+    "Edinburgh": {
+     "uptime": 95.37,
+     "chargers": 26
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 37
+    },
+    "Western Isles": {
+     "uptime": 99.99,
+     "chargers": 10
+    },
+    "Dumfries and Galloway": {
+     "uptime": 99.2,
+     "chargers": 168
+    },
+    "Dundee": {
+     "uptime": 90.66,
+     "chargers": 20
+    },
+    "East Ayrshire": {
+     "uptime": 96.81,
+     "chargers": 69
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 25
+    },
+    "East Lothian": {
+     "uptime": 93.79,
+     "chargers": 15
+    },
+    "East Renfrewshire": {
+     "uptime": 100.0,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 99.71,
+     "chargers": 85
+    },
+    "Fife": {
+     "uptime": 100.0,
+     "chargers": 98
+    },
+    "Glasgow": {
+     "uptime": 99.04,
+     "chargers": 211
+    },
+    "Highland": {
+     "uptime": 99.97,
+     "chargers": 30
+    },
+    "Inverclyde": {
+     "uptime": 96.55,
+     "chargers": 29
+    },
+    "Midlothian": {
+     "uptime": 99.91,
+     "chargers": 57
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 7
+    },
+    "North Ayrshire": {
+     "uptime": 96.41,
+     "chargers": 52
+    },
+    "North Lanarkshire": {
+     "uptime": 96.59,
+     "chargers": 131
+    },
+    "Orkney": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "Perth and Kinross": {
+     "uptime": 99.71,
+     "chargers": 81
+    },
+    "Renfrewshire": {
+     "uptime": 97.19,
+     "chargers": 67
+    },
+    "Scottish Borders": {
+     "uptime": 99.99,
+     "chargers": 40
+    },
+    "Shetland": {
+     "uptime": 100.0,
+     "chargers": 7
+    },
+    "South Ayrshire": {
+     "uptime": 98.93,
+     "chargers": 37
+    },
+    "South Lanarkshire": {
+     "uptime": 98.93,
+     "chargers": 160
+    },
+    "Stirling": {
+     "uptime": 99.22,
+     "chargers": 136
+    },
+    "West Dunbartonshire": {
+     "uptime": 93.62,
+     "chargers": 22
+    },
+    "West Lothian": {
+     "uptime": 96.55,
+     "chargers": 46
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/10/September-Network-Performance-Summary.xlsx"
+  },
+  {
+   "month": "2026-10",
+   "uptime": 98.74,
+   "uptime_published": null,
+   "chargers": 1765,
+   "repeats_previous": 0.0,
+   "areas": {
+    "Aberdeen": {
+     "uptime": 100.0,
+     "chargers": 5
+    },
+    "Aberdeenshire": {
+     "uptime": 100.0,
+     "chargers": 16
+    },
+    "Angus": {
+     "uptime": 97.54,
+     "chargers": 51
+    },
+    "Argyll and Bute": {
+     "uptime": 100.0,
+     "chargers": 13
+    },
+    "Edinburgh": {
+     "uptime": 89.39,
+     "chargers": 14
+    },
+    "Clackmannanshire": {
+     "uptime": 100.0,
+     "chargers": 37
+    },
+    "Western Isles": {
+     "uptime": 100.0,
+     "chargers": 10
+    },
+    "Dumfries and Galloway": {
+     "uptime": 98.73,
+     "chargers": 168
+    },
+    "Dundee": {
+     "uptime": 95.87,
+     "chargers": 20
+    },
+    "East Ayrshire": {
+     "uptime": 99.02,
+     "chargers": 69
+    },
+    "East Dunbartonshire": {
+     "uptime": 100.0,
+     "chargers": 25
+    },
+    "East Lothian": {
+     "uptime": 96.58,
+     "chargers": 15
+    },
+    "East Renfrewshire": {
+     "uptime": 96.92,
+     "chargers": 22
+    },
+    "Falkirk": {
+     "uptime": 99.77,
+     "chargers": 85
+    },
+    "Fife": {
+     "uptime": 100.0,
+     "chargers": 98
+    },
+    "Glasgow": {
+     "uptime": 99.41,
+     "chargers": 210
+    },
+    "Highland": {
+     "uptime": 99.98,
+     "chargers": 29
+    },
+    "Inverclyde": {
+     "uptime": 94.57,
+     "chargers": 28
+    },
+    "Midlothian": {
+     "uptime": 98.93,
+     "chargers": 57
+    },
+    "Moray": {
+     "uptime": 100.0,
+     "chargers": 7
+    },
+    "North Ayrshire": {
+     "uptime": 97.64,
+     "chargers": 52
+    },
+    "North Lanarkshire": {
+     "uptime": 98.29,
+     "chargers": 131
+    },
+    "Orkney": {
+     "uptime": 99.56,
+     "chargers": 10
+    },
+    "Perth and Kinross": {
+     "uptime": 99.94,
+     "chargers": 80
+    },
+    "Renfrewshire": {
+     "uptime": 95.99,
+     "chargers": 67
+    },
+    "Scottish Borders": {
+     "uptime": 99.98,
+     "chargers": 40
+    },
+    "Shetland": {
+     "uptime": 99.72,
+     "chargers": 6
+    },
+    "South Ayrshire": {
+     "uptime": 99.63,
+     "chargers": 37
+    },
+    "South Lanarkshire": {
+     "uptime": 99.12,
+     "chargers": 159
+    },
+    "Stirling": {
+     "uptime": 99.21,
+     "chargers": 136
+    },
+    "West Dunbartonshire": {
+     "uptime": 93.69,
+     "chargers": 22
+    },
+    "West Lothian": {
+     "uptime": 98.18,
+     "chargers": 46
+    }
+   },
+   "source": "https://chargeplacescotland.org/wp-content/uploads/2026/11/October-Network-Performance-Summary_Oct-26_.xlsx"
+  }
+ ]
+}

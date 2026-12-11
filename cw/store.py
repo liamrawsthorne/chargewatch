@@ -1,0 +1,69 @@
+"""SQLite storage. One writer (the collector); the web server opens it read-only."""
+
+import json
+import sqlite3
+import threading
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sockets (
+    uid TEXT PRIMARY KEY,
+    feed TEXT, ref TEXT, loc TEXT, site TEXT, address TEXT, city TEXT, postcode TEXT,
+    lat REAL, lon REAL, kw REAL, plugs TEXT,
+    updated_ms INTEGER,          -- the feed's own last_updated for this socket
+    status TEXT,                 -- latest status
+    status_since_ms INTEGER,     -- when we first saw the latest status
+    first_ms INTEGER,            -- when we first saw this socket
+    last_ms INTEGER,             -- when we last saw it in the feed
+    present INTEGER DEFAULT 1    -- 0 once it has dropped out of the feed
+);
+CREATE INDEX IF NOT EXISTS sockets_ref ON sockets(feed, ref);
+
+-- One row per unbroken stretch of the same status. The open row of each socket is
+-- extended at every poll, so the web page always sees time up to the last poll.
+CREATE TABLE IF NOT EXISTS runs (
+    id INTEGER PRIMARY KEY,
+    uid TEXT, status TEXT, start_ms INTEGER, end_ms INTEGER, open INTEGER
+);
+CREATE INDEX IF NOT EXISTS runs_end ON runs(end_ms);
+CREATE INDEX IF NOT EXISTS runs_open ON runs(open);
+
+CREATE TABLE IF NOT EXISTS changes (uid TEXT, t_ms INTEGER, old TEXT, new TEXT);
+CREATE INDEX IF NOT EXISTS changes_t ON changes(t_ms);
+
+CREATE TABLE IF NOT EXISTS owners (ref TEXT PRIMARY KEY, owner TEXT);
+
+CREATE TABLE IF NOT EXISTS polls (feed TEXT, t_ms INTEGER, sockets INTEGER, changed INTEGER);
+
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+"""
+
+
+class Store:
+    def __init__(self, path):
+        self.path = path
+        self.conn = sqlite3.connect(path, check_same_thread=False, timeout=30)
+        self.conn.execute("PRAGMA journal_mode=WAL")
+        self.conn.execute("PRAGMA synchronous=NORMAL")
+        self.conn.executescript(SCHEMA)
+        self.conn.commit()
+        self.lock = threading.Lock()
+
+    def set_meta(self, **items):
+        with self.lock, self.conn:
+            self.conn.executemany(
+                "INSERT INTO meta(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                [(k, json.dumps(v)) for k, v in items.items()],
+            )
+
+    def get_meta(self, key, default=None):
+        return read_meta(self.conn, key, default)
+
+    def save_owners(self, owners):
+        with self.lock, self.conn:
+            self.conn.execute("DELETE FROM owners")
+            self.conn.executemany("INSERT INTO owners(ref, owner) VALUES (?, ?)", list(owners.items()))
+
+
+def read_meta(conn, key, default=None):
+    row = conn.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+    return json.loads(row[0]) if row else default

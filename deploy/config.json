@@ -1,0 +1,9 @@
+{
+  "_about": "Settings for the scheduled GitHub version. The workflow polls once per run, so gaps up to 90 minutes are counted to allow for GitHub's scheduling delays.",
+  "app_name": "chargewatch/0.2 (+https://github.com/liamrawsthorne/chargewatch)",
+  "poll_minutes": 15,
+  "max_gap_minutes": 90,
+  "database": "../chargewatch.db",
+  "area": "scotland",
+  "silent_days": 30
+}

@@ -1,0 +1,64 @@
+# Polls the charger feed every 15 minutes, keeps the history on the "data" branch,
+# and publishes the map page with GitHub Pages.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+name: Update Chargewatch
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: chargewatch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Get the saved history
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth=1 origin data
+            git show FETCH_HEAD:chargewatch.db.gz | gunzip > chargewatch.db
+            echo "Restored $(du -h chargewatch.db | cut -f1) of history"
+          else
+            echo "No history yet: starting fresh"
+          fi
+
+      - name: Poll the feeds
+        run: python3 chargewatch.py poll --config deploy/config.json
+
+      - name: Build the site
+        run: python3 chargewatch.py export site --config deploy/config.json
+
+      - name: Save the history
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/data && cd /tmp/data
+          git init -q -b data
+          gzip -9 -c "$GITHUB_WORKSPACE/chargewatch.db" > chargewatch.db.gz
+          printf 'Chargewatch history, replaced on every run. Unzip and open with SQLite.\n' > README.md
+          git add . && git -c user.name="chargewatch" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "History at $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:data
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

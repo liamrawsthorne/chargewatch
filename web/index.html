@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chargewatch: are Scotland's public EV chargers working?</title>
+  <meta name="description" content="How often Scotland's public electric vehicle chargers actually work, from the operators' own live data.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f2a30'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%2316a37f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Chargewatch home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M18 5 9 18h6l-2 9 10-14h-6z"/></svg>
+      <span class="brand-name">Chargewatch</span>
+    </a>
+    <p class="bar-meta" id="clock">Loading charger status…</p>
+    <div class="window" role="group" aria-label="Time period for the figures">
+      <button type="button" data-window="24h" aria-pressed="false">24 hours</button>
+      <button type="button" data-window="7d" aria-pressed="true">7 days</button>
+      <button type="button" data-window="30d" aria-pressed="false">30 days</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="top">
+    <section class="story" aria-labelledby="lede-title">
+      <h1 id="lede-title" class="lede-main">Checking Scotland's public chargers…</h1>
+      <p class="lede-sub" id="lede-sub"></p>
+
+      <figure class="board" aria-labelledby="board-caption">
+        <figcaption id="board-caption">Every charger still reporting to ChargePlace Scotland, one dot each. Select a dot to find it on the map.</figcaption>
+        <div id="board" class="board-grid" role="list"></div>
+        <ul class="key" id="key"></ul>
+      </figure>
+
+      <section class="period" aria-labelledby="period-title">
+        <h2 id="period-title">Over the last 7 days</h2>
+        <dl id="period"></dl>
+        <p class="note" id="regs-note"></p>
+      </section>
+    </section>
+
+    <section class="map-wrap" aria-label="Map of chargers">
+      <div class="map-tools">
+        <div class="seg" role="group" aria-label="Which chargers to show">
+          <button type="button" data-speed="all" aria-pressed="true">All chargers</button>
+          <button type="button" data-speed="rapid" aria-pressed="false">Rapid, 50 kW and up</button>
+        </div>
+        <label class="check"><input type="checkbox" id="show-quiet"> Show chargers that have gone quiet</label>
+      </div>
+      <div id="map" role="region" aria-label="Map of charging sites"></div>
+    </section>
+    </div>
+
+    <section class="broken" aria-labelledby="broken-title">
+      <h2 id="broken-title">Out of order now</h2>
+      <p class="section-intro" id="broken-intro"></p>
+      <ol class="list" id="broken-list"></ol>
+    </section>
+
+    <section class="areas" aria-labelledby="areas-title">
+      <h2 id="areas-title">By council area</h2>
+      <p class="section-intro">Chargers still reporting to ChargePlace Scotland in each area, whoever owns them, sorted by the share that work right now.</p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col" class="num">Chargers</th>
+            <th scope="col">Working now</th>
+            <th scope="col" class="num opt">Gone quiet</th>
+          </tr>
+        </thead>
+        <tbody id="area-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="official" aria-labelledby="official-title">
+      <h2 id="official-title">The official figures</h2>
+      <p class="section-intro wide" id="official-intro"></p>
+      <div class="official-grid">
+        <figure class="dumbbell-fig">
+          <figcaption id="dumbbell-caption">Share of time working, by council area</figcaption>
+          <ul class="legend" id="official-legend"></ul>
+          <div id="dumbbell" class="dumbbell"></div>
+        </figure>
+        <div class="official-side">
+          <h3 id="silent-rated-title">Rated 100% while silent</h3>
+          <p class="section-intro" id="silent-rated-intro"></p>
+          <ol class="list" id="silent-rated"></ol>
+          <p class="note" id="official-counts"></p>
+        </div>
+      </div>
+      <p class="note wide" id="official-caveat"></p>
+
+      <div class="history" id="history">
+        <div class="history-head">
+          <h3 id="history-title">Official figures since 2022</h3>
+          <label class="select">Area
+            <select id="history-area"><option value="">All of Scotland</option></select>
+          </label>
+        </div>
+        <p class="section-intro wide" id="history-intro"></p>
+        <div class="history-charts">
+          <figure><figcaption>Published uptime</figcaption><div id="hist-up" class="chart"></div></figure>
+          <figure><figcaption>Chargers listed</figcaption><div id="hist-n" class="chart"></div></figure>
+        </div>
+        <p class="note wide" id="history-note"></p>
+      </div>
+    </section>
+
+    <section class="quiet" aria-labelledby="quiet-title">
+      <h2 id="quiet-title">Gone quiet</h2>
+      <div class="quiet-body">
+        <p id="quiet-text"></p>
+        <ol class="quiet-list" id="quiet-list"></ol>
+      </div>
+    </section>
+
+    <section class="trend" aria-labelledby="trend-title">
+      <h2 id="trend-title">Sockets working over time</h2>
+      <div id="trend" class="chart"></div>
+    </section>
+
+    <details class="method">
+      <summary>How Chargewatch works</summary>
+      <div class="method-body">
+        <p>Under the Public Charge Point Regulations 2023, charge point operators must publish the live status of every socket, free and in a standard format (OCPI). Chargewatch reads ChargePlace Scotland's feed every few minutes and keeps a history of every status change.</p>
+        <p><strong>Working</strong> means a socket reports available, charging, reserved or blocked (a car is in the bay). <strong>Out of order</strong> means it reports inoperative or out of order. <strong>No signal</strong> means it reports unknown: the charger isn't telling the network anything. A charger is <strong>fully working</strong> when all its sockets work, and has <strong>a socket down</strong> when some do and some don't.</p>
+        <p>Chargers that have reported nothing for <span id="silent-days">30</span> days or more have <strong>gone quiet</strong>. ChargePlace Scotland is closing in 2026 and councils are moving their chargers to other networks, which take them off this feed. These chargers are left out of every other figure.</p>
+        <p>Times are only counted while Chargewatch was running. "Since" times for chargers that were already out of order when tracking began are a minimum.</p>
+        <p>The official figures are ChargePlace Scotland's latest monthly performance spreadsheets: uptime for each council area, and a reliability percentage for each charger. ChargePlace Scotland doesn't count a lost connection as a fault, so those figures are compared with Chargewatch's both ways: with no signal counted as not working, and counted as working.</p>
+        <p>Owners come from ChargePlace Scotland's asset register. Council areas come from the ONS boundaries for Scotland's 32 councils.</p>
+        <p class="sources">Charger data: ChargePlace Scotland open data, published under the Public Charge Point Regulations 2023. Official figures: ChargePlace Scotland monthly charge point performance. Council boundaries: Office for National Statistics, Open Government Licence v3.0, contains OS data © Crown copyright and database right 2024. Map data © OpenStreetMap contributors.</p>
+      </div>
+    </details>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
