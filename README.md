@@ -1,5 +1,7 @@
 # Chargewatch
 
+**Live page: [liamrawsthorne.github.io/chargewatch](https://liamrawsthorne.github.io/chargewatch/)**, updated about every 15 minutes.
+
 Chargewatch checks how often Scotland's public electric vehicle chargers actually work. It reads the live status that charge point operators must publish by law and logs every change. From that log it shows which chargers are working, which are out of order, and which have gone quiet.
 
 ![The map page: every charger on ChargePlace Scotland, coloured and shaped by whether it works](docs/map.png)
