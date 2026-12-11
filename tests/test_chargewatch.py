@@ -379,6 +379,14 @@ class HostedTests(Base):
         self.assertEqual(state["schedule_minutes"], 15)
         self.assertEqual(state["now"]["working"], 1)
         self.assertTrue(state["official_history"])
+        # Page files carry a version so browsers never pair a new page with an old script.
+        with open(os.path.join(out, "index.html")) as fh:
+            page = fh.read()
+        self.assertRegex(page, r'href="style\.css\?v=[0-9a-f]{10}"')
+        self.assertRegex(page, r'src="app\.js\?v=[0-9a-f]{10}"')
+        self.assertIn("leaflet.min.js\"", page)   # outside links left alone
+        with open(os.path.join(out, "charger.html")) as fh:
+            self.assertRegex(fh.read(), r'src="charger\.js\?v=[0-9a-f]{10}"')
 
     def test_one_shot_source_stops_after_one_round(self):
         from cw.sources import FeedSource

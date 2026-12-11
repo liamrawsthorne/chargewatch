@@ -107,6 +107,32 @@ def cmd_poll(cfg, store):
     print(f"Polled at {time.strftime('%H:%M:%S')}. Data clock: {store.get_meta('data_clock_ms')}")
 
 
+def stamp_assets(folder):
+    """Give each local CSS and JS link a version from the file's contents.
+
+    Static hosts tell browsers to keep files for a while (GitHub Pages: ten
+    minutes), so after an update a phone could pair a new page with an old
+    script. A changed file gets a new address, so it is always fetched fresh.
+    """
+    import hashlib, re
+    versions = {}
+    for name in os.listdir(folder):
+        if name.endswith((".css", ".js")):
+            with open(os.path.join(folder, name), "rb") as f:
+                versions[name] = hashlib.sha256(f.read()).hexdigest()[:10]
+    for name in os.listdir(folder):
+        if not name.endswith(".html"):
+            continue
+        path = os.path.join(folder, name)
+        with open(path, encoding="utf-8") as f:
+            html = f.read()
+        html = re.sub(r'(href|src)="([\w.-]+\.(?:css|js))"',
+                      lambda m: f'{m.group(1)}="{m.group(2)}?v={versions[m.group(2)]}"' if m.group(2) in versions else m.group(0),
+                      html)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html)
+
+
 def cmd_export(cfg, folder):
     """The map page and its data as plain files, for any static host such as GitHub Pages."""
     from cw.stats import build_state
@@ -116,6 +142,7 @@ def cmd_export(cfg, folder):
         src = os.path.join(WEB_DIR, name)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(folder, name))
+    stamp_assets(folder)
     from cw import chargers as chargers_mod, feeds
     os.makedirs(os.path.join(folder, "api", "charger"), exist_ok=True)
     os.makedirs(os.path.join(folder, "feeds", "charger"), exist_ok=True)
