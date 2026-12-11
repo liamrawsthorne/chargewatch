@@ -67,7 +67,7 @@ The page appears at `https://<your-username>.github.io/<repository>/`. GitHub so
 - **The headline**: how many of the chargers still reporting are fully working right now.
 - **One dot per charger**, grouped by state. Select a dot to find it on the map.
 - **The map**, with each site shaped and coloured by its state. You can show only rapid chargers (50 kW and up), or include the chargers that have gone quiet.
-- **Time figures** for the last 24 hours, 7 days or 30 days: the share of socket time working, out of order and with no signal, plus the regulations' figure for comparison.
+- **Time figures** for the last 24 hours, 7 days or 30 days: the share of socket time working, out of order and with no signal, plus the regulations' figure for comparison. The period switch sits beside the figures it changes, and a longer period only opens up once there's more data than the shorter one covers.
 - **Out of order now**, longest first.
 - **By council area**, sorted by the share of chargers working right now.
 - **The official figures** next to Chargewatch's, for each council area, and the chargers ChargePlace Scotland rated 99% or better while they were silent.

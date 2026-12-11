@@ -19,11 +19,6 @@
       <span class="brand-name">Chargewatch</span>
     </a>
     <p class="bar-meta" id="clock">Loading charger status…</p>
-    <div class="window" role="group" aria-label="Time period for the figures">
-      <button type="button" data-window="24h" aria-pressed="false">24 hours</button>
-      <button type="button" data-window="7d" aria-pressed="true">7 days</button>
-      <button type="button" data-window="30d" aria-pressed="false">30 days</button>
-    </div>
   </header>
 
   <main class="layout">
@@ -39,7 +34,11 @@
       </figure>
 
       <section class="period" aria-labelledby="period-title">
-        <h2 id="period-title">Over the last 7 days</h2>
+        <div class="section-head">
+          <h2 id="period-title">Over time</h2>
+          <div class="window-slot"></div>
+        </div>
+        <p class="window-note" id="window-note" hidden></p>
         <dl id="period"></dl>
         <p class="note" id="regs-note"></p>
       </section>
@@ -122,7 +121,10 @@
     </section>
 
     <section class="trend" aria-labelledby="trend-title">
-      <h2 id="trend-title">Sockets working over time</h2>
+      <div class="section-head">
+        <h2 id="trend-title">Sockets working over time</h2>
+        <div class="window-slot"></div>
+      </div>
       <div id="trend" class="chart"></div>
     </section>
 

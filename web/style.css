@@ -45,13 +45,17 @@ button { font: inherit; color: inherit; }
 .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
 .bar-meta { flex: 1 1 18rem; color: #c5d3d5; font-size: 0.9rem; }
 .window, .seg { display: inline-flex; border-radius: 999px; padding: 3px; gap: 2px; }
-.window { background: rgba(255, 255, 255, 0.12); }
 .window button, .seg button {
   border: 0; background: transparent; cursor: pointer;
   padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.9rem;
 }
-.window button { color: #dbe5e6; }
-.window button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 700; }
+/* The period switch sits beside the figures it changes. */
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.window { background: var(--surface); border: 1px solid var(--rule); }
+.window button { color: var(--ink-2); padding: 0.25rem 0.7rem; font-size: 0.85rem; }
+.window button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
+.window button:disabled { color: #a7b4b6; cursor: not-allowed; }
+.window-note { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
 
 /* Layout. The story and the map sit in their own grid, so the sticky map stops
    at the end of it instead of sliding over the sections below. */
@@ -117,7 +121,7 @@ button { font: inherit; color: inherit; }
 .s-ring { fill: none; stroke: #fff; stroke-width: 1.5; }
 
 /* Period figures */
-.period h2 { margin-bottom: 0.6rem; }
+.period .section-head { margin-bottom: 0.6rem; }
 .period dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
 .period dt, .period dd { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
 .period dt { color: var(--ink-2); }

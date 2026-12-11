@@ -78,7 +78,17 @@ function shapeEl(state, cls) {
   return s;
 }
 
-let windowKey = "7d";
+// Time periods for the figures that cover a span of time. A longer period is only
+// offered once there's more data than the shorter one covers, so every button
+// shows something different.
+const WINDOWS = [
+  { key: "24h", hours: 24, label: "24 hours" },
+  { key: "7d", hours: 168, label: "7 days" },
+  { key: "30d", hours: 720, label: "30 days" },
+];
+let windowKey = "24h";
+let windowChosen = false;
+const windowAvailable = (d, i) => i === 0 || d.tracked_hours > WINDOWS[i - 1].hours;
 let speed = "all";
 let showQuiet = false;
 let lastData = null;
@@ -329,6 +339,33 @@ boardEl.addEventListener("click", (e) => {
   const btn = e.target.closest(".dot");
   if (btn) { hideTip(); showSite(btn.dataset.loc); }
 });
+
+function renderWindows(d) {
+  for (const slot of document.querySelectorAll(".window-slot")) {
+    slot.textContent = "";
+    const group = el("div", { class: "window", role: "group", "aria-label": "Time period for these figures" });
+    WINDOWS.forEach((w, i) => {
+      const ok = windowAvailable(d, i);
+      const unlock = i ? d.first_data_ms + WINDOWS[i - 1].hours * 3_600_000 : null;
+      group.append(el("button", {
+        type: "button",
+        "aria-pressed": String(w.key === windowKey),
+        disabled: ok ? null : "",
+        title: ok ? null : `Available from ${when(unlock)}, once there's more than ${WINDOWS[i - 1].label} of data`,
+        text: w.label,
+        onclick: () => { windowKey = w.key; windowChosen = true; load(); },
+      }));
+    });
+    slot.append(group);
+  }
+  const locked = WINDOWS.map((w, i) => ({ w, i })).filter(({ i }) => !windowAvailable(d, i));
+  const note = document.getElementById("window-note");
+  note.hidden = !locked.length;
+  note.textContent = locked.length
+    ? "Longer periods open up as data builds: " +
+      locked.map(({ w, i }) => `${w.label} from ${when(d.first_data_ms + WINDOWS[i - 1].hours * 3_600_000)}`).join(", ") + "."
+    : "";
+}
 
 function renderPeriod(d) {
   const title = document.getElementById("period-title");
@@ -832,7 +869,17 @@ async function load() {
     const res = await fetch(`api/state-${encodeURIComponent(windowKey)}.json`, { cache: "no-store" });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || `The server answered ${res.status}.`);
+    // Until someone picks a period, show the longest one there's data for.
+    if (!windowChosen) {
+      let best = 0;
+      WINDOWS.forEach((w, i) => { if (windowAvailable(body, i)) best = i; });
+      if (WINDOWS[best].key !== windowKey) {
+        windowKey = WINDOWS[best].key;
+        return load();
+      }
+    }
     lastData = body;
+    renderWindows(body);
     document.getElementById("silent-days").textContent = body.silent_days;
     renderClock(body);
     renderLede(body);
@@ -854,13 +901,6 @@ async function load() {
   }
 }
 
-document.querySelectorAll(".window button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    windowKey = btn.dataset.window;
-    document.querySelectorAll(".window button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    load();
-  });
-});
 document.querySelectorAll(".seg button").forEach((btn) => btn.addEventListener("click", () => setSpeed(btn.dataset.speed)));
 document.getElementById("show-quiet").addEventListener("change", (e) => setShowQuiet(e.target.checked));
 
