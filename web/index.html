@@ -45,15 +45,15 @@
     </section>
 
     <section class="map-wrap" aria-label="Map of chargers">
-      <div class="map-tools">
-        <div class="seg" role="group" aria-label="Which chargers to show">
-          <button type="button" data-speed="all" aria-pressed="true">All chargers</button>
-          <button type="button" data-speed="rapid" aria-pressed="false">Rapid, 50 kW and up</button>
-        </div>
-        <label class="check"><input type="checkbox" id="show-quiet"> Show chargers that have gone quiet</label>
-      </div>
       <div class="map-area">
         <div id="map" role="region" aria-label="Map of charging sites"></div>
+        <div class="chips" role="group" aria-label="Which chargers to show">
+          <span class="seg">
+            <button type="button" class="chip" data-speed="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-speed="rapid" aria-pressed="false">Rapid 50 kW+</button>
+          </span>
+          <button type="button" class="chip" id="show-quiet" aria-pressed="false">Gone quiet</button>
+        </div>
         <form class="search" id="search-form" role="search" autocomplete="off">
           <label class="sr-only" for="search">Search by postcode, town or charger</label>
           <input id="search" type="search" placeholder="Postcode, town or charger" enterkeyhint="search"

@@ -147,57 +147,79 @@ function siteStatusText(site) {
   if (site.state === "silent") return "Not reporting to ChargePlace Scotland";
   const { live, working } = siteCounts(site);
   if (live === 1) return LABEL[site.chargers.find((c) => c.state !== "silent").state];
-  if (working === live) return `All ${live} chargers working`;
+  if (working === live) {
+    const partial = site.chargers.filter((c) => c.state === "partial").length;
+    return partial ? `All ${live} chargers working, ${partial} with a socket down` : `All ${live} chargers working`;
+  }
   if (!working) return site.state === "dark" ? `None of ${live} chargers reporting` : `None of ${live} chargers working`;
   return `${working} of ${live} chargers working`;
 }
 
+let chargersOpen = false;  // whether the card's charger list is expanded
+
 function cardBody(site, d) {
   const placeLine = withArea(site.place, site.area);
-  const box = el("div", { class: "pop" }, placeLine ? el("p", { class: "pop-place", text: placeLine }) : null);
-  if (site.owner) box.append(el("p", { class: "pop-meta", text: `Owned by ${site.owner}.` }));
+  const box = el("div", { class: "pop" }, placeLine ? el("p", { class: "pop-place", title: placeLine, text: placeLine }) : null);
+  if (site.owner) box.append(el("p", { class: "pop-meta", text: `Owned by ${site.owner}` }));
+  const line = el("div", { class: "card-line" },
+    el("p", { class: "pop-status" }, shapeEl(SITE_SHAPE[site.state] || "dark"), el("span", { text: siteStatusText(site) })));
   const plugs = sitePlugs(site);
   if (plugs.length) {
     const ul = el("ul", { class: "plugs", "aria-label": "Plugs" });
     for (const [plug, n] of plugs) ul.append(el("li", {}, `${plug} `, el("b", { text: `×${n}` })));
-    box.append(ul);
+    line.append(ul);
   }
-  box.append(el("p", { class: "pop-status" }, shapeEl(SITE_SHAPE[site.state] || "dark"), el("span", { text: siteStatusText(site) })));
+  box.append(line);
   const rels = site.chargers.filter((c) => c.state !== "silent" && c.rel != null).map((c) => c.rel);
   if (rels.length) {
     const avg = rels.reduce((a, b) => a + b, 0) / rels.length;
-    box.append(el("p", { class: "pop-rel", text: `Working ${pct(avg)} of the time ${periodPhrase(d)}.` }));
+    box.append(el("p", { class: "pop-rel", text: `Working ${pct(avg)} of the time ${periodPhrase(d)}` }));
   }
-  const list = el("ul", { class: "pop-chargers" });
-  for (const c of site.chargers) {
-    const bits = [];
-    if (c.kw) bits.push(`${nf0.format(c.kw)} kW`);
-    if (c.plugs && c.plugs.length) bits.push(c.plugs.join(", "));
-    const inUse = c.sockets.filter((x) => x === "CHARGING").length;
-    if (inUse) bits.push(`${inUse} in use`);
-    let detail = bits.join(", ");
-    if (c.state === "silent") {
-      detail += ". Not reporting";
-    } else if (c.since && (c.state === "broken" || c.state === "dark")) {
-      detail += c.known ? `. Since ${when(c.since)}` : ". Since before tracking began";
-      if (c.pub != null && d.comparison) detail += `. Rated ${pubPct(c.pub)} for ${d.comparison.label}`;
+  const single = site.chargers.length === 1 ? site.chargers[0] : null;
+  const actions = el("div", { class: "pop-actions" },
+    el("a", { class: "btn primary", href: directionsUrl(site), target: "_blank", rel: "noopener", text: "Directions" }));
+  if (single) {
+    actions.append(el("a", { class: "btn", href: chargerUrl(single.id), text: "Charger page" }));
+    if (single.state === "broken" || single.state === "dark") {
+      actions.append(el("a", { class: "btn warn", href: chargerUrl(single.id, "#report"), text: "Report it" }));
     }
-    const row = el("li", {},
-      shapeEl(c.state),
-      el("span", { class: "pop-state" }, `${LABEL[c.state]}, `, el("a", { href: chargerUrl(c.id), text: `charger ${c.ref}` })),
-      el("span", { class: "pop-detail", text: detail + "." }),
-    );
-    if (c.state === "broken" || c.state === "dark") {
-      row.querySelector(".pop-detail").append(" ", el("a", { href: chargerUrl(c.id, "#report"), class: "l-report", text: "Report it" }));
-    }
-    list.append(row);
   }
-  box.append(list);
-  box.append(el("div", { class: "pop-actions" },
-    el("a", { class: "btn primary", href: directionsUrl(site), target: "_blank", rel: "noopener", text: "Directions" }),
-    site.chargers.length === 1 ? el("a", { class: "btn", href: chargerUrl(site.chargers[0].id), text: "Charger page" }) : null,
-  ));
-  box.append(el("p", { class: "pop-foot", text: `Status at ${when(d.now_ms)}.` }));
+  box.append(actions);
+
+  if (!single) {
+    const list = el("ul", { class: "pop-chargers" });
+    for (const c of site.chargers) {
+      const bits = [];
+      if (c.kw) bits.push(`${nf0.format(c.kw)} kW`);
+      if (c.plugs && c.plugs.length) bits.push(c.plugs.join(", "));
+      const inUse = c.sockets.filter((x) => x === "CHARGING").length;
+      if (inUse) bits.push(`${inUse} in use`);
+      let detail = bits.join(", ");
+      if (c.state === "silent") {
+        detail += ". Not reporting";
+      } else if (c.since && (c.state === "broken" || c.state === "dark")) {
+        detail += c.known ? `. Since ${when(c.since)}` : ". Since before tracking began";
+        if (c.pub != null && d.comparison) detail += `. Rated ${pubPct(c.pub)} for ${d.comparison.label}`;
+      }
+      const row = el("li", {},
+        shapeEl(c.state),
+        el("span", { class: "pop-state" }, `${LABEL[c.state]}, `, el("a", { href: chargerUrl(c.id), text: `charger ${c.ref}` })),
+        el("span", { class: "pop-detail", text: detail + "." }),
+      );
+      if (c.state === "broken" || c.state === "dark") {
+        row.querySelector(".pop-detail").append(" ", el("a", { href: chargerUrl(c.id, "#report"), class: "l-report", text: "Report it" }));
+      }
+      list.append(row);
+    }
+    const details = el("details", { class: "card-chargers" }, el("summary", { text: `${site.chargers.length} chargers here` }), list);
+    details.open = chargersOpen;
+    details.addEventListener("toggle", () => { chargersOpen = details.open; });
+    box.append(details);
+  } else if (single.since && (single.state === "broken" || single.state === "dark")) {
+    let note = single.known ? `Since ${when(single.since)}` : "Since before tracking began";
+    if (single.pub != null && d.comparison) note += `. ChargePlace Scotland rated it ${pubPct(single.pub)} for ${d.comparison.label}`;
+    box.insertBefore(el("p", { class: "pop-rel", text: note + "." }), actions);
+  }
   return box;
 }
 
@@ -219,7 +241,7 @@ function renderMap(d) {
       zIndexOffset: order[s.state] * 1000,
       title: `${s.name}: ${SITE_LABEL[s.state]}`,
     });
-    m.on("click", () => openCard(s.id));
+    m.on("click", () => { openCard(s.id); keepClearOfSheet(m.getLatLng()); });
     markers.set(s.id, { marker: m, site: s });
     if (visible(s)) m.addTo(siteLayer);
   }
@@ -272,7 +294,7 @@ function setSpeed(value) {
 }
 function setShowQuiet(value) {
   showQuiet = value;
-  document.getElementById("show-quiet").checked = value;
+  document.getElementById("show-quiet").setAttribute("aria-pressed", String(value));
   if (lastData) renderMap(lastData);
 }
 
@@ -936,6 +958,15 @@ function closeSheet() {
   if (refMarker) { refMarker.remove(); refMarker = null; }
 }
 
+// If a tapped site ends up under the sheet, slide the map up so it stays in view.
+function keepClearOfSheet(latlng) {
+  const sheetH = sheet.hidden ? 0 : sheet.offsetHeight;
+  const size = map.getSize();
+  const pt = map.latLngToContainerPoint(latlng);
+  const limit = size.y - sheetH - 30;
+  if (pt.y > limit) map.panBy([0, pt.y - limit + 20], { animate: !reduceMotion });
+}
+
 let selectedRing = null;
 function markSelected(site) {
   if (selectedRing) selectedRing.remove();
@@ -949,6 +980,7 @@ function openCard(loc, opts = {}) {
   if (!entry || !lastData) return;
   const site = lastData.sites.find((x) => x.id === loc) || entry.site;
   const keepScroll = opts.refresh ? sheetBody.scrollTop : 0;
+  if (!opts.refresh && loc !== openLoc) chargersOpen = false;
   openLoc = loc;
   setSheet("card", site.name, ref ? miles(distanceM(ref.lat, ref.lon, site.lat, site.lon)) : "");
   sheetBody.append(cardBody(site, lastData));
@@ -1201,7 +1233,7 @@ async function load() {
 }
 
 document.querySelectorAll(".seg button").forEach((btn) => btn.addEventListener("click", () => setSpeed(btn.dataset.speed)));
-document.getElementById("show-quiet").addEventListener("change", (e) => setShowQuiet(e.target.checked));
+document.getElementById("show-quiet").addEventListener("click", () => setShowQuiet(!showQuiet));
 
 if ("ResizeObserver" in window) {
   new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById("map"));

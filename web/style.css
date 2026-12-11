@@ -21,6 +21,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Anything hidden stays hidden, even where a class sets display. */
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); }
 body { font-family: var(--font); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { line-height: 1.2; margin: 0; }
@@ -83,6 +85,16 @@ button { font: inherit; color: inherit; }
 #map { position: absolute; inset: 0; background: #dfe6e5; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Filter chips over the map, under the search box */
+.chips { position: absolute; z-index: 1000; top: 4.15rem; left: 3.6rem; right: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; pointer-events: none; }
+.chips .seg { display: inline-flex; gap: 0.4rem; padding: 0; background: none; border: 0; }
+.chips .chip {
+  pointer-events: auto; font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(15, 42, 48, 0.15);
+}
+.chips .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
 /* Search and near me, floating over the map */
 .search {
   position: absolute; z-index: 1000; top: 0.75rem; left: 3.6rem; right: 0.75rem; max-width: 30rem;
@@ -118,12 +130,15 @@ button { font: inherit; color: inherit; }
 /* One sheet over the bottom of the map: the nearby list, or a site's card */
 .sheet {
   position: absolute; z-index: 1000; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: 30rem;
-  max-height: 58%; display: flex; flex-direction: column;
+  max-height: 50%; display: flex; flex-direction: column;
   background: var(--surface); border-radius: 14px; border: 1px solid var(--rule);
   box-shadow: 0 6px 22px rgba(15, 42, 48, 0.22);
 }
 .sheet-head { display: flex; align-items: center; gap: 0.35rem; padding: 0.55rem 0.5rem 0.35rem 0.9rem; }
-.sheet-head h3 { flex: 1; min-width: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+.sheet-head h3 {
+  flex: 1; min-width: 0; font-size: 1rem; font-weight: 800; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 .sheet-back:not([hidden]) + h3 { margin-left: -0.2rem; }
 .sheet-dist { font-weight: 700; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sheet-btn { flex: none; border: 0; background: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
@@ -145,9 +160,17 @@ button { font: inherit; color: inherit; }
 .nearby-list .n-name { font-weight: 700; }
 .nearby-list .n-dist { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nearby-list .n-sub { grid-column: 2 / -1; color: var(--muted); font-size: 0.82rem; }
-.sheet-body .pop-place { color: var(--muted); margin-bottom: 0.3rem; }
-.sheet-body .pop-meta { color: var(--ink-2); margin-bottom: 0.6rem; font-size: 0.85rem; }
-.sheet-body .pop-foot { margin-top: 0.6rem; }
+.sheet-body .pop-place { color: var(--muted); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-body .pop-meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.sheet-body .pop-foot { margin-top: 0.5rem; }
+.card-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin-bottom: 0.15rem; }
+.card-line .plugs { margin: 0; }
+.card-line .pop-status { margin: 0; }
+.sheet-body .pop-rel { margin: 0.2rem 0 0; font-size: 0.82rem; }
+.sheet-body .pop-actions { margin-top: 0.6rem; }
+.card-chargers { margin-top: 0.6rem; border-top: 1px solid var(--rule); }
+.card-chargers summary { cursor: pointer; font-weight: 700; padding: 0.55rem 0 0.2rem; font-size: 0.88rem; list-style-position: inside; }
+.card-chargers .pop-chargers { border-top: 0; }
 
 /* The site card */
 .pop-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
@@ -376,7 +399,7 @@ button { font: inherit; color: inherit; }
   .layout, .top { grid-template-columns: minmax(0, 1fr); }
   .top { grid-template-areas: "story" "map"; }
   .layout { grid-template-areas: "top" "broken" "areas" "official" "quiet" "trend" "method"; }
-  .map-wrap { position: relative; top: auto; height: 70vh; height: 70svh; border-left: 0; border-top: 1px solid var(--rule); }
+  .map-wrap { position: relative; top: auto; height: 84vh; height: 84svh; border-left: 0; border-top: 1px solid var(--rule); }
   .areas { border-left: 0; }
   .quiet-body { grid-template-columns: minmax(0, 1fr); }
   .official-grid { grid-template-columns: minmax(0, 1fr); }
