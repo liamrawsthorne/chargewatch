@@ -277,7 +277,7 @@ function renderBusy(c) {
   const top = Math.ceil(max * 10) / 10;
   const Y = (v) => m.t + (1 - v / top) * (H - m.t - m.b);
   for (const v of [0, top / 2, top]) {
-    add("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v ? "#e3e9e8" : "#b7c4c3" });
+    add("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), style: v ? "stroke:var(--grid)" : "stroke:var(--rule-strong)" });
     const t = add("text", { x: m.l - 5, y: Y(v) + 4, "text-anchor": "end", class: "axis-text" });
     t.textContent = `${Math.round(v * 100)}%`;
   }

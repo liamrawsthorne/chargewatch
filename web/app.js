@@ -890,11 +890,26 @@ function renderTrend(d) {
   }
   add("line", { class: "base", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0) });
   const spanMs = x1 - x0;
-  const ticks = 5;
-  for (let i = 0; i <= ticks; i++) {
-    const t = x0 + (spanMs * i) / ticks;
-    const label = add("text", { x: X(t), y: H - 6, "text-anchor": i === 0 ? "start" : i === ticks ? "end" : "middle" }, axis);
-    label.textContent = spanMs > 2 * 86_400_000 ? dayFmt.format(t) : timeFmt.format(t);
+  if (spanMs > 2 * 86_400_000) {
+    // Over a few days: one label per day, at midnight, spaced so they never collide.
+    const minGap = 48;
+    let lastX = -Infinity;
+    const day = new Date(x0);
+    day.setHours(24, 0, 0, 0);
+    for (; day.getTime() < x1; day.setDate(day.getDate() + 1)) {
+      const x = X(day.getTime());
+      if (x - lastX < minGap || x < m.l + 22 || x > W - m.r - 22) continue;
+      add("line", { class: "tick", x1: x, x2: x, y1: Y(0), y2: Y(0) + 4, style: "stroke:var(--rule-strong)" }, axis);
+      add("text", { x, y: H - 6, "text-anchor": "middle" }, axis).textContent = dayFmt.format(day);
+      lastX = x;
+    }
+  } else {
+    const ticks = 5;
+    for (let i = 0; i <= ticks; i++) {
+      const t = x0 + (spanMs * i) / ticks;
+      const label = add("text", { x: X(t), y: H - 6, "text-anchor": i === 0 ? "start" : i === ticks ? "end" : "middle" }, axis);
+      label.textContent = timeFmt.format(t);
+    }
   }
   const ends = [];
   for (const s of SERIES) {
@@ -932,8 +947,8 @@ function renderTrend(d) {
 
 let ref = null;          // the point distances are measured from: { lat, lon, label }
 let refMarker = null;
-const PIN_SVG = '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z" fill="#0f2a30"/><circle cx="12" cy="11.5" r="4.2" fill="#fff"/></svg>';
-const PLACE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7z" fill="none" stroke="#3d555b" stroke-width="2"/><circle cx="12" cy="9" r="2.4" fill="#3d555b"/></svg>';
+const PIN_SVG = '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z" class="pin-body"/><circle class="pin-dot" cx="12" cy="11.5" r="4.2"/></svg>';
+const PLACE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7z" fill="none" stroke-width="2" style="stroke:var(--ink-2)"/><circle cx="12" cy="9" r="2.4" style="fill:var(--ink-2);stroke:none"/></svg>';
 const USER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1b5fd1" fill-opacity="0.18"/><circle cx="12" cy="12" r="5" fill="#1b5fd1" stroke="#fff" stroke-width="2"/></svg>';
 
 const sheet = document.getElementById("sheet");
@@ -971,7 +986,7 @@ let selectedRing = null;
 function markSelected(site) {
   if (selectedRing) selectedRing.remove();
   selectedRing = site ? L.circleMarker([site.lat, site.lon], {
-    radius: 15, color: "#0f2a30", weight: 3, fill: false, interactive: false,
+    radius: 15, color: "#0f2a30", className: "sel-ring", weight: 3, fill: false, interactive: false,
   }).addTo(map) : null;
 }
 

@@ -85,6 +85,8 @@ Each charger also has its own page (`charger.html?id=cps-52118`), with a link to
 - its sockets and its recent changes
 - **Report a fault**: the charger's details ready to copy, ChargePlace Scotland's fault form, its helpline and a prefilled email
 
+**Light and dark.** The pages follow the phone or computer's own setting, and the button in the top bar switches between them. The choice is kept in that browser; switching back to match the device returns to following it. The dark colours were chosen and checked for the dark background, not flipped from the light ones.
+
 **Feeds.** Anyone can follow changes in a feed reader: `feeds/out-of-order.xml` lists chargers out of order for a day or more, and `feeds/charger/<id>.xml` follows one charger.
 
 ![A site's details: each charger's state, power, plugs and how much of the time it has worked](docs/site.png)
