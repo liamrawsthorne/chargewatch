@@ -5,6 +5,7 @@ import os
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
+from .chargers_ids import charger_id
 from .councils import Councils
 from .sources import bucket
 from .store import read_meta
@@ -175,7 +176,7 @@ def build_state(conn, cfg, window="7d"):
         if ch is None:
             ch = chargers[key] = {
                 "ref": ref, "feed": feed, "loc": loc, "kw": kw, "plugs": set(),
-                "owner": owners.get(ref), "pub": pub_chargers.get(ref),
+                "owner": owners.get(ref), "pub": pub_chargers.get(ref), "plug_counts": Counter(),
                 "buckets": [], "statuses": [], "since": [], "first": first_ms,
                 "heard": 0, "time": Counter(),
             }
@@ -187,6 +188,7 @@ def build_state(conn, cfg, window="7d"):
         ch["kw"] = max(ch["kw"] or 0, kw or 0) or None
         if plugs:
             ch["plugs"].update(p.strip() for p in plugs.split(","))
+            ch["plug_counts"].update(p.strip() for p in plugs.split(",") if p.strip())
         ch["statuses"].append(status)
         ch["heard"] = max(ch["heard"], heard)
         ch["first"] = min(ch["first"], first_ms)
@@ -261,8 +263,8 @@ def build_state(conn, cfg, window="7d"):
     def brief(c):
         s = site_of(c)
         return {
-            "ref": c["ref"], "site": s["name"], "place": s["place"], "area": s["council"], "loc": c["loc"],
-            "owner": c["owner"],
+            "ref": c["ref"], "id": charger_id(c["feed"], c["ref"]), "site": s["name"], "place": s["place"],
+            "area": s["council"], "loc": c["loc"], "owner": c["owner"],
             "kw": c["kw"], "since": c["down_since"], "known": c["down_known"],
         }
 
@@ -283,7 +285,8 @@ def build_state(conn, cfg, window="7d"):
             "chargers": [{
                 "ref": c["ref"], "state": c["state"], "kw": c["kw"], "plugs": sorted(c["plugs"]),
                 "rel": c["rel"], "sockets": c["statuses"], "since": c["down_since"], "known": c["down_known"],
-                "pub": c["pub"],
+                "pub": c["pub"], "plug_counts": dict(c["plug_counts"]),
+                "id": charger_id(c["feed"], c["ref"]),
             } for c in sorted(cs, key=lambda c: (c["state"] == "silent", -(c["kw"] or 0), c["ref"]))],
         })
 
@@ -315,7 +318,8 @@ def build_state(conn, cfg, window="7d"):
             "out_of_order_now": rated("broken"),
             "silent_rated_total": len(quiet_rated),
             "silent_rated": [{
-                "ref": c["ref"], "site": site_of(c)["name"], "area": site_of(c)["council"], "loc": c["loc"],
+                "ref": c["ref"], "id": charger_id(c["feed"], c["ref"]), "site": site_of(c)["name"],
+                "area": site_of(c)["council"], "loc": c["loc"],
                 "heard": c["heard"], "pub": c["pub"],
             } for c in quiet_rated[:10]],
         }

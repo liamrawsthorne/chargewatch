@@ -64,6 +64,7 @@ The page appears at `https://<your-username>.github.io/<repository>/`. GitHub so
 
 ## What the page shows
 
+- **Search and near me**: search for any postcode, town or charger, or let the page use your location. A list shows the nearest chargers that are working right now, with distances, and each site opens as a card with its plugs, status, how often it works and a Directions link.
 - **The headline**: how many of the chargers still reporting are fully working right now.
 - **One dot per charger**, grouped by state. Select a dot to find it on the map.
 - **The map**, with each site shaped and coloured by its state. You can show only rapid chargers (50 kW and up), or include the chargers that have gone quiet.
@@ -74,6 +75,17 @@ The page appears at `https://<your-username>.github.io/<repository>/`. GitHub so
 - **Official figures since 2022**: ChargePlace Scotland's monthly uptime and charger counts, for Scotland or any council area.
 - **Gone quiet**: chargers that have reported nothing for 30 days or more, by area.
 - **Sockets working over time.**
+
+Each charger also has its own page (`charger.html?id=cps-52118`), with a link to share:
+
+- whether it works right now, and since when if it doesn't
+- how often it has worked over the last 24 hours, 7 days and 30 days, beside ChargePlace Scotland's own rating
+- an hour-by-hour strip for the last week
+- when it's usually busy and usually free, once there are a few days of data
+- its sockets and its recent changes
+- **Report a fault**: the charger's details ready to copy, ChargePlace Scotland's fault form, its helpline and a prefilled email
+
+**Feeds.** Anyone can follow changes in a feed reader: `feeds/out-of-order.xml` lists chargers out of order for a day or more, and `feeds/charger/<id>.xml` follows one charger.
 
 ![A site's details: each charger's state, power, plugs and how much of the time it has worked](docs/site.png)
 
@@ -124,6 +136,10 @@ A charger is **fully working** when all its sockets work, has **a socket down** 
 
 **Owners and areas.** Owners come from ChargePlace Scotland's monthly [asset register](https://chargeplacescotland.org/transition-resource-hub/). Chargewatch finds the newest copy on that page and reads it with the standard library. Council areas come from the ONS boundaries for Scotland's 32 councils, bundled in `cw/data/`.
 
+## Privacy
+
+Search sends what you type to [postcodes.io](https://postcodes.io), a free postcode and place lookup, to turn it into a location. "Near me" uses your browser's location, which stays on your device. The page sets no cookies.
+
 ## Limits worth knowing
 
 - **One network so far.** Chargewatch reads ChargePlace Scotland only. The networks taking over its chargers, and the big commercial ones, either need an access key or haven't published a feed address I could find. Add any you get access to (see below).
@@ -146,6 +162,7 @@ Change these in `config.json`. Anything you leave out uses the default in `cw/co
 | `max_gap_minutes` | 45 | Longer gaps in polling aren't counted |
 | `owners.enabled` | true | Fetch owner names from the asset register |
 | `published.enabled` | true | Fetch ChargePlace Scotland's monthly reliability figures |
+| `site_url` | empty | Where the site is published, for links in the feeds |
 | `port` | 8650 | Port for the map page |
 
 ## Adding another feed
@@ -177,12 +194,14 @@ cw/owners.py         reads the ChargePlace Scotland asset register
 cw/published.py      reads ChargePlace Scotland's monthly reliability figures
 cw/councils.py       which council area a charger is in
 cw/stats.py          the numbers for the page
+cw/chargers.py       everything about one charger, for its page and feed
+cw/feeds.py          Atom feeds
 cw/server.py         local web server
 cw/data/             council boundaries and the official monthly figures since 2022
 deploy/config.json   settings for the scheduled GitHub version
 .github/workflows/   the scheduled GitHub workflow
 tools/               rebuilds the official history file
-web/                 the map page (Leaflet, OpenStreetMap)
+web/                 the map page and charger page (Leaflet, OpenStreetMap)
 tests/               unit tests
 sample/              a recording you can replay
 ```

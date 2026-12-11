@@ -35,6 +35,34 @@ def make_handler(cfg):
             cache[key] = body
         return body
 
+    detail_cache = {}
+
+    def details(only=None):
+        """Charger details, cached until the next poll."""
+        from . import chargers
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=10)
+        try:
+            clock = read_meta(conn, "data_clock_ms")
+            key = (clock, None if only is None else tuple(sorted(only)))
+            if key not in detail_cache:
+                if len(detail_cache) > 50:
+                    detail_cache.clear()
+                detail_cache[key] = chargers.build(conn, cfg, only)
+            return detail_cache[key]
+        finally:
+            conn.close()
+
+    def find(cid):
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=10)
+        try:
+            from .chargers import charger_id
+            for feed, ref in conn.execute("SELECT DISTINCT feed, ref FROM sockets"):
+                if charger_id(feed, ref) == cid:
+                    return feed, ref
+        finally:
+            conn.close()
+        return None
+
     class Handler(BaseHTTPRequestHandler):
         server_version = "chargewatch"
 
@@ -59,6 +87,26 @@ def make_handler(cfg):
                 except (sqlite3.OperationalError, NoData) as e:
                     msg = {"error": f"No charger data yet ({e}). Start the collector and wait for the first poll."}
                     self._send(503, json.dumps(msg).encode(), "application/json")
+                return
+            m = re.fullmatch(r"/api/charger/([A-Za-z0-9_-]+)\.json", url.path) or \
+                re.fullmatch(r"/feeds/charger/([A-Za-z0-9_-]+)\.xml", url.path)
+            if m or url.path == "/feeds/out-of-order.xml":
+                from . import feeds
+                try:
+                    if url.path == "/feeds/out-of-order.xml":
+                        body = feeds.out_of_order(details(), cfg.get("site_url") or "").encode()
+                        self._send(200, body, "application/atom+xml; charset=utf-8")
+                        return
+                    key = find(m.group(1))
+                    d = details({key}).get(m.group(1)) if key else None
+                    if not d:
+                        self._send(404, b'{"error": "No charger with that id."}', "application/json")
+                    elif url.path.endswith(".json"):
+                        self._send(200, json.dumps(d, separators=(",", ":")).encode(), "application/json")
+                    else:
+                        self._send(200, feeds.charger(d, cfg.get("site_url") or "").encode(), "application/atom+xml; charset=utf-8")
+                except (sqlite3.OperationalError, NoData) as e:
+                    self._send(503, json.dumps({"error": str(e)}).encode(), "application/json")
                 return
             path = "index.html" if url.path in ("/", "") else url.path.lstrip("/")
             full = os.path.normpath(os.path.join(WEB_DIR, path))

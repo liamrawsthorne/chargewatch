@@ -52,13 +52,40 @@
         </div>
         <label class="check"><input type="checkbox" id="show-quiet"> Show chargers that have gone quiet</label>
       </div>
-      <div id="map" role="region" aria-label="Map of charging sites"></div>
+      <div class="map-area">
+        <div id="map" role="region" aria-label="Map of charging sites"></div>
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <label class="sr-only" for="search">Search by postcode, town or charger</label>
+          <input id="search" type="search" placeholder="Postcode, town or charger" enterkeyhint="search"
+                 role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+          <button type="button" class="locate" id="locate" aria-label="Find working chargers near me" title="Near me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" class="dot-fill"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>
+          </button>
+          <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+        </form>
+        <section class="sheet" id="sheet" hidden aria-labelledby="sheet-title" aria-live="polite">
+          <div class="sheet-head">
+            <button type="button" class="sheet-btn" id="sheet-back" hidden aria-label="Back to the list">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <h3 id="sheet-title"></h3>
+            <span class="sheet-dist" id="sheet-dist"></span>
+            <button type="button" class="sheet-btn" id="sheet-close" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="sheet-body" id="sheet-body"></div>
+        </section>
+      </div>
     </section>
     </div>
 
     <section class="broken" aria-labelledby="broken-title">
       <h2 id="broken-title">Out of order now</h2>
       <p class="section-intro" id="broken-intro"></p>
+      <p class="feed-link"><a href="feeds/out-of-order.xml" id="broken-feed">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>
+        Get chargers out of order for a day or more in a feed reader</a></p>
       <ol class="list" id="broken-list"></ol>
     </section>
 
@@ -136,6 +163,7 @@
         <p>Chargers that have reported nothing for <span id="silent-days">30</span> days or more have <strong>gone quiet</strong>. ChargePlace Scotland is closing in 2026 and councils are moving their chargers to other networks, which take them off this feed. These chargers are left out of every other figure.</p>
         <p>Times are only counted while Chargewatch was running. "Since" times for chargers that were already out of order when tracking began are a minimum.</p>
         <p>The official figures are ChargePlace Scotland's latest monthly performance spreadsheets: uptime for each council area, and a reliability percentage for each charger. ChargePlace Scotland doesn't count a lost connection as a fault, so those figures are compared with Chargewatch's both ways: with no signal counted as not working, and counted as working.</p>
+        <p>Search looks up places and postcodes with postcodes.io, a free service, and sends it only what you type. "Near me" uses your browser's location, which stays on your device.</p>
         <p>Owners come from ChargePlace Scotland's asset register. Council areas come from the ONS boundaries for Scotland's 32 councils.</p>
         <p class="sources">Charger data: ChargePlace Scotland open data, published under the Public Charge Point Regulations 2023. Official figures: ChargePlace Scotland monthly charge point performance. Council boundaries: Office for National Statistics, Open Government Licence v3.0, contains OS data © Crown copyright and database right 2024. Map data © OpenStreetMap contributors.</p>
       </div>

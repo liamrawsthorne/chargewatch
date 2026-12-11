@@ -370,7 +370,9 @@ class HostedTests(Base):
         self.store.set_meta(schedule_minutes=15)
         out = os.path.join(self.dir.name, "site")
         cli.cmd_export(self.cfg, out)
-        for name in ("index.html", "app.js", "style.css", ".nojekyll", "api/state-24h.json", "api/state-7d.json", "api/state-30d.json"):
+        for name in ("index.html", "app.js", "style.css", "charger.html", "charger.js", ".nojekyll",
+                     "api/state-24h.json", "api/state-7d.json", "api/state-30d.json",
+                     "api/charger/cps-52118.json", "feeds/charger/cps-52118.xml", "feeds/out-of-order.xml"):
             self.assertTrue(os.path.exists(os.path.join(out, name)), name)
         with open(os.path.join(out, "api", "state-7d.json")) as fh:
             state = json.load(fh)
@@ -388,3 +390,54 @@ class HostedTests(Base):
         cfg = dict(self.cfg, feeds=[{"id": "cps", "name": "Test", "url": "x"}])
         events = list(Fake(cfg, once=True).events(threading.Event()))
         self.assertEqual([e[0] for e in events], ["evses"])
+
+
+class ChargerPageTests(Base):
+    def build_history(self):
+        # Two days: working, then out of order for the last 26 hours.
+        t = T0
+        for _ in range(4 * 22):           # 22 hours of 15-minute polls
+            self.poll(t, rows("AVAILABLE", "CHARGING"))
+            t += 15 * MIN
+        for _ in range(4 * 26):
+            self.poll(t, rows("INOPERATIVE", "INOPERATIVE"))
+            t += 15 * MIN
+        self.store.set_meta(first_data_ms=T0)
+        return t - 15 * MIN
+
+    def test_details_and_feeds(self):
+        from cw import chargers, feeds
+        self.cfg["max_gap_minutes"] = 90
+        end = self.build_history()
+        d = chargers.build(self.store.conn, self.cfg)["cps-52118"]
+        self.assertEqual(d["state"], "broken")
+        self.assertTrue(d["down_known"])
+        self.assertEqual(d["rel"]["24h"], 0.0)
+        self.assertAlmostEqual(d["rel"]["7d"], 22 / 48, places=1)
+        self.assertEqual([e["state"] for e in d["events"]], ["broken"])
+        self.assertEqual(d["plugs"], {"Type 2": 2})
+        self.assertEqual(d["area"], "Glasgow")
+        self.assertEqual(len(d["hours"]["w"]), len(d["hours"]["b"]))
+        self.assertEqual(d["hours"]["b"][-2], 100)
+        self.assertEqual(d["now_ms"], end)
+
+        feed = feeds.out_of_order({"cps-52118": d}, "https://example.org/cw/")
+        self.assertIn("<entry>", feed)
+        self.assertIn("charger.html?id=cps-52118", feed)
+        one = feeds.charger(d, "https://example.org/cw/")
+        self.assertIn("Out of order", one)
+        import xml.dom.minidom
+        xml.dom.minidom.parseString(feed)
+        xml.dom.minidom.parseString(one)
+
+    def test_short_outage_not_in_feed(self):
+        from cw import chargers, feeds
+        self.poll(T0, rows("AVAILABLE"))
+        self.poll(T0 + 10 * MIN, rows("INOPERATIVE"))
+        details = chargers.build(self.store.conn, self.cfg)
+        self.assertNotIn("<entry>", feeds.out_of_order(details, "https://example.org/"))
+
+    def test_ids_are_file_safe(self):
+        from cw.chargers_ids import charger_id
+        self.assertEqual(charger_id("cps", "M5004375-3"), "cps-M5004375-3")
+        self.assertEqual(charger_id("cps", "A/B C"), "cps-A_B_C")

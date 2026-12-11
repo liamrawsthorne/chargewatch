@@ -116,17 +116,29 @@ def cmd_export(cfg, folder):
         src = os.path.join(WEB_DIR, name)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(folder, name))
+    from cw import chargers as chargers_mod, feeds
+    os.makedirs(os.path.join(folder, "api", "charger"), exist_ok=True)
+    os.makedirs(os.path.join(folder, "feeds", "charger"), exist_ok=True)
     conn = sqlite3.connect(f"file:{cfg['database']}?mode=ro", uri=True)
     try:
         for window in ("24h", "7d", "30d"):
             state = build_state(conn, cfg, window)
             with open(os.path.join(folder, "api", f"state-{window}.json"), "w", encoding="utf-8") as fh:
                 json.dump(state, fh, separators=(",", ":"))
+        details = chargers_mod.build(conn, cfg)
     finally:
         conn.close()
+    site = cfg.get("site_url") or ""
+    for cid, d in details.items():
+        with open(os.path.join(folder, "api", "charger", f"{cid}.json"), "w", encoding="utf-8") as fh:
+            json.dump(d, fh, separators=(",", ":"))
+        with open(os.path.join(folder, "feeds", "charger", f"{cid}.xml"), "w", encoding="utf-8") as fh:
+            fh.write(feeds.charger(d, site))
+    with open(os.path.join(folder, "feeds", "out-of-order.xml"), "w", encoding="utf-8") as fh:
+        fh.write(feeds.out_of_order(details, site))
     with open(os.path.join(folder, ".nojekyll"), "w") as fh:
         fh.write("")
-    print(f"Wrote the site to {folder}")
+    print(f"Wrote the site to {folder}: {len(details)} charger pages and feeds")
 
 
 def main():

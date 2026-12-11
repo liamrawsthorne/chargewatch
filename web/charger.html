@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charger: Chargewatch</title>
+  <meta name="description" content="Whether this public EV charger in Scotland is working, how often it works, and when it's busy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f2a30'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%2316a37f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/atom+xml" title="This charger's changes" id="feed-alt" href="">
+</head>
+<body class="charger-page">
+  <header class="bar">
+    <a class="brand" href="./" aria-label="Chargewatch map">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M18 5 9 18h6l-2 9 10-14h-6z"/></svg>
+      <span class="brand-name">Chargewatch</span>
+    </a>
+    <p class="bar-meta" id="clock">Loading…</p>
+  </header>
+
+  <main class="cpage">
+    <a class="back" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      Back to the map
+    </a>
+
+    <section class="c-head" aria-labelledby="c-name">
+      <h1 id="c-name">Loading charger…</h1>
+      <p class="c-sub" id="c-sub"></p>
+      <p class="c-meta" id="c-meta"></p>
+      <div class="c-status" id="c-status"></div>
+      <div class="c-actions" id="c-actions"></div>
+    </section>
+
+    <section class="c-section" aria-labelledby="fig-title">
+      <h2 id="fig-title">How often it works</h2>
+      <dl class="c-figures" id="c-figures"></dl>
+      <p class="note" id="c-figures-note"></p>
+    </section>
+
+    <section class="c-section" aria-labelledby="strip-title">
+      <h2 id="strip-title">Hour by hour</h2>
+      <p class="section-intro" id="strip-intro">Each square is an hour. Select one to see what the sockets reported.</p>
+      <ul class="legend" id="strip-legend"></ul>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <section class="c-section" aria-labelledby="busy-title">
+      <h2 id="busy-title">When it's busy</h2>
+      <p class="section-intro" id="busy-intro"></p>
+      <div class="chart" id="busy"></div>
+    </section>
+
+    <section class="c-section" aria-labelledby="sockets-title">
+      <h2 id="sockets-title">Sockets</h2>
+      <ul class="c-list" id="c-sockets"></ul>
+    </section>
+
+    <section class="c-section" aria-labelledby="events-title">
+      <h2 id="events-title">Recent changes</h2>
+      <ol class="c-list" id="c-events"></ol>
+      <p class="feed-link"><a href="" id="c-feed">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>
+        Follow this charger's changes in a feed reader</a></p>
+    </section>
+
+    <section class="c-section c-report" id="report" aria-labelledby="report-title">
+      <h2 id="report-title">Report a fault</h2>
+      <p class="section-intro" id="report-intro"></p>
+      <pre class="report-text" id="report-text"></pre>
+      <div class="c-actions" id="report-actions"></div>
+      <p class="note" id="report-note"></p>
+    </section>
+
+    <p class="sources">Charger data: ChargePlace Scotland open data, published under the Public Charge Point Regulations 2023. Official ratings: ChargePlace Scotland monthly charge point performance. Chargewatch is an independent project.</p>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script src="charger.js"></script>
+</body>
+</html>

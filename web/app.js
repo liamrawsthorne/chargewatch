@@ -94,6 +94,7 @@ let showQuiet = false;
 let lastData = null;
 let firstFit = true;
 let openLoc = null;
+let sheetMode = null;   // "list" (working chargers nearby) or "card" (one site)
 let brokenExpanded = false;
 
 // --- map ------------------------------------------------------------------------
@@ -118,37 +119,84 @@ function iconFor(site) {
   return iconCache.get(key);
 }
 
-function popupFor(site, d) {
+const MI = 1609.344;
+const REPORT_AFTER_MS = 24 * 3_600_000;
+function distanceM(lat1, lon1, lat2, lon2) {
+  const r = (x) => (x * Math.PI) / 180;
+  const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2;
+  return 2 * 6_371_000 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+const miles = (m) => { const mi = m / MI; return mi < 10 ? `${mi.toFixed(1)} mi` : `${nf0.format(mi)} mi`; };
+const chargerUrl = (id, hash = "") => `charger.html?id=${encodeURIComponent(id)}${hash}`;
+const directionsUrl = (s) => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+
+function sitePlugs(site) {
+  const counts = {};
+  for (const c of site.chargers) {
+    if (c.state === "silent") continue;
+    for (const [plug, n] of Object.entries(c.plug_counts || {})) counts[plug] = (counts[plug] || 0) + n;
+  }
+  return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+}
+function siteCounts(site) {
+  const live = site.chargers.filter((c) => c.state !== "silent");
+  const working = live.filter((c) => c.state === "working" || c.state === "partial").length;
+  return { live: live.length, working };
+}
+function siteStatusText(site) {
+  if (site.state === "silent") return "Not reporting to ChargePlace Scotland";
+  const { live, working } = siteCounts(site);
+  if (live === 1) return LABEL[site.chargers.find((c) => c.state !== "silent").state];
+  if (working === live) return `All ${live} chargers working`;
+  if (!working) return site.state === "dark" ? `None of ${live} chargers reporting` : `None of ${live} chargers working`;
+  return `${working} of ${live} chargers working`;
+}
+
+function cardBody(site, d) {
   const placeLine = withArea(site.place, site.area);
-  const box = el("div", { class: "pop" },
-    el("p", { class: "pop-name", text: site.name }),
-    placeLine ? el("p", { class: "pop-place", text: placeLine }) : null,
-  );
+  const box = el("div", { class: "pop" }, placeLine ? el("p", { class: "pop-place", text: placeLine }) : null);
   if (site.owner) box.append(el("p", { class: "pop-meta", text: `Owned by ${site.owner}.` }));
+  const plugs = sitePlugs(site);
+  if (plugs.length) {
+    const ul = el("ul", { class: "plugs", "aria-label": "Plugs" });
+    for (const [plug, n] of plugs) ul.append(el("li", {}, `${plug} `, el("b", { text: `×${n}` })));
+    box.append(ul);
+  }
+  box.append(el("p", { class: "pop-status" }, shapeEl(SITE_SHAPE[site.state] || "dark"), el("span", { text: siteStatusText(site) })));
+  const rels = site.chargers.filter((c) => c.state !== "silent" && c.rel != null).map((c) => c.rel);
+  if (rels.length) {
+    const avg = rels.reduce((a, b) => a + b, 0) / rels.length;
+    box.append(el("p", { class: "pop-rel", text: `Working ${pct(avg)} of the time ${periodPhrase(d)}.` }));
+  }
   const list = el("ul", { class: "pop-chargers" });
   for (const c of site.chargers) {
     const bits = [];
     if (c.kw) bits.push(`${nf0.format(c.kw)} kW`);
     if (c.plugs && c.plugs.length) bits.push(c.plugs.join(", "));
-    const inUse = c.sockets.filter((s) => s === "CHARGING").length;
+    const inUse = c.sockets.filter((x) => x === "CHARGING").length;
     if (inUse) bits.push(`${inUse} in use`);
     let detail = bits.join(", ");
     if (c.state === "silent") {
-      detail += ". Not reporting to ChargePlace Scotland";
-    } else {
-      if (c.since && (c.state === "broken" || c.state === "dark")) {
-        detail += c.known ? `. Since ${when(c.since)}` : `. Since before tracking began`;
-      }
-      if (c.rel != null) detail += `. Working ${pct(c.rel)} of the time tracked`;
+      detail += ". Not reporting";
+    } else if (c.since && (c.state === "broken" || c.state === "dark")) {
+      detail += c.known ? `. Since ${when(c.since)}` : ". Since before tracking began";
+      if (c.pub != null && d.comparison) detail += `. Rated ${pubPct(c.pub)} for ${d.comparison.label}`;
     }
-    if (c.pub != null && d.comparison) detail += `. ChargePlace Scotland rated it ${pubPct(c.pub)} for ${d.comparison.label}`;
-    list.append(el("li", {},
+    const row = el("li", {},
       shapeEl(c.state),
-      el("span", { class: "pop-state", text: `${LABEL[c.state]}, charger ${c.ref}` }),
+      el("span", { class: "pop-state" }, `${LABEL[c.state]}, `, el("a", { href: chargerUrl(c.id), text: `charger ${c.ref}` })),
       el("span", { class: "pop-detail", text: detail + "." }),
-    ));
+    );
+    if (c.state === "broken" || c.state === "dark") {
+      row.querySelector(".pop-detail").append(" ", el("a", { href: chargerUrl(c.id, "#report"), class: "l-report", text: "Report it" }));
+    }
+    list.append(row);
   }
   box.append(list);
+  box.append(el("div", { class: "pop-actions" },
+    el("a", { class: "btn primary", href: directionsUrl(site), target: "_blank", rel: "noopener", text: "Directions" }),
+    site.chargers.length === 1 ? el("a", { class: "btn", href: chargerUrl(site.chargers[0].id), text: "Charger page" }) : null,
+  ));
   box.append(el("p", { class: "pop-foot", text: `Status at ${when(d.now_ms)}.` }));
   return box;
 }
@@ -171,13 +219,11 @@ function renderMap(d) {
       zIndexOffset: order[s.state] * 1000,
       title: `${s.name}: ${SITE_LABEL[s.state]}`,
     });
-    m.bindPopup(() => popupFor(s, d), { maxWidth: 320, autoPanPadding: [24, 24] });
-    m.on("popupopen", () => { openLoc = s.id; });
-    m.on("popupclose", () => { if (openLoc === s.id) openLoc = null; });
+    m.on("click", () => openCard(s.id));
     markers.set(s.id, { marker: m, site: s });
     if (visible(s)) m.addTo(siteLayer);
   }
-  if (openLoc && markers.has(openLoc)) markers.get(openLoc).marker.openPopup();
+  if (sheetMode === "card" && openLoc && markers.has(openLoc)) openCard(openLoc, { refresh: true });
 }
 
 // First view: frame where most chargers are. Taking the 2nd to 98th percentile keeps
@@ -208,10 +254,11 @@ function showSite(loc) {
     if (site.state === "silent") setShowQuiet(true);
     if (speed === "rapid") setSpeed("all");
   }
-  map.closePopup();
-  map.once("moveend", () => marker.openPopup());
-  const target = marker.getLatLng();
+  openCard(loc);
+  // Centre the site in the part of the map the sheet doesn't cover.
   const zoom = Math.max(map.getZoom(), 14);
+  const sheetH = document.getElementById("sheet").offsetHeight || 0;
+  const target = map.unproject(map.project(marker.getLatLng(), zoom).add([0, sheetH / 2]), zoom);
   if (reduceMotion) map.setView(target, zoom);
   else map.flyTo(target, zoom, { duration: 0.8 });
   document.querySelector(".map-wrap").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
@@ -221,6 +268,7 @@ function setSpeed(value) {
   speed = value;
   document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.speed === value)));
   if (lastData) renderMap(lastData);
+  if (sheetMode === "list" && ref) renderNearby();
 }
 function setShowQuiet(value) {
   showQuiet = value;
@@ -407,11 +455,16 @@ function renderBroken(d) {
     const dur = d.now_ms - c.since;
     const detail = withArea(c.place, c.area);
     const more = [c.owner ? `Owned by ${c.owner}` : null, c.kw ? `${nf0.format(c.kw)} kW` : null].filter(Boolean).join(". ");
-    list.append(el("li", {}, el("button", { type: "button", onclick: () => showSite(c.loc) },
+    const li = el("li", {}, el("button", { type: "button", onclick: () => showSite(c.loc) },
       el("span", { class: "l-name", text: c.site }),
       el("span", { class: "l-when", text: `${shortSpan(dur)}${c.known ? "" : "+"}` }),
       el("span", { class: "l-detail", text: [detail, more].filter(Boolean).join(". ") }),
-    )));
+    ));
+    if (dur >= REPORT_AFTER_MS && c.id) {
+      li.classList.add("with-report");
+      li.append(el("a", { class: "l-report", href: chargerUrl(c.id, "#report"), text: "Report it" }));
+    }
+    list.append(li);
   }
   document.querySelectorAll(".broken .more, .broken .more-note").forEach((n) => n.remove());
   if (!brokenExpanded && d.out_of_action.length > shown.length) {
@@ -853,6 +906,251 @@ function renderTrend(d) {
   box.append(svg);
 }
 
+// --- search and near me ----------------------------------------------------------------
+
+let ref = null;          // the point distances are measured from: { lat, lon, label }
+let refMarker = null;
+const PIN_SVG = '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z" fill="#0f2a30"/><circle cx="12" cy="11.5" r="4.2" fill="#fff"/></svg>';
+const PLACE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7z" fill="none" stroke="#3d555b" stroke-width="2"/><circle cx="12" cy="9" r="2.4" fill="#3d555b"/></svg>';
+const USER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1b5fd1" fill-opacity="0.18"/><circle cx="12" cy="12" r="5" fill="#1b5fd1" stroke="#fff" stroke-width="2"/></svg>';
+
+const sheet = document.getElementById("sheet");
+const sheetBody = document.getElementById("sheet-body");
+
+function setSheet(mode, title, dist = "") {
+  sheetMode = mode;
+  document.getElementById("sheet-title").textContent = title;
+  document.getElementById("sheet-dist").textContent = dist;
+  document.getElementById("sheet-back").hidden = !(mode === "card" && ref);
+  sheetBody.textContent = "";
+  sheetBody.scrollTop = 0;
+  sheet.hidden = false;
+}
+
+function closeSheet() {
+  sheet.hidden = true;
+  sheetMode = null;
+  openLoc = null;
+  markSelected(null);
+  ref = null;
+  if (refMarker) { refMarker.remove(); refMarker = null; }
+}
+
+let selectedRing = null;
+function markSelected(site) {
+  if (selectedRing) selectedRing.remove();
+  selectedRing = site ? L.circleMarker([site.lat, site.lon], {
+    radius: 15, color: "#0f2a30", weight: 3, fill: false, interactive: false,
+  }).addTo(map) : null;
+}
+
+function openCard(loc, opts = {}) {
+  const entry = markers.get(loc);
+  if (!entry || !lastData) return;
+  const site = lastData.sites.find((x) => x.id === loc) || entry.site;
+  const keepScroll = opts.refresh ? sheetBody.scrollTop : 0;
+  openLoc = loc;
+  setSheet("card", site.name, ref ? miles(distanceM(ref.lat, ref.lon, site.lat, site.lon)) : "");
+  sheetBody.append(cardBody(site, lastData));
+  sheetBody.scrollTop = keepScroll;
+  markSelected(site);
+}
+
+function setReference(r) {
+  ref = r;
+  if (refMarker) refMarker.remove();
+  const icon = L.divIcon({ className: "pin-icon", html: r.user ? USER_SVG : PIN_SVG, iconSize: r.user ? [22, 22] : [24, 32], iconAnchor: r.user ? [11, 11] : [12, 31] });
+  refMarker = L.marker([r.lat, r.lon], { icon, keyboard: false, zIndexOffset: 9000, title: r.user ? "You are here" : r.label }).addTo(map);
+  const nearest = renderNearby();
+  const pts = [[r.lat, r.lon], ...nearest.slice(0, 5).map((x) => [x.site.lat, x.site.lon])];
+  // Leave room for the search bar above and the sheet below.
+  map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [40, 80], paddingBottomRight: [40, (sheet.offsetHeight || 200) + 30], maxZoom: 15, animate: !reduceMotion });
+  document.querySelector(".map-wrap").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+}
+
+function renderNearby() {
+  if (!ref || !lastData) return [];
+  const rapid = speed === "rapid";
+  const nearest = lastData.sites
+    .filter((s) => (s.state === "working" || s.state === "mixed") && (!rapid || (s.kw || 0) >= 50))
+    .map((site) => ({ site, m: distanceM(ref.lat, ref.lon, site.lat, site.lon) }))
+    .sort((a, b) => a.m - b.m)
+    .slice(0, 12);
+  setSheet("list", `Working ${rapid ? "rapid chargers" : "chargers"} near ${ref.user ? "you" : ref.label}`);
+  sheetBody.append(el("p", { class: "nearby-note", text: rapid
+    ? "Sites with a working charger of 50 kW or more, nearest first, in a straight line."
+    : "Sites with at least one working charger, nearest first, in a straight line." }));
+  const list = el("ol", { class: "nearby-list" });
+  for (const { site, m } of nearest) {
+    const sub = [siteStatusText(site), site.kw ? `up to ${nf0.format(site.kw)} kW` : null,
+      sitePlugs(site).map(([p]) => p).join(", ") || null].filter(Boolean).join(". ");
+    list.append(el("li", {}, el("button", { type: "button", onclick: () => showSite(site.id) },
+      shapeEl(SITE_SHAPE[site.state]),
+      el("span", { class: "n-name", text: site.name }),
+      el("span", { class: "n-dist", text: miles(m) }),
+      el("span", { class: "n-sub", text: sub }),
+    )));
+  }
+  if (!nearest.length) list.append(el("li", { class: "nearby-note", text: "No working chargers found." }));
+  sheetBody.append(list);
+  return nearest;
+}
+
+function showNearbyMessage(title, message) {
+  setSheet("message", title);
+  sheetBody.append(el("p", { class: "nearby-note", text: message }));
+}
+
+document.getElementById("sheet-close").addEventListener("click", closeSheet);
+document.getElementById("sheet-back").addEventListener("click", () => { openLoc = null; markSelected(null); renderNearby(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden && document.activeElement !== searchInput) closeSheet(); });
+
+const locateBtn = document.getElementById("locate");
+locateBtn.addEventListener("click", () => {
+  if (!("geolocation" in navigator)) {
+    showNearbyMessage("Location isn't available", "This browser can't share its location. Search for a town or postcode instead.");
+    return;
+  }
+  locateBtn.setAttribute("aria-busy", "true");
+  navigator.geolocation.getCurrentPosition((pos) => {
+    locateBtn.removeAttribute("aria-busy");
+    setReference({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: "your location", user: true });
+  }, (err) => {
+    locateBtn.removeAttribute("aria-busy");
+    showNearbyMessage("Couldn't find your location", err.code === 1
+      ? "Location is turned off for this site. Allow it in your browser settings, or search for a town or postcode instead."
+      : "Your location didn't come through. Try again, or search for a town or postcode instead.");
+  }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+});
+
+const searchInput = document.getElementById("search");
+const resultsEl = document.getElementById("search-results");
+const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+const OUTCODE = /^[A-Z]{1,2}\d[A-Z\d]?$/i;
+let searchTimer = null;
+let searchSeq = 0;
+let results = [];
+let active = -1;
+
+async function placeResults(q) {
+  // Places and postcodes from postcodes.io: free, no key, and allowed from web pages.
+  try {
+    if (POSTCODE.test(q)) {
+      const r = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(q.replace(/\s+/g, ""))}`);
+      if (!r.ok) return [];
+      const p = (await r.json()).result;
+      return [{ kind: "place", name: p.postcode, sub: p.admin_district || p.country, lat: p.latitude, lon: p.longitude }];
+    }
+    if (OUTCODE.test(q)) {
+      const r = await fetch(`https://api.postcodes.io/outcodes/${encodeURIComponent(q)}`);
+      if (!r.ok) return [];
+      const p = (await r.json()).result;
+      return [{ kind: "place", name: p.outcode, sub: (p.admin_district || [])[0] || "Postcode area", lat: p.latitude, lon: p.longitude }];
+    }
+    if (q.length < 3) return [];
+    const r = await fetch(`https://api.postcodes.io/places?q=${encodeURIComponent(q)}&limit=8`);
+    if (!r.ok) return [];
+    const places = (await r.json()).result || [];
+    places.sort((a, b) => (b.country === "Scotland") - (a.country === "Scotland"));
+    return places.slice(0, 4).map((p) => ({
+      kind: "place", name: p.name_1, sub: [p.county_unitary || p.district_borough, p.country].filter(Boolean).join(", "),
+      lat: p.latitude, lon: p.longitude,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+function siteResults(q) {
+  if (!lastData || q.length < 2) return [];
+  const low = q.toLowerCase();
+  const scored = [];
+  for (const s of lastData.sites) {
+    const name = s.name.toLowerCase();
+    const hay = `${name} ${(s.place || "").toLowerCase()} ${(s.area || "").toLowerCase()}`;
+    const refHit = s.chargers.some((c) => c.ref.toLowerCase() === low);
+    if (!refHit && !hay.includes(low)) continue;
+    scored.push({ s, score: refHit ? 0 : name.startsWith(low) ? 1 : name.includes(low) ? 2 : 3 });
+  }
+  scored.sort((a, b) => a.score - b.score || (a.s.state === "silent") - (b.s.state === "silent"));
+  return scored.slice(0, 6).map(({ s }) => ({ kind: "site", name: s.name, sub: [siteStatusText(s), withArea(s.place, s.area)].filter(Boolean).join(". "), site: s }));
+}
+
+function renderResults() {
+  resultsEl.textContent = "";
+  if (!results.length) {
+    resultsEl.append(el("li", { class: "r-empty", role: "option", "aria-disabled": "true", text: "No matches. Try a postcode like G5 8DU or a town." }));
+  }
+  results.forEach((r, i) => {
+    const icon = el("span", { class: "r-icon" });
+    icon.innerHTML = r.kind === "place" ? PLACE_SVG : shapeSvg(SITE_SHAPE[r.site.state] || "dark"); // fixed markup
+    const li = el("li", { role: "option", id: `result-${i}`, "aria-selected": String(i === active) },
+      icon, el("span", { class: "r-name", text: r.name }), el("span", { class: "r-sub", text: r.sub || "" }));
+    li.addEventListener("mousedown", (e) => { e.preventDefault(); choose(r); });
+    resultsEl.append(li);
+  });
+  resultsEl.hidden = false;
+  searchInput.setAttribute("aria-expanded", "true");
+  if (active >= 0) searchInput.setAttribute("aria-activedescendant", `result-${active}`);
+  else searchInput.removeAttribute("aria-activedescendant");
+}
+
+function hideResults() {
+  resultsEl.hidden = true;
+  searchInput.setAttribute("aria-expanded", "false");
+  searchInput.removeAttribute("aria-activedescendant");
+}
+
+async function runSearch() {
+  const q = searchInput.value.trim();
+  if (!q) { results = []; hideResults(); return; }
+  const seq = ++searchSeq;
+  const local = siteResults(q);
+  results = local;
+  active = -1;
+  if (local.length) renderResults();
+  const places = await placeResults(q);
+  if (seq !== searchSeq) return;
+  results = [...places, ...local];
+  renderResults();
+}
+
+function choose(r) {
+  hideResults();
+  if (r.kind === "place") {
+    searchInput.value = r.name;
+    setReference({ lat: r.lat, lon: r.lon, label: r.name });
+  } else {
+    searchInput.value = r.name;
+    showSite(r.site.id);
+  }
+  searchInput.blur();
+}
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runSearch, 250);
+});
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!results.length) return;
+    e.preventDefault();
+    active = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+    renderResults();
+  } else if (e.key === "Escape") {
+    hideResults();
+  }
+});
+document.getElementById("search-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearTimeout(searchTimer);
+  if (active < 0) await runSearch();
+  const r = results[active >= 0 ? active : 0];
+  if (r) choose(r);
+});
+searchInput.addEventListener("blur", () => setTimeout(hideResults, 150));
+searchInput.addEventListener("focus", () => { if (searchInput.value.trim() && results.length) renderResults(); });
+
 // --- loading -----------------------------------------------------------------------
 
 function renderError(message) {
@@ -892,6 +1190,7 @@ async function load() {
     renderHistory(body);
     renderQuiet(body);
     renderTrend(body);
+    if (sheetMode === "list" && ref) renderNearby();
     if (firstFit) {
       await document.fonts.ready;
       requestAnimationFrame(() => { map.invalidateSize(); fitFirstView(body); });

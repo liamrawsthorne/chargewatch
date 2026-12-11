@@ -17,6 +17,9 @@ DEFAULTS = {
             "id": "cps",
             "name": "ChargePlace Scotland",
             "url": "https://info.smartcharging.uk/public_feed/locations/2463",
+            # Where drivers report a fault with one of this network's chargers.
+            "report_url": "https://chargeplacescotland.org/report-a-fault/",
+            "report_phone": "0808 281 3507",
         },
     ],
     # Keep only chargers in Scotland ("scotland"), or everything in the feed (null).
@@ -37,6 +40,8 @@ DEFAULTS = {
     "silent_days": 30,
     # If the collector misses polls for longer than this, the gap isn't counted.
     "max_gap_minutes": 45,
+    # The address the site is published at, for links in the feeds. Leave empty locally.
+    "site_url": "",
     "database": "chargewatch.db",
     "host": "127.0.0.1",
     "port": 8650,
