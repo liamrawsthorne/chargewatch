@@ -1,5 +1,6 @@
 # Polls the charger feed every 15 minutes, keeps the history on the "data" branch,
-# and publishes the map page with GitHub Pages.
+# and publishes the map page with GitHub Pages. A push to main also runs it, so
+# code changes go live straight away.
 #
 # One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
 
@@ -8,6 +9,8 @@ name: Update Chargewatch
 on:
   schedule:
     - cron: "4,19,34,49 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
