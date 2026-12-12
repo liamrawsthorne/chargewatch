@@ -36,6 +36,25 @@ CREATE TABLE IF NOT EXISTS polls (feed TEXT, t_ms INTEGER, sockets INTEGER, chan
 
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 
+-- The open data watchdog: one row per check of each UK operator's feed.
+CREATE TABLE IF NOT EXISTS feed_checks (
+    feed TEXT, t_ms INTEGER, ok INTEGER, http INTEGER, error TEXT,
+    ms INTEGER, bytes INTEGER, pages INTEGER,
+    locations INTEGER, evses INTEGER,
+    working INTEGER, in_use INTEGER, broken INTEGER, dark INTEGER, other INTEGER,
+    nonstandard TEXT,           -- status words that aren't OCPI's, with counts, as JSON
+    digest TEXT, changed INTEGER, newest_ms INTEGER
+);
+CREATE INDEX IF NOT EXISTS feed_checks_feed_t ON feed_checks(feed, t_ms);
+
+-- Watchdog outages: a feed down (not answering), frozen or reset.
+CREATE TABLE IF NOT EXISTS watch_outages (
+    id INTEGER PRIMARY KEY, feed TEXT, kind TEXT,
+    start_ms INTEGER, start_exact INTEGER, frozen INTEGER, wiped_ms INTEGER,
+    detected_ms INTEGER, last_checked_ms INTEGER, end_ms INTEGER,
+    reporting_before INTEGER, reporting_low INTEGER, error TEXT
+);
+
 -- Times the feed itself failed: its statuses stopped changing, or it reset almost
 -- every socket to "unknown" at once. Time inside an outage counts for nothing, and
 -- the page shows each charger's last known status instead.

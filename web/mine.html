@@ -53,14 +53,23 @@
       <ol class="steps">
         <li>Install <a href="https://scriptable.app" target="_blank" rel="noopener">Scriptable</a> from the App Store.</li>
         <li>
-          Copy the widget script. Your saved chargers are already in it.
+          Choose your alerts. The widget sends a notification when one of your chargers changes:
+          <div class="alert-choices">
+            <label class="check"><input type="checkbox" id="alert-free" checked> When one with nothing free gets a free socket</label>
+            <label class="check"><input type="checkbox" id="alert-fixed" checked> When one that was out of order starts working again</label>
+          </div>
+        </li>
+        <li>
+          Copy the widget script. Your saved chargers and alerts are already in it.
           <div class="c-actions"><button type="button" class="btn primary" id="copy-script">Copy widget script</button></div>
           <p class="copy-note" id="copy-note" role="status"></p>
         </li>
         <li>Open Scriptable, tap <b>+</b>, paste the script, tap the title at the top to name it <b>Chargewatch</b>, then tap <b>Done</b>.</li>
         <li>On your home screen, touch and hold an empty space, tap <b>Edit</b> then <b>Add Widget</b>, choose <b>Scriptable</b>, pick a size and add it.</li>
         <li>Touch and hold the new widget, tap <b>Edit Widget</b>, set <b>Script</b> to Chargewatch, and set <b>When Interacting</b> to <b>Open URL</b> so tapping a charger opens its page.</li>
+        <li>For alerts, allow notifications for Scriptable when it asks, or in Settings, Notifications, Scriptable.</li>
       </ol>
+      <p>Alerts arrive when iOS refreshes the widget, usually every 15 to 30 minutes, so they can be a little late. None are sent while the feed is down.</p>
       <p>Small shows your first charger, medium up to three, large up to eight.</p>
       <h3>Changing your chargers later</h3>
       <p>Either copy the script again and paste it over the old one, or type charger numbers into the widget's <b>Parameter</b> box (touch and hold, Edit Widget). Yours are:</p>

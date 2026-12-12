@@ -25,7 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -44,6 +44,11 @@ jobs:
 
       - name: Poll the feeds
         run: python3 chargewatch.py poll --config deploy/config.json
+
+      - name: Check the UK operators' feeds
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 chargewatch.py watch --config deploy/config.json
 
       - name: Build the site
         run: python3 chargewatch.py export site --config deploy/config.json

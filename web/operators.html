@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a30">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem("chargewatch-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>UK operators: Chargewatch</title>
+  <meta name="description" content="Whether UK charge point operators' open data feeds actually work, and how often their chargers do.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f2a30'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%2316a37f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="charger-page ops-page">
+  <header class="bar">
+    <a class="brand" href="./" aria-label="Chargewatch map">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M18 5 9 18h6l-2 9 10-14h-6z"/></svg>
+      <span class="brand-name">Chargewatch</span>
+    </a>
+    <p class="bar-meta" id="clock">Loading…</p>
+    <a class="bar-link" href="mine.html" aria-label="Your chargers" title="Your chargers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+      <span class="fav-count" id="fav-count" hidden></span>
+    </a>
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="Use dark colours">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+  </header>
+
+  <main class="cpage ops">
+    <a class="back" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      Back to the map
+    </a>
+    <h1 class="c-title">Is their open data live?</h1>
+    <p class="c-sub">Every public charger operator in the UK has to publish where its chargers are and whether they're working, free and readable by anyone. Chargewatch checks every feed that anyone can open, about every 15 minutes, to see whether it's live and how often the chargers in it work.</p>
+
+    <section class="c-section" aria-labelledby="now-title">
+      <h2 id="now-title">Right now</h2>
+      <div class="op-cards" id="op-cards"></div>
+    </section>
+
+    <section class="c-section" aria-labelledby="cmp-title">
+      <div class="ops-head">
+        <h2 id="cmp-title">How often their sockets work</h2>
+        <div class="window" role="group" aria-label="Period" id="ops-window">
+          <button type="button" data-w="24h" aria-pressed="true">24 hours</button>
+          <button type="button" data-w="7d" aria-pressed="false">7 days</button>
+          <button type="button" data-w="30d" aria-pressed="false">30 days</button>
+        </div>
+      </div>
+      <p class="intro">Share of socket time working, out of order and with no signal, from the time each feed was live. Time a feed was down, frozen or reset doesn't count here, but it does count in "Feed live".</p>
+      <div class="op-bars" id="op-bars"></div>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="key k-working"></span>Working</li>
+        <li><span class="key k-broken"></span>Out of order</li>
+        <li><span class="key k-dark"></span>No signal</li>
+      </ul>
+    </section>
+
+    <section class="c-section" aria-labelledby="up-title">
+      <h2 id="up-title">Feed live, hour by hour</h2>
+      <p class="intro">The last 7 days. Each square is an hour.</p>
+      <div class="op-strips" id="op-strips"></div>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="key k-live"></span>Live</li>
+        <li><span class="key k-stuck"></span>Frozen or reset</li>
+        <li><span class="key k-down"></span>Not answering</li>
+        <li><span class="key k-none"></span>Not checked</li>
+      </ul>
+    </section>
+
+    <section class="c-section" aria-labelledby="closed-title">
+      <h2 id="closed-title">Not open to everyone</h2>
+      <p class="intro" id="closed-intro"></p>
+      <ul class="closed-list" id="closed-list"></ul>
+    </section>
+
+    <details class="c-section method">
+      <summary>How the watchdog works</summary>
+      <p>Each check downloads every feed in full and keeps a summary: whether it answered, how many sockets it lists, how many say they're working, out of order or unknown, and a fingerprint of every socket's status.</p>
+      <p><b>Not answering</b> means an error or something that isn't a feed. <b>Frozen</b> means it answers but no socket's status changes: two hours for a feed that shows sockets in use, a day for one that only says working or broken. <b>Reset</b> means almost every socket says "unknown" at once.</p>
+      <p>Working means available, in use, reserved or blocked by a parked car. Feeds that use their own words are read as closely as they allow: char.gy's WORKING counts as working and FAULTED as out of order. char.gy's feed comes 50 locations at a time, so it's checked hourly, to go easy on its server.</p>
+      <p>Only feeds that anyone can open are checked. The list of feeds and of operators that ask for a sign-up was put together on <span id="reg-date"></span> and is in <code>cw/data/uk_feeds.json</code>.</p>
+    </details>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="favourites.js"></script>
+  <script src="operators.js"></script>
+</body>
+</html>

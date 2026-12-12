@@ -153,6 +153,9 @@ def cmd_export(cfg, folder):
             with open(os.path.join(folder, "api", f"state-{window}.json"), "w", encoding="utf-8") as fh:
                 json.dump(state, fh, separators=(",", ":"))
         details = chargers_mod.build(conn, cfg)
+        from cw.watchdog import build_watchdog
+        with open(os.path.join(folder, "api", "watchdog.json"), "w", encoding="utf-8") as fh:
+            json.dump(build_watchdog(conn), fh, separators=(",", ":"))
     finally:
         conn.close()
     site = cfg.get("site_url") or ""
@@ -171,7 +174,7 @@ def cmd_export(cfg, folder):
 def main():
     parser = argparse.ArgumentParser(description="Track how often public EV chargers actually work.")
     parser.add_argument("command", nargs="?", default="run",
-                        choices=["run", "collect", "serve", "replay", "record", "check", "poll", "export"])
+                        choices=["run", "collect", "serve", "replay", "record", "check", "poll", "export", "watch"])
     parser.add_argument("file", nargs="?", help="recording file for replay or record, or the folder for export")
     parser.add_argument("--config", default=os.path.join(HERE, "config.json"))
     parser.add_argument("--speed", type=float, default=0, help="replay speed (0 = as fast as possible)")
@@ -194,6 +197,14 @@ def main():
         cmd_export(cfg, args.file)
         return
 
+    if args.command == "watch":
+        # One look at every UK operator's open data feed, for the watchdog page.
+        from cw.watchdog import run_checks
+        try:
+            run_checks(Store(cfg["database"]), cfg)
+        except Exception as e:  # one bad feed must never stop the site updating
+            print(f"Watchdog check failed: {e}")
+        return
     if args.command == "poll":
         cmd_poll(cfg, Store(cfg["database"]))
         return

@@ -258,6 +258,77 @@ class FeedOutageTests(Base):
         self.assertEqual(c["feed_outage"]["start_ms"], T0 + 10 * MIN)
 
 
+class WatchdogTests(Base):
+    """Is each operator's feed live, frozen, reset or down, and how often do its sockets work?"""
+
+    def setUp(self):
+        super().setUp()
+        from cw import watchdog
+        self.w = watchdog
+        self.dog = watchdog.Watchdog(self.store)
+        self.reg = {"feeds": [{"id": "op", "operator": "Op", "url": "x", "format": "ocpi"}], "closed": []}
+
+    def locs(self, statuses, updated="2026-12-11T09:00:00Z"):
+        return [{"id": str(i), "evses": [{"uid": f"e{i}", "status": s, "last_updated": updated}]}
+                for i, s in enumerate(statuses)]
+
+    def look(self, statuses, t, ok=True, **kw):
+        if not ok:
+            return self.dog.check("op", t, {"ok": False, "error": "HTTP 503", "http": 503})
+        counts, rows = self.w.summarise(self.locs(statuses, **kw))
+        self.dog.check("op", t, {"ok": True, "http": 200, "ms": 500, "bytes": 1000, "pages": 1}, counts, rows)
+
+    def outages(self):
+        return self.store.conn.execute("SELECT kind, start_ms, end_ms FROM watch_outages ORDER BY id").fetchall()
+
+    def test_summary_counts_and_odd_status_words(self):
+        counts, _ = self.w.summarise(self.locs(["AVAILABLE", "CHARGING", "WORKING", "FAULTED", "UNKNOWN", "REMOVED"]))
+        self.assertEqual((counts["evses"], counts["working"], counts["in_use"], counts["broken"], counts["dark"]), (5, 3, 1, 1, 1))
+        self.assertEqual(counts["nonstandard"], {"WORKING": 1, "FAULTED": 1})
+
+    def test_busy_feed_frozen_after_two_hours_and_back(self):
+        base = ["AVAILABLE"] * 150 + ["CHARGING"] * 30 + ["OUTOFORDER"] * 20
+        self.look(base, T0)
+        moved = list(base); moved[0] = "CHARGING"
+        self.look(moved, T0 + 15 * MIN)
+        t = T0 + 15 * MIN
+        while not self.outages():
+            t += 15 * MIN
+            self.look(moved, t)
+        self.assertEqual(self.outages()[0][:2], ("frozen", T0 + 15 * MIN))
+        self.assertGreaterEqual(t - (T0 + 15 * MIN), 120 * MIN)
+        moved[1] = "CHARGING"
+        self.look(moved, t + 15 * MIN)
+        self.assertEqual(self.outages()[0][2], t + 15 * MIN)
+        d = self.w.build_watchdog(self.store.conn, now=t + 30 * MIN, registry=self.reg)["feeds"][0]
+        # Only the live quarter-hours count towards how often sockets work.
+        self.assertAlmostEqual(d["windows"]["24h"]["working"], 180 / 200, places=3)
+        self.assertLess(d["windows"]["24h"]["live_share"], 0.3)
+
+    def test_quiet_feed_gets_a_day_before_it_counts_as_frozen(self):
+        base = ["WORKING"] * 190 + ["FAULTED"] * 10
+        for i in range(12):   # three hours, nothing changing, nothing in use
+            self.look(base, T0 + i * 15 * MIN)
+        self.assertEqual(self.outages(), [])
+
+    def test_down_then_back(self):
+        base = ["AVAILABLE"] * 200
+        self.look(base, T0)
+        self.look(base, T0 + 15 * MIN, ok=False)
+        self.look(base, T0 + 30 * MIN, ok=False)
+        self.look(base, T0 + 45 * MIN)
+        self.assertEqual(self.outages(), [("down", T0 + 15 * MIN, T0 + 45 * MIN)])
+        d = self.w.build_watchdog(self.store.conn, now=T0 + 60 * MIN, registry=self.reg)["feeds"][0]
+        self.assertAlmostEqual(d["windows"]["24h"]["live_share"], 30 / 60, places=3)
+
+    def test_reset_seen_on_the_first_look(self):
+        self.look(["UNKNOWN"] * 196 + ["AVAILABLE"] * 4, T0, updated="2026-12-12T00:03:00Z")
+        self.assertEqual(self.outages()[0][0], "reset")
+        d = self.w.build_watchdog(self.store.conn, now=T0 + 15 * MIN, registry=self.reg)["feeds"][0]
+        self.assertEqual(d["state"], "reset")
+        self.assertIsNone(d["windows"]["24h"]["working"])
+
+
 class StateTests(Base):
     def test_charger_and_site_states(self):
         self.assertEqual(charger_state(["working", "working"]), "working")

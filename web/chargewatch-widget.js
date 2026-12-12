@@ -6,8 +6,14 @@
 // The number is on the charger and on its Chargewatch page.
 //
 // Small widget: your first charger. Medium: up to three. Large: up to eight.
+// It can also tell you when one of them frees up or is fixed: see ALERTS below. Alerts
+// come when iOS refreshes the widget, so they can be a few minutes late.
 
 const FAVOURITES = "__FAVOURITES__";
+// Phone notifications: "free" when a charger with nothing free gets a free socket,
+// "fixed" when one that was out of order or silent starts working again.
+// Set to "" to turn them off.
+const ALERTS = "__ALERTS__";
 const SITE = "https://liamrawsthorne.github.io/chargewatch/";
 const REFRESH_MINUTES = 15;
 
@@ -238,6 +244,47 @@ function listWidget(widget, results, max, total) {
   }
 }
 
+// ---------- alerts
+
+function freeSockets(c) {
+  return (c.sockets || []).filter((s) => FREE.includes(s.status)).length;
+}
+
+async function sendAlerts(results, cache) {
+  const want = ALERTS.startsWith("__") ? "free,fixed" : ALERTS;
+  const seen = cache._seen || {};
+  for (const r of results) {
+    if (!r.data || r.offline) continue;
+    const c = r.data;
+    const now = { free: freeSockets(c), state: c.state, live: !c.feed_outage, t: c.now_ms };
+    const before = seen[c.id];
+    seen[c.id] = now;
+    // Only compare two live readings of different moments: a stale or repeated one says nothing new.
+    if (!before || !before.live || !now.live || now.t === before.t) continue;
+    const url = `${SITE}charger.html?id=${c.id}`;
+    const fixed = ["broken", "dark", "silent"].includes(before.state) && ["working", "partial"].includes(now.state);
+    if (fixed && want.includes("fixed")) {
+      await notify(`${c.site} is working again`, `${availability(c)}. ${plugsLine(c)}`, url);
+    } else if (before.free === 0 && now.free > 0 && want.includes("free")) {
+      await notify(`${c.site} is free`, `${availability(c)}. ${plugsLine(c)}`, url);
+    }
+  }
+  cache._seen = seen;
+}
+
+async function notify(title, body, url) {
+  try {
+    const n = new Notification();
+    n.title = title;
+    n.body = body;
+    n.openURL = url;
+    n.threadIdentifier = "chargewatch";
+    await n.schedule();
+  } catch (e) {
+    // Notifications turned off for Scriptable: the widget still works.
+  }
+}
+
 // ---------- run
 
 const family = config.widgetFamily || "medium";
@@ -247,6 +294,10 @@ const results = [];
 const MAX = { small: 1, medium: 3, large: 8 };
 const shownMax = MAX[family] || 3;
 for (const ref of refs.slice(0, shownMax)) results.push(await loadCharger(ref, cache));
+// Alerts watch every chosen charger, not only the ones this size of widget shows.
+const watched = [...results];
+for (const ref of refs.slice(shownMax, 8)) watched.push(await loadCharger(ref, cache));
+if (ALERTS) await sendAlerts(watched, cache);
 try {
   fm.writeString(cachePath, JSON.stringify(cache));
 } catch (e) {

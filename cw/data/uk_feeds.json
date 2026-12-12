@@ -1,0 +1,74 @@
+{
+  "checked": "2026-12-12",
+  "regulation": "https://www.legislation.gov.uk/uksi/2023/1168/regulation/10/made",
+  "feeds": [
+    {
+      "id": "cps",
+      "operator": "ChargePlace Scotland",
+      "url": "https://info.smartcharging.uk/public_feed/locations/2463",
+      "format": "ocpi",
+      "about": "https://chargeplacescotland.org/",
+      "note": "Scotland's national network, closing during 2026. Chargewatch's map tracks every charger in this feed."
+    },
+    {
+      "id": "chargy",
+      "operator": "char.gy",
+      "url": "https://char.gy/open-ocpi/locations",
+      "format": "ocpi-paged",
+      "about": "https://help.char.gy/support/solutions/articles/77000576948-public-charge-point-regulations-2023",
+      "note": "Lamp-post chargers. Its feed says only WORKING or FAULTED, not the standard statuses, so it can't show whether a charger is in use.",
+      "every_minutes": 60
+    },
+    {
+      "id": "mer",
+      "operator": "Mer",
+      "url": "https://uk.mer.eco/wp-json/ozev/v1/data",
+      "format": "mer",
+      "about": "https://uk.mer.eco/live-charge-point-data/"
+    },
+    {
+      "id": "clenergy",
+      "operator": "Clenergy EV",
+      "url": "https://api.clenergy.online/development/pcpr/locations",
+      "format": "ocpi",
+      "about": "https://www.clenergy-ev.com/open-data/"
+    }
+  ],
+  "closed": [
+    {
+      "operator": "bp pulse",
+      "how": "API key on request, through Eco-Movement",
+      "source": "https://www.bppulse.co.uk/help-centre/charging/faq/public-charge-point-regulations"
+    },
+    {
+      "operator": "Shell Recharge and ubitricity",
+      "how": "Request form",
+      "source": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-open-data-request.html"
+    },
+    {
+      "operator": "IONITY",
+      "how": "Request form",
+      "source": "https://www.ionity.eu/open-data-request"
+    },
+    {
+      "operator": "Fastned",
+      "how": "Sign up for an API key",
+      "source": "https://www.fastnedcharging.com/en-gb/uk-open-data"
+    },
+    {
+      "operator": "Gridserve",
+      "how": "Form and terms and conditions",
+      "source": "https://www.gridserve.com/open-data/"
+    },
+    {
+      "operator": "Blink Charging",
+      "how": "Request form",
+      "source": "https://blinkcharging.com/en-gb/getintouch/blink-open-data-request"
+    },
+    {
+      "operator": "Osprey",
+      "how": "Login details by email",
+      "source": "https://wiki.openstreetmap.org/wiki/EV_charge_points_in_the_United_Kingdom"
+    }
+  ]
+}

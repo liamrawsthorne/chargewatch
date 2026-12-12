@@ -130,7 +130,11 @@ document.getElementById("copy-script").addEventListener("click", async () => {
   try {
     const r = await fetch("chargewatch-widget.js", { cache: "no-cache" });
     if (!r.ok) throw new Error(String(r.status));
-    const script = (await r.text()).replace("__FAVOURITES__", Favourites.list().map(refOf).join(", "));
+    const alerts = [["free", "alert-free"], ["fixed", "alert-fixed"]]
+      .filter(([, id]) => document.getElementById(id).checked).map(([k]) => k).join(",");
+    const script = (await r.text())
+      .replace("__FAVOURITES__", Favourites.list().map(refOf).join(", "))
+      .replace("__ALERTS__", alerts);
     await copy(script, note);
   } catch (e) {
     note.textContent = "Couldn't load the script. Check your connection and try again.";
@@ -143,3 +147,15 @@ document.getElementById("copy-param").addEventListener("click", () => {
 
 window.addEventListener("favourites-change", render);
 render();
+
+// Remember the alert choices in this browser.
+for (const id of ["alert-free", "alert-fixed"]) {
+  const box = document.getElementById(id);
+  try {
+    const v = localStorage.getItem(`chargewatch-${id}`);
+    if (v !== null) box.checked = v === "1";
+  } catch (e) { /* private browsing */ }
+  box.addEventListener("change", () => {
+    try { localStorage.setItem(`chargewatch-${id}`, box.checked ? "1" : "0"); } catch (e) { /* private browsing */ }
+  });
+}
