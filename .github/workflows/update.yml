@@ -8,7 +8,7 @@ name: Update Chargewatch
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"
+    - cron: "2,17,32,47 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
