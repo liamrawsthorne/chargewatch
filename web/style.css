@@ -151,6 +151,7 @@ button { font: inherit; color: inherit; }
     "official official"
     "quiet quiet"
     "trend trend"
+    "outages outages"
     "method method";
 }
 .story { grid-area: story; padding: var(--gap); display: flex; flex-direction: column; gap: 1.75rem; }
@@ -488,7 +489,7 @@ button { font: inherit; color: inherit; }
   .bar-meta { order: 3; flex-basis: 100%; }
   .layout, .top { grid-template-columns: minmax(0, 1fr); }
   .top { grid-template-areas: "story" "map"; }
-  .layout { grid-template-areas: "top" "broken" "areas" "official" "quiet" "trend" "method"; }
+  .layout { grid-template-areas: "top" "broken" "areas" "official" "quiet" "trend" "outages" "method"; }
   .map-wrap { position: relative; top: auto; height: 84vh; height: 84svh; border-left: 0; border-top: 1px solid var(--rule); }
   .areas { border-left: 0; }
   .quiet-body { grid-template-columns: minmax(0, 1fr); }
@@ -557,3 +558,22 @@ button { font: inherit; color: inherit; }
   .c-list li { grid-template-columns: 12px 1fr; }
   .c-li-sub { grid-column: 2; text-align: left; }
 }
+
+/* The feed itself has failed */
+.feed-notice {
+  background: var(--banner); border-left: 4px solid var(--partial); border-radius: 0 8px 8px 0;
+  padding: 0.85rem 1rem; margin: 0; color: var(--ink); font-size: 0.95rem; line-height: 1.5;
+}
+.feed-notice p + p { margin-top: 0.45rem; }
+.feed-notice .fn-title { font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.feed-notice a { color: inherit; }
+.charger-page .feed-notice { margin: 0.75rem 0 1rem; }
+.chips .chip-note {
+  pointer-events: auto; font-size: 0.78rem; font-weight: 700; color: var(--ink);
+  background: var(--banner); border: 1px solid var(--partial); border-radius: 999px; padding: 0.28rem 0.7rem;
+  box-shadow: 0 1px 4px rgba(var(--shadow-rgb), 0.15);
+}
+.outages { grid-area: outages; padding: var(--gap); border-top: 1px solid var(--rule); }
+.outages .intro { color: var(--ink-2); max-width: 46rem; margin: 0.4rem 0 0.9rem; }
+.outage-list { list-style: none; margin: 0; padding: 0; }
+.outage-list li { padding: 0.6rem 0; border-top: 1px solid var(--rule); max-width: 46rem; }

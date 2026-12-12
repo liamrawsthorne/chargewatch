@@ -130,6 +130,23 @@ def timeline(conn, w0, now, excluded):
     return out, step
 
 
+OUTAGE_COLS = ("feed", "start_ms", "start_exact", "frozen", "wiped_ms", "detected_ms",
+               "last_checked_ms", "end_ms", "reporting_before", "reporting_low")
+
+
+def feed_outages(conn, cfg, limit=20):
+    """The feed's own outages, latest first, and the one still going if there is one."""
+    names = {f["id"]: f["name"] for f in cfg["feeds"]}
+    rows = [dict(zip(OUTAGE_COLS, r)) for r in conn.execute(
+        f"SELECT {', '.join(OUTAGE_COLS)} FROM outages ORDER BY start_ms DESC LIMIT ?", (limit,))]
+    for o in rows:
+        o["name"] = names.get(o["feed"], o["feed"])
+        o["start_exact"] = bool(o["start_exact"])
+        o["frozen"] = bool(o["frozen"])
+    current = next((o for o in rows if o["end_ms"] is None), None)
+    return current, rows
+
+
 def build_state(conn, cfg, window="7d"):
     if window not in WINDOWS:
         window = "7d"
@@ -141,6 +158,7 @@ def build_state(conn, cfg, window="7d"):
     silent_cut = now - cfg["silent_days"] * DAY
 
     owners = dict(conn.execute("SELECT ref, owner FROM owners"))
+    outage_now, outage_list = feed_outages(conn, cfg)
     published = read_meta(conn, "published") or {}
     pub_chargers = published.get("chargers", {})
     pub_areas = published.get("areas", {})
@@ -327,6 +345,10 @@ def build_state(conn, cfg, window="7d"):
     return {
         "window": window,
         "now_ms": now,
+        # While the feed is down, statuses are the last ones it gave before it failed.
+        "feed_outage": outage_now,
+        "outages": outage_list,
+        "as_of_ms": outage_now["start_ms"] if outage_now else now,
         "from_ms": w0,
         "first_data_ms": first,
         "tracked_hours": round((now - first) / HOUR, 1),

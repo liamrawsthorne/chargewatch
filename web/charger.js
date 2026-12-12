@@ -113,8 +113,23 @@ function sinceText(c) {
 
 function render(c) {
   document.title = `${c.site}, charger ${c.ref}: Chargewatch`;
-  const parts = [`Status at ${when(c.now_ms)}.`];
-  if (c.schedule_minutes) parts.push(`Checked about every ${c.schedule_minutes} minutes.`);
+  const o = c.feed_outage;
+  const parts = o
+    ? [`Feed down. Last known status from ${when(o.start_ms)}, last checked ${when(c.now_ms)}.`]
+    : [`Status at ${when(c.now_ms)}.`];
+  if (c.schedule_minutes && !o) parts.push(`Checked about every ${c.schedule_minutes} minutes.`);
+  const notice = document.getElementById("feed-notice");
+  notice.hidden = !o;
+  if (o) {
+    notice.textContent = "";
+    const said = o.frozen
+      ? `${o.name}'s open data feed stopped giving live statuses ${o.start_exact ? "at" : "by"} ${when(o.start_ms)}.`
+      : `${o.name}'s open data feed reset almost every charger to "unknown" at ${when(o.wiped_ms || o.start_ms)}.`;
+    notice.append(
+      el("p", { class: "fn-title", text: "This is the charger's last known status" }),
+      el("p", { text: `${said} That's a fault in the feed, not the chargers. The time since doesn't count in the figures below.` }),
+    );
+  }
   document.getElementById("clock").textContent = parts.join(" ");
 
   document.getElementById("c-name").textContent = c.site;

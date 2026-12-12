@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from .chargers_ids import charger_id
 from .councils import Councils
 from .sources import bucket
-from .stats import charger_state
+from .stats import charger_state, feed_outages
 from .store import read_meta
 
 HOUR = 3_600_000
@@ -64,6 +64,7 @@ def build(conn, cfg, only=None):
     owners = dict(conn.execute("SELECT ref, owner FROM owners"))
     feeds = {f["id"]: f for f in cfg["feeds"]}
     silent_cut = now - cfg["silent_days"] * DAY
+    outage_now, _ = feed_outages(conn, cfg, limit=1)
 
     sockets = conn.execute(
         """SELECT uid, feed, ref, site, address, city, postcode, lat, lon, kw, plugs, updated_ms,
@@ -225,6 +226,7 @@ def build(conn, cfg, only=None):
             "pub": ch["pub"], "pub_label": ch["pub_label"],
             "report": ch["report"],
             "now_ms": now, "first_data_ms": first,
+            "feed_outage": outage_now if outage_now and outage_now["feed"] == ch["feed"] else None,
             "schedule_minutes": read_meta(conn, "schedule_minutes"),
             "silent_days": cfg["silent_days"],
         }

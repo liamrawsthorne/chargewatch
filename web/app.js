@@ -162,7 +162,8 @@ function cardBody(site, d) {
   const box = el("div", { class: "pop" }, placeLine ? el("p", { class: "pop-place", title: placeLine, text: placeLine }) : null);
   if (site.owner) box.append(el("p", { class: "pop-meta", text: `Owned by ${site.owner}` }));
   const line = el("div", { class: "card-line" },
-    el("p", { class: "pop-status" }, shapeEl(SITE_SHAPE[site.state] || "dark"), el("span", { text: siteStatusText(site) })));
+    el("p", { class: "pop-status" }, shapeEl(SITE_SHAPE[site.state] || "dark"),
+      el("span", { text: (d.feed_outage && site.state !== "silent" ? "Last known: " : "") + siteStatusText(site) })));
   const plugs = sitePlugs(site);
   if (plugs.length) {
     const ul = el("ul", { class: "plugs", "aria-label": "Plugs" });
@@ -318,10 +319,44 @@ function hideTip() { tip.hidden = true; }
 
 // --- the story column ---------------------------------------------------------------
 
+// When the feed itself has failed: what happened, in plain words. Shared with the charger page.
+function outageSentences(o) {
+  const out = [];
+  if (o.frozen) {
+    out.push(`Its statuses stopped changing ${o.start_exact ? "at" : "by"} ${when(o.start_ms)}.`);
+    if (o.wiped_ms) out.push(`Then at ${when(o.wiped_ms)} it reset almost every charger to "unknown".`);
+  } else {
+    out.push(`At ${when(o.wiped_ms || o.start_ms)} it reset almost every charger to "unknown".`);
+  }
+  return out;
+}
+
+function renderNotice(d) {
+  const box = document.getElementById("feed-notice");
+  const o = d.feed_outage;
+  box.hidden = !o;
+  document.getElementById("map-asof").hidden = !o;
+  if (!o) return;
+  box.textContent = "";
+  box.append(
+    el("p", { class: "fn-title", text: `${o.name}'s open data feed has stopped giving live statuses` }),
+    el("p", { text: [...outageSentences(o), "That's a fault in the feed, not the chargers."].join(" ") }),
+    el("p", {},
+      `Until it's live again, Chargewatch shows each charger's last known status, from ${when(o.start_ms)}, and none of the time since counts in its figures. `,
+      el("a", { href: "https://chargeplacescotland.org/", target: "_blank", rel: "noopener", text: `${o.name}'s own map` }),
+      " may still be up to date.",
+    ),
+  );
+  document.getElementById("map-asof").textContent = `Last known status, ${when(o.start_ms)}`;
+}
+
 function renderClock(d) {
-  const parts = [`Status at ${when(d.now_ms)}.`];
+  const o = d.feed_outage;
+  const parts = o
+    ? [`Feed down. Last known status from ${when(o.start_ms)}, last checked ${when(d.now_ms)}.`]
+    : [`Status at ${when(d.now_ms)}.`];
   if (d.schedule_minutes) {
-    parts.push(`Checked about every ${d.schedule_minutes} minutes since ${when(d.first_data_ms)}.`);
+    if (!o) parts.push(`Checked about every ${d.schedule_minutes} minutes since ${when(d.first_data_ms)}.`);
     const age = Date.now() - d.now_ms;
     if (age > 3 * d.schedule_minutes * 60_000) parts.push(`The last check was ${span(age)} ago, so updates may be delayed.`);
   } else {
@@ -339,16 +374,20 @@ function renderLede(d) {
     h1.textContent = "No chargers are reporting yet.";
     return;
   }
+  const past = Boolean(d.feed_outage);
   h1.append(
     el("span", { class: "big", text: pct(n.working / n.chargers) }),
-    ` of the ${nf0.format(n.chargers)} public chargers still on ChargePlace Scotland are fully working right now.`,
+    past
+      ? ` of the ${nf0.format(n.chargers)} public chargers still on ChargePlace Scotland were fully working when its feed last gave live statuses.`
+      : ` of the ${nf0.format(n.chargers)} public chargers still on ChargePlace Scotland are fully working right now.`,
   );
   const sub = document.getElementById("lede-sub");
   sub.textContent = "";
+  const one = (k, a, b) => (n[k] === 1 ? a : b);
   sub.append(
-    el("b", { text: nf0.format(n.broken) }), ` ${n.broken === 1 ? "is" : "are"} out of order, `,
-    el("b", { text: nf0.format(n.partial) }), ` ${n.partial === 1 ? "has" : "have"} a socket down and `,
-    el("b", { text: nf0.format(n.dark) }), ` ${n.dark === 1 ? "isn't" : "aren't"} reporting a status at all.`,
+    el("b", { text: nf0.format(n.broken) }), ` ${past ? one("broken", "was", "were") : one("broken", "is", "are")} out of order, `,
+    el("b", { text: nf0.format(n.partial) }), ` ${past ? "had" : one("partial", "has", "have")} a socket down and `,
+    el("b", { text: nf0.format(n.dark) }), ` ${past ? one("dark", "wasn't", "weren't") : one("dark", "isn't", "aren't")} reporting a status at all.`,
   );
 }
 
@@ -456,14 +495,36 @@ function renderPeriod(d) {
   ];
   for (const [k, v] of rows) dl.append(el("dt", { text: k }), el("dd", { text: v }));
   const note = document.getElementById("regs-note");
-  if (p.working == null) {
+  if (p.working == null && d.feed_outage) {
+    note.textContent = "No figures yet: the feed hasn't given live statuses for any of the time Chargewatch has been tracking it.";
+  } else if (p.working == null) {
     note.textContent = "The time figures fill in after the second poll of the feeds.";
   } else {
     note.textContent = `The charging regulations' reliability rule counts a socket with no signal as reliable. Counted that way, sockets here worked ${pct1(p.as_regulations_count_it)} of the time rather than ${pct1(p.working)}.`;
   }
 }
 
+function renderOutages(d) {
+  const sec = document.getElementById("outages");
+  const list = document.getElementById("outage-list");
+  sec.hidden = !(d.outages && d.outages.length);
+  list.textContent = "";
+  for (const o of d.outages || []) {
+    const end = o.end_ms || d.now_ms;
+    const from = `${when(o.start_ms)}${o.frozen && !o.start_exact ? " or earlier" : ""}`;
+    const head = o.end_ms ? `${from} to ${when(o.end_ms)}` : `Since ${from}`;
+    const what = [];
+    if (o.frozen) what.push("Statuses stopped changing.");
+    if (o.wiped_ms) what.push(`At ${when(o.wiped_ms)} almost every charger reset to "unknown".`);
+    list.append(el("li", {},
+      el("b", { text: head }),
+      el("span", { text: `. ${span(end - o.start_ms)}${o.end_ms ? "" : " so far"}. ${what.join(" ")}` }),
+    ));
+  }
+}
+
 function renderBroken(d) {
+  document.getElementById("broken-title").textContent = d.feed_outage ? "Out of order when the feed stopped" : "Out of order now";
   const list = document.getElementById("broken-list");
   list.textContent = "";
   const intro = document.getElementById("broken-intro");
@@ -471,10 +532,11 @@ function renderBroken(d) {
     intro.textContent = "No chargers are reporting out of order right now.";
     return;
   }
-  intro.textContent = `${nf0.format(d.out_of_action_total)} ${d.out_of_action_total === 1 ? "charger is" : "chargers are"} reporting out of order, longest first. Times with a + were already out of order when tracking began.`;
+  const n = d.out_of_action_total;
+  intro.textContent = `${nf0.format(n)} ${n === 1 ? "charger" : "chargers"} ${d.feed_outage ? (n === 1 ? "was" : "were") : (n === 1 ? "is" : "are")} reporting out of order, longest first. Times with a + were already out of order when tracking began.`;
   const shown = brokenExpanded ? d.out_of_action : d.out_of_action.slice(0, 10);
   for (const c of shown) {
-    const dur = d.now_ms - c.since;
+    const dur = (d.as_of_ms || d.now_ms) - c.since;
     const detail = withArea(c.place, c.area);
     const more = [c.owner ? `Owned by ${c.owner}` : null, c.kw ? `${nf0.format(c.kw)} kW` : null].filter(Boolean).join(". ");
     const li = el("li", {}, el("button", { type: "button", onclick: () => showSite(c.loc) },
@@ -590,7 +652,9 @@ function renderOfficial(d) {
     .map((a) => ({ ...a, gap: a.published - a.rel * 100 }))
     .sort((a, b) => b.gap - a.gap);
   if (!rows.length) {
-    box.append(el("p", { class: "chart-empty", text: "The comparison fills in after the second poll of the feed." }));
+    box.append(el("p", { class: "chart-empty", text: d.feed_outage
+      ? "The comparison needs time when the feed was live, and there hasn't been any yet."
+      : "The comparison fills in after the second poll of the feed." }));
   } else {
     const axis = el("div", { class: "db-axis", "aria-hidden": "true" }, el("span"));
     const scale = el("div", { class: "db-scale" });
@@ -855,7 +919,9 @@ function renderTrend(d) {
   box.textContent = "";
   const pts = d.timeline;
   if (pts.length < 2) {
-    box.append(el("p", { class: "chart-empty", text: "The chart fills in as polls build up. Leave the collector running." }));
+    box.append(el("p", { class: "chart-empty", text: d.feed_outage
+      ? "Nothing to chart yet: the feed hasn't given live statuses for any of the time Chargewatch has been tracking it."
+      : "The chart fills in as polls build up. Leave the collector running." }));
     return;
   }
   const legend = el("ul", { class: "legend" });
@@ -1226,6 +1292,7 @@ async function load() {
     lastData = body;
     renderWindows(body);
     document.getElementById("silent-days").textContent = body.silent_days;
+    renderNotice(body);
     renderClock(body);
     renderLede(body);
     renderMap(body);
@@ -1237,6 +1304,7 @@ async function load() {
     renderHistory(body);
     renderQuiet(body);
     renderTrend(body);
+    renderOutages(body);
     if (sheetMode === "list" && ref) renderNearby();
     if (firstFit) {
       await document.fonts.ready;

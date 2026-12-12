@@ -48,6 +48,22 @@ def rows(*statuses, ref="52118", updated="2026-12-11T00:04:41"):
     return parse_ocpi(payload, "cps")
 
 
+def iso(ms):
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def network(statuses, updated=None, updated_for=None):
+    """A network of single-socket chargers, one per status, each at its own site."""
+    updated = updated or iso(T0 - DAY)
+    out = []
+    for i, s in enumerate(statuses):
+        ref = str(50000 + i)
+        e = evse(f"{ref}_1", s, ref=ref, updated=(updated_for or {}).get(i, updated))
+        out.append(location(i + 1, [e], lat=55.85 + i * 1e-4))
+    return parse_ocpi({"data": out}, "cps")
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -139,6 +155,107 @@ class TrackerTests(Base):
     def test_old_snapshot_ignored(self):
         self.poll(T0 + 10 * MIN, rows("AVAILABLE"))
         self.assertEqual(self.poll(T0, rows("INOPERATIVE")), 0)
+
+
+class FeedOutageTests(Base):
+    """The feed failing must not look like the chargers failing."""
+
+    def setUp(self):
+        super().setUp()
+        # 300 chargers: 250 available, 20 charging, 10 out of order, 20 long silent.
+        self.base = ["AVAILABLE"] * 250 + ["CHARGING"] * 20 + ["OUTOFORDER"] * 10 + ["UNKNOWN"] * 20
+        self.old = {i: "2025-10-01T09:00:00" for i in range(280, 300)}
+
+    def poll(self, statuses, t, **kw):
+        kw.setdefault("updated_for", self.old)
+        changed = self.tracker.process("cps", network(statuses, **kw), t)
+        self.store.set_meta(data_clock_ms=t, first_data_ms=self.store.get_meta("first_data_ms") or t)
+        return changed
+
+    def outage(self):
+        return self.store.conn.execute(
+            "SELECT start_ms, start_exact, frozen, wiped_ms, end_ms FROM outages ORDER BY id DESC").fetchone()
+
+    def test_wipe_keeps_last_known_status_and_leaves_the_time_out(self):
+        self.poll(self.base, T0)
+        moved = list(self.base); moved[0] = "CHARGING"
+        self.poll(moved, T0 + 15 * MIN)
+        wipe_at = T0 + 22 * MIN
+        wiped = ["UNKNOWN"] * 300
+        self.assertEqual(self.poll(wiped, T0 + 30 * MIN, updated=iso(wipe_at)), 0)
+        start, exact, frozen, wiped_ms, end = self.outage()
+        self.assertEqual((start, exact, frozen, end), (wipe_at, 1, 0, None))
+        # Nothing was recorded for the wipe, and statuses are the last real ones.
+        self.assertEqual(self.store.conn.execute("SELECT COUNT(*) FROM changes WHERE t_ms > ?", (wipe_at,)).fetchone()[0], 0)
+        state = build_state(self.store.conn, self.cfg, "24h")
+        self.assertEqual(state["now"]["working"], 270)
+        self.assertEqual(state["now"]["broken"], 10)
+        self.assertEqual(state["feed_outage"]["start_ms"], wipe_at)
+        self.assertEqual(state["as_of_ms"], wipe_at)
+        # Runs were still going, so they stretch to the wipe and stop there.
+        self.assertEqual(self.store.conn.execute("SELECT MAX(end_ms) FROM runs").fetchone()[0], wipe_at)
+
+        # More polls during the outage change nothing.
+        self.poll(wiped, T0 + 45 * MIN, updated=iso(wipe_at))
+        self.assertIsNone(self.outage()[4])
+
+        # The feed comes back, with one charger now out of order.
+        back = list(moved); back[1] = "OUTOFORDER"
+        back_at = T0 + 90 * MIN
+        changed = self.poll(back, back_at, updated=iso(wipe_at), updated_for={})
+        self.assertEqual(changed, 1)
+        self.assertEqual(self.outage()[4], back_at)
+        state = build_state(self.store.conn, self.cfg, "24h")
+        self.assertIsNone(state["feed_outage"])
+        self.assertEqual(state["now"]["broken"], 11)
+        # The outage counts for nothing: 22 minutes before it, none during it, none after yet.
+        self.assertEqual(state["period"]["socket_hours"], round(280 * 22 / 60))
+        # The long-silent chargers keep their real last-heard time, not the wipe's.
+        heard = self.store.conn.execute("SELECT MAX(updated_ms) FROM sockets WHERE status = 'UNKNOWN'").fetchone()[0]
+        self.assertLess(heard, T0 - 30 * DAY)
+
+    def test_frozen_feed_is_caught_and_cut_back_to_its_last_change(self):
+        self.poll(self.base, T0)
+        moved = list(self.base); moved[0] = "CHARGING"
+        self.poll(moved, T0 + 15 * MIN)
+        t = T0 + 15 * MIN
+        while self.outage() is None and t < T0 + 6 * 60 * MIN:
+            t += 15 * MIN
+            self.poll(moved, t)
+        start, exact, frozen, wiped_ms, end = self.outage()
+        self.assertEqual((start, exact, frozen, wiped_ms, end), (T0 + 15 * MIN, 0, 1, None, None))
+        self.assertGreaterEqual(t - start, 120 * MIN)
+        # Only the 15 live minutes count.
+        state = build_state(self.store.conn, self.cfg, "24h")
+        self.assertEqual(state["period"]["socket_hours"], round(280 * 15 / 60))
+        self.assertEqual(state["feed_outage"]["frozen"], True)
+
+        # Statuses move again: the outage ends there.
+        moved[2] = "CHARGING"
+        self.poll(moved, t + 15 * MIN)
+        self.assertEqual(self.outage()[4], t + 15 * MIN)
+
+    def test_quiet_spell_shorter_than_the_limit_is_not_an_outage(self):
+        for i in range(8):   # 105 minutes with no change
+            self.poll(self.base, T0 + i * 15 * MIN)
+        self.assertIsNone(self.outage())
+
+    def test_wipe_after_a_long_still_spell_dates_from_the_last_change(self):
+        self.poll(self.base, T0)
+        for i in range(1, 6):   # 75 minutes without a change, then the wipe
+            self.poll(self.base, T0 + i * 15 * MIN)
+        self.poll(["UNKNOWN"] * 300, T0 + 90 * MIN, updated=iso(T0 + 85 * MIN))
+        start, exact, frozen, wiped_ms, end = self.outage()
+        self.assertEqual((start, exact, frozen, wiped_ms), (T0, 0, 1, T0 + 85 * MIN))
+
+    def test_charger_page_carries_the_outage(self):
+        from cw import chargers
+        self.poll(self.base, T0)
+        self.poll(["UNKNOWN"] * 300, T0 + 15 * MIN, updated=iso(T0 + 10 * MIN))
+        d = chargers.build(self.store.conn, self.cfg)
+        c = d["cps-50000"]
+        self.assertEqual(c["state"], "working")
+        self.assertEqual(c["feed_outage"]["start_ms"], T0 + 10 * MIN)
 
 
 class StateTests(Base):

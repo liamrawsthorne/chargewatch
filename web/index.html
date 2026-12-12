@@ -36,6 +36,7 @@
   <main class="layout">
     <div class="top">
     <section class="story" aria-labelledby="lede-title">
+      <div class="feed-notice" id="feed-notice" role="status" hidden></div>
       <h1 id="lede-title" class="lede-main">Checking Scotland's public chargers…</h1>
       <p class="lede-sub" id="lede-sub"></p>
 
@@ -65,6 +66,7 @@
             <button type="button" class="chip" data-speed="rapid" aria-pressed="false">Rapid 50 kW+</button>
           </span>
           <button type="button" class="chip" id="show-quiet" aria-pressed="false">Gone quiet</button>
+          <span class="chip-note" id="map-asof" hidden></span>
         </div>
         <form class="search" id="search-form" role="search" autocomplete="off">
           <label class="sr-only" for="search">Search by postcode, town or charger</label>
@@ -165,6 +167,12 @@
         <div class="window-slot"></div>
       </div>
       <div id="trend" class="chart"></div>
+    </section>
+
+    <section class="outages" id="outages" aria-labelledby="outages-title" hidden>
+      <h2 id="outages-title">When the feed failed</h2>
+      <p class="intro">The regulations require the live status of every socket to be published. These are the times ChargePlace Scotland's feed didn't give it: its statuses stopped changing, or it reset almost every charger to "unknown". None of this time counts in Chargewatch's figures.</p>
+      <ul class="outage-list" id="outage-list"></ul>
     </section>
 
     <details class="method">

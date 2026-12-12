@@ -35,6 +35,23 @@ CREATE TABLE IF NOT EXISTS owners (ref TEXT PRIMARY KEY, owner TEXT);
 CREATE TABLE IF NOT EXISTS polls (feed TEXT, t_ms INTEGER, sockets INTEGER, changed INTEGER);
 
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+
+-- Times the feed itself failed: its statuses stopped changing, or it reset almost
+-- every socket to "unknown" at once. Time inside an outage counts for nothing, and
+-- the page shows each charger's last known status instead.
+CREATE TABLE IF NOT EXISTS outages (
+    id INTEGER PRIMARY KEY,
+    feed TEXT,
+    start_ms INTEGER,           -- last moment the feed was known to be live
+    start_exact INTEGER,        -- 1 if the feed's own timestamps pin the start down
+    frozen INTEGER,             -- statuses stopped changing
+    wiped_ms INTEGER,           -- when it reset almost everything to "unknown", if it did
+    detected_ms INTEGER,
+    last_checked_ms INTEGER,
+    end_ms INTEGER,             -- NULL while it lasts
+    reporting_before INTEGER,   -- sockets with a known status before it began
+    reporting_low INTEGER       -- fewest seen during it
+);
 """
 
 

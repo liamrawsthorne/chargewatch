@@ -142,6 +142,17 @@ A charger is **fully working** when all its sockets work, has **a socket down** 
 
 Search sends what you type to [postcodes.io](https://postcodes.io), a free postcode and place lookup, to turn it into a location. "Near me" uses your browser's location, which stays on your device. The page sets no cookies.
 
+## When the feed itself fails
+
+A feed can fail in ways that look like chargers failing. Two have been seen in ChargePlace Scotland's:
+
+- **Frozen**: the feed keeps answering, but no status changes. Across thousands of sockets something always changes within an hour or two, so after two hours with no change at all Chargewatch treats the statuses as stale, from the last poll where anything changed.
+- **Wiped**: almost every socket flips to "unknown" at once. Chargewatch dates this from the feed's own timestamps. If nothing had changed for an hour before it, the feed was already stuck, and the outage starts from the last change instead.
+
+While an outage lasts, every charger keeps its last known status, nothing is added to the history, and none of the time counts in any figure. The page says what happened and when, the map and site cards say "last known", and each outage is listed under "When the feed failed". The outage ends at the first poll where statuses change again and at least half the sockets that were reporting before are reporting again.
+
+The first outage, on 11 and 12 December 2026, began before Chargewatch could spot outages. `tools/repair_outage.py` marked it in the saved history after the fact: it puts back each charger's last real status and, from an older copy of the history, the real "last heard" times the wipe had overwritten.
+
 ## Limits worth knowing
 
 - **One network so far.** Chargewatch reads ChargePlace Scotland only. The networks taking over its chargers, and the big commercial ones, either need an access key or haven't published a feed address I could find. Add any you get access to (see below).
