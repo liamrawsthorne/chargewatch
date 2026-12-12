@@ -153,6 +153,7 @@ function render(c) {
   const actions = document.getElementById("c-actions");
   actions.textContent = "";
   actions.append(el("a", { class: "btn primary", href: `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}`, target: "_blank", rel: "noopener", text: "Directions" }));
+  actions.append(Favourites.button(c.id));
   const share = el("button", { type: "button", class: "btn", text: "Share" });
   share.addEventListener("click", async () => {
     if (navigator.share) {

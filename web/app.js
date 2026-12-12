@@ -180,6 +180,7 @@ function cardBody(site, d) {
   const actions = el("div", { class: "pop-actions" },
     el("a", { class: "btn primary", href: directionsUrl(site), target: "_blank", rel: "noopener", text: "Directions" }));
   if (single) {
+    actions.append(Favourites.button(single.id));
     actions.append(el("a", { class: "btn", href: chargerUrl(single.id), text: "Charger page" }));
     if (single.state === "broken" || single.state === "dark") {
       actions.append(el("a", { class: "btn warn", href: chargerUrl(single.id, "#report"), text: "Report it" }));
@@ -210,6 +211,7 @@ function cardBody(site, d) {
       if (c.state === "broken" || c.state === "dark") {
         row.querySelector(".pop-detail").append(" ", el("a", { href: chargerUrl(c.id, "#report"), class: "l-report", text: "Report it" }));
       }
+      row.append(Favourites.button(c.id, { compact: true }));
       list.append(row);
     }
     const details = el("details", { class: "card-chargers" }, el("summary", { text: `${site.chargers.length} chargers here` }), list);

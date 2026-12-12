@@ -85,6 +85,8 @@ Each charger also has its own page (`charger.html?id=cps-52118`), with a link to
 - its sockets and its recent changes
 - **Report a fault**: the charger's details ready to copy, ChargePlace Scotland's fault form, its helpline and a prefilled email
 
+**Your chargers and an iPhone widget.** The star on a charger's page, or in a site's card on the map, saves it to "Your chargers" (the star in the top bar), kept in that browser. That page shows their status and sets up a home-screen widget through Scriptable, a free iPhone app that runs scripts as widgets: one button copies `web/chargewatch-widget.js` with the saved chargers built in. The widget reads each charger's own small file (`api/charger/<id>.json`), shows one charger in a small widget, three in medium and eight in large, refreshes about every 15 minutes, keeps a copy for when there's no signal, and says when the feed is down. Charger numbers typed into the widget's Parameter box override the built-in list.
+
 **Light and dark.** The pages follow the phone or computer's own setting, and the button in the top bar switches between them. The choice is kept in that browser; switching back to match the device returns to following it. The dark colours were chosen and checked for the dark background, not flipped from the light ones.
 
 **Feeds.** Anyone can follow changes in a feed reader: `feeds/out-of-order.xml` lists chargers out of order for a day or more, and `feeds/charger/<id>.xml` follows one charger.

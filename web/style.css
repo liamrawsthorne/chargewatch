@@ -362,8 +362,9 @@ button { font: inherit; color: inherit; }
 .pop-place { color: var(--muted); margin: 0 0 0.5rem; }
 .pop-meta { color: var(--ink-2); margin: 0 0 0.6rem; font-size: 0.85rem; }
 .pop-chargers { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
-.pop-chargers li { display: grid; grid-template-columns: 12px 1fr; gap: 0.15rem 0.55rem; padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
-.pop-chargers svg { width: 12px; height: 12px; margin-top: 0.3rem; overflow: visible; }
+.pop-chargers li { display: grid; grid-template-columns: 12px 1fr auto; gap: 0.15rem 0.55rem; padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
+.pop-chargers .shape svg { width: 12px; height: 12px; margin-top: 0.3rem; overflow: visible; }
+.pop-chargers .fav-star { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; }
 .pop-state { font-weight: 700; }
 .pop-detail { grid-column: 2; color: var(--muted); font-size: 0.82rem; }
 .pop-foot { color: var(--muted); font-size: 0.78rem; margin-top: 0.5rem; }
@@ -577,3 +578,53 @@ button { font: inherit; color: inherit; }
 .outages .intro { color: var(--ink-2); max-width: 46rem; margin: 0.4rem 0 0.9rem; }
 .outage-list { list-style: none; margin: 0; padding: 0; }
 .outage-list li { padding: 0.6rem 0; border-top: 1px solid var(--rule); max-width: 46rem; }
+
+/* Favourites */
+.bar-link {
+  position: relative; flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-left: auto;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
+}
+.bar-link:hover { background: rgba(255, 255, 255, 0.1); }
+.bar-link svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.bar-link + .theme-btn { margin-left: 0; }
+.fav-count {
+  position: absolute; top: -0.3rem; right: -0.3rem; min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem;
+  border-radius: 999px; background: var(--partial); color: #0f2a30; font-size: 0.7rem; font-weight: 800;
+  display: grid; place-items: center; line-height: 1;
+}
+.btn.fav { display: inline-flex; align-items: center; gap: 0.35rem; }
+.btn.fav svg, .fav-star svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.btn.fav[aria-pressed="true"] svg, .fav-star[aria-pressed="true"] svg { fill: var(--partial); stroke: var(--partial); }
+.fav-star {
+  flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-left: auto;
+  border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.fav-star:hover { background: var(--paper); color: var(--ink); }
+
+/* Your chargers */
+.fav-list { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--rule); }
+.fav-list li {
+  display: grid; grid-template-columns: 14px 1fr auto; grid-template-areas: "s m st" "s m tools";
+  gap: 0.2rem 0.7rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); align-items: start;
+}
+.fav-list .shape { grid-area: s; }
+.fav-list .shape svg { width: 14px; height: 14px; margin-top: 0.25rem; overflow: visible; }
+.fav-main { grid-area: m; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.fav-name { font-weight: 800; color: var(--ink); }
+.fav-detail { color: var(--muted); font-size: 0.85rem; }
+.fav-status { grid-area: st; font-weight: 700; text-align: right; font-size: 0.95rem; }
+.fav-tools { grid-area: tools; display: flex; gap: 0.25rem; justify-content: flex-end; }
+.fav-tool {
+  width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 0.9rem; cursor: pointer;
+}
+.fav-tool:disabled { color: var(--disabled); cursor: default; }
+.fav-empty { margin-top: 1rem; color: var(--ink-2); }
+.widget-setup p { max-width: 40rem; }
+.widget-setup h3 { margin-top: 1.25rem; font-size: 1rem; }
+.steps { padding-left: 1.3rem; display: grid; gap: 0.75rem; margin: 0.9rem 0; max-width: 40rem; }
+.steps .c-actions { margin-top: 0.5rem; }
+.copy-note { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
+.copy-box { width: 100%; font: 0.75rem/1.4 ui-monospace, Menlo, monospace; margin-top: 0.4rem; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 8px; }
+.param-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.param-row code { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.9rem; }

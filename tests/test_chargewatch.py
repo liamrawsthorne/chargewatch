@@ -504,6 +504,11 @@ class HostedTests(Base):
         self.assertIn("leaflet.min.js\"", page)   # outside links left alone
         with open(os.path.join(out, "charger.html")) as fh:
             self.assertRegex(fh.read(), r'src="charger\.js\?v=[0-9a-f]{10}"')
+        # The favourites page and the widget script ship with the site.
+        with open(os.path.join(out, "mine.html")) as fh:
+            self.assertRegex(fh.read(), r'src="mine\.js\?v=[0-9a-f]{10}"')
+        with open(os.path.join(out, "chargewatch-widget.js")) as fh:
+            self.assertIn('const FAVOURITES = "__FAVOURITES__";', fh.read())
 
     def test_one_shot_source_stops_after_one_round(self):
         from cw.sources import FeedSource
