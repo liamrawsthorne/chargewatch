@@ -38,6 +38,7 @@ const STATE = {
   frozen: { label: "Frozen", cls: "st-stuck" },
   reset: { label: "Reset", cls: "st-stuck" },
   down: { label: "Not answering", cls: "st-down" },
+  refused: { label: "Turning checks away", cls: "st-down" },
   unchecked: { label: "Not checked yet", cls: "st-none" },
 };
 
@@ -49,6 +50,7 @@ function stateLine(f) {
   if (f.state === "frozen") return `Statuses stopped changing ${o.start_exact ? "at" : "by"} ${when(o.start_ms)}.${o.wiped_ms ? ` Almost every socket reset to "unknown" at ${when(o.wiped_ms)}.` : ""}`;
   if (f.state === "reset") return `Almost every socket reset to "unknown" at ${when(o.wiped_ms || o.start_ms)}.`;
   if (f.state === "down") return `Not answering since ${when(o.start_ms)}${f.last_error ? `: ${f.last_error}` : ""}.`;
+  if (f.state === "refused") return `Refusing Chargewatch's checks since ${when(o.start_ms)} (${f.last_error}, "forbidden").`;
   if (f.state === "live") return f.last_change_ms ? `Live: statuses last changed at ${when(f.last_change_ms)}.` : "Live: answering with statuses.";
   return "";
 }
@@ -124,7 +126,7 @@ function renderStrips() {
     const row = el("div", { class: "op-strip" });
     s.cells.forEach((c, i) => {
       const t = s.start + i * s.step;
-      const label = { live: "live", stuck: "frozen or reset", down: "not answering" }[c] || "not checked";
+      const label = { live: "live", stuck: "frozen or reset", down: "not answering or refusing" }[c] || "not checked";
       row.append(el("span", { class: `oc ${c ? `oc-${c}` : "oc-none"}`, title: `${rowFmt.format(t)} ${hourFmt.format(t)}:00, ${label}` }));
     });
     box.append(el("div", { class: "op-strip-wrap" }, el("span", { class: "op-name", text: f.operator }), row));

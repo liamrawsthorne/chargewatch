@@ -311,8 +311,9 @@ def build_watchdog(conn, now=None, registry=None):
         last = checks[-1] if checks else None
         last_ok = next((c for c in reversed(checks) if c["ok"]), None)
         current = next((o for o in outages if o["end_ms"] is None), None)
-        state = "unchecked" if not last else ("down" if current and current["kind"] == "down" else
-                                             current["kind"] if current else "live")
+        state = "unchecked" if not last else (current["kind"] if current else "live")
+        if state == "down" and (current.get("error") or "").startswith(("HTTP 401", "HTTP 403")):
+            state = "refused"   # it answers, but turns our checks away
         windows = {}
         for key, span in (("24h", DAY), ("7d", 7 * DAY), ("30d", 30 * DAY)):
             w0 = now - span

@@ -16,7 +16,7 @@
       "url": "https://char.gy/open-ocpi/locations",
       "format": "ocpi-paged",
       "about": "https://help.char.gy/support/solutions/articles/77000576948-public-charge-point-regulations-2023",
-      "note": "Lamp-post chargers. Its feed says only WORKING or FAULTED, not the standard statuses, so it can't show whether a charger is in use.",
+      "note": "Lamp-post chargers. Its feed says only WORKING or FAULTED, not the standard statuses, so it can't show whether a charger is in use. It answers \"forbidden\" to checks from GitHub's servers, where Chargewatch runs, though the same request worked from elsewhere on 12 December 2026.",
       "every_minutes": 60
     },
     {

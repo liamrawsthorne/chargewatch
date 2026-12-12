@@ -74,7 +74,7 @@
       <ul class="legend" aria-hidden="true">
         <li><span class="key k-live"></span>Live</li>
         <li><span class="key k-stuck"></span>Frozen or reset</li>
-        <li><span class="key k-down"></span>Not answering</li>
+        <li><span class="key k-down"></span>Not answering or refusing</li>
         <li><span class="key k-none"></span>Not checked</li>
       </ul>
     </section>
@@ -88,7 +88,7 @@
     <details class="c-section method">
       <summary>How the watchdog works</summary>
       <p>Each check downloads every feed in full and keeps a summary: whether it answered, how many sockets it lists, how many say they're working, out of order or unknown, and a fingerprint of every socket's status.</p>
-      <p><b>Not answering</b> means an error or something that isn't a feed. <b>Frozen</b> means it answers but no socket's status changes: two hours for a feed that shows sockets in use, a day for one that only says working or broken. <b>Reset</b> means almost every socket says "unknown" at once.</p>
+      <p><b>Not answering</b> means an error or something that isn't a feed. <b>Turning checks away</b> means it answers "forbidden" (HTTP 403) to Chargewatch, which runs on GitHub's servers. <b>Frozen</b> means it answers but no socket's status changes: two hours for a feed that shows sockets in use, a day for one that only says working or broken. <b>Reset</b> means almost every socket says "unknown" at once.</p>
       <p>Working means available, in use, reserved or blocked by a parked car. Feeds that use their own words are read as closely as they allow: char.gy's WORKING counts as working and FAULTED as out of order. char.gy's feed comes 50 locations at a time, so it's checked hourly, to go easy on its server.</p>
       <p>Only feeds that anyone can open are checked. The list of feeds and of operators that ask for a sign-up was put together on <span id="reg-date"></span> and is in <code>cw/data/uk_feeds.json</code>.</p>
     </details>
