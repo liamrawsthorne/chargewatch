@@ -65,6 +65,12 @@
       <div class="map-area">
         <div id="map" role="region" aria-label="Map of charging sites"></div>
         <div class="chips" role="group" aria-label="Which chargers to show">
+          <label class="chip chip-select">
+            <span class="sr-only">Network</span>
+            <select id="network" aria-label="Network">
+              <option value="cps">ChargePlace Scotland</option>
+            </select>
+          </label>
           <span class="seg">
             <button type="button" class="chip" data-speed="all" aria-pressed="true">All</button>
             <button type="button" class="chip" data-speed="rapid" aria-pressed="false">Rapid 50 kW+</button>

@@ -321,6 +321,23 @@ class WatchdogTests(Base):
         d = self.w.build_watchdog(self.store.conn, now=T0 + 60 * MIN, registry=self.reg)["feeds"][0]
         self.assertAlmostEqual(d["windows"]["24h"]["live_share"], 30 / 60, places=3)
 
+    def test_map_copy_of_a_network(self):
+        locs = [
+            {"id": "a", "name": "Car park", "address": "1 High St, ", "city": "Leeds", "postal_code": "LS1 1AA",
+             "coordinates": {"latitude": "53.8", "longitude": "-1.55"},
+             "evses": [{"uid": "1", "evse_id": "GB*X*E1", "status": "AVAILABLE",
+                        "connectors": [{"standard": "IEC_62196_T2", "max_electric_power": 7000}]},
+                       {"uid": "2", "status": "PLANNED"}]},
+            {"id": "b", "name": "Abroad", "coordinates": {"latitude": "48.8", "longitude": "2.3"},
+             "evses": [{"uid": "3", "status": "AVAILABLE"}]},
+            {"id": "c", "name": "Nowhere", "coordinates": {}, "evses": [{"uid": "4", "status": "AVAILABLE"}]},
+        ]
+        sites = self.w.map_sites(locs)
+        self.assertEqual(len(sites), 1)
+        s = sites[0]
+        self.assertEqual((s["id"], s["a"]), ("a", "1 High St, Leeds, LS1 1AA"))
+        self.assertEqual(s["e"], [["GB*X*E1", "AVAILABLE", 7.0, ["Type 2"]]])
+
     def test_reset_seen_on_the_first_look(self):
         self.look(["UNKNOWN"] * 196 + ["AVAILABLE"] * 4, T0, updated="2026-12-12T00:03:00Z")
         self.assertEqual(self.outages()[0][0], "reset")

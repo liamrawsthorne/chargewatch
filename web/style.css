@@ -682,3 +682,16 @@ button { font: inherit; color: inherit; }
 .alert-choices { display: grid; gap: 0.45rem; margin-top: 0.5rem; }
 .alert-choices .check { display: flex; gap: 0.5rem; align-items: flex-start; }
 .alert-choices input { margin-top: 0.25rem; width: 1.05rem; height: 1.05rem; accent-color: var(--ink); }
+
+/* Network picker over the map */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chips .chip-select { position: relative; padding: 0; display: inline-flex; align-items: center; }
+.chips .chip-select select {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font: inherit;
+  font-weight: 700; padding: 0.3rem 1.7rem 0.3rem 0.75rem; max-width: 14rem; text-overflow: ellipsis; cursor: pointer;
+}
+.chips .chip-select::after {
+  content: ""; position: absolute; right: 0.7rem; top: 50%; width: 0.4rem; height: 0.4rem; margin-top: -0.3rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); pointer-events: none;
+}
+.chips .chip-select select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; }

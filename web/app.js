@@ -144,6 +144,7 @@ function siteCounts(site) {
   return { live: live.length, working };
 }
 function siteStatusText(site) {
+  if (site.net) return otherStatusText(site);
   if (site.state === "silent") return "Not reporting to ChargePlace Scotland";
   const { live, working } = siteCounts(site);
   if (live === 1) return LABEL[site.chargers.find((c) => c.state !== "silent").state];
@@ -158,6 +159,7 @@ function siteStatusText(site) {
 let chargersOpen = false;  // whether the card's charger list is expanded
 
 function cardBody(site, d) {
+  if (site.net) return otherCardBody(site);
   const placeLine = withArea(site.place, site.area);
   const box = el("div", { class: "pop" }, placeLine ? el("p", { class: "pop-place", title: placeLine, text: placeLine }) : null);
   if (site.owner) box.append(el("p", { class: "pop-meta", text: `Owned by ${site.owner}` }));
@@ -226,7 +228,227 @@ function cardBody(site, d) {
   return box;
 }
 
+// --- other networks ----------------------------------------------------------
+// The watchdog keeps each open network's chargers from its latest check. They're drawn
+// on a canvas, so thousands of them stay quick, with the same shapes as the main map.
+
+let network = "cps";            // which network the map shows: a feed id, or "all"
+let networkIndex = [];          // the watchdog's feeds, for the picker
+const netData = new Map();      // feed id -> { operator, t_ms, sites }
+const netLayers = new Map();    // feed id -> layer group
+const netCanvas = L.canvas({ padding: 0.5, tolerance: 8 });
+const showsNet = (id) => network === "all" || network === id;
+
+const NET_WORKING = new Set(["AVAILABLE", "CHARGING", "RESERVED", "BLOCKED", "WORKING"]);
+const NET_BROKEN = new Set(["INOPERATIVE", "OUTOFORDER", "FAULTED"]);
+const NET_STATUS = {
+  AVAILABLE: "Available", CHARGING: "In use", RESERVED: "Reserved", BLOCKED: "Bay blocked",
+  INOPERATIVE: "Out of order", OUTOFORDER: "Out of order", UNKNOWN: "No signal",
+  WORKING: "Working", FAULTED: "Faulted",
+};
+const evseState = (s) => (NET_WORKING.has(s) ? "working" : NET_BROKEN.has(s) ? "broken" : "dark");
+
+let colourCache = null;
+function mapColours() {
+  if (!colourCache) {
+    const css = getComputedStyle(document.documentElement);
+    const v = (k) => css.getPropertyValue(k).trim();
+    colourCache = { working: v("--working"), partial: v("--partial"), broken: v("--broken"), dark: v("--dark"), surface: v("--surface") };
+  }
+  return colourCache;
+}
+new MutationObserver(() => {
+  colourCache = null;
+  netLayers.forEach((g) => g.eachLayer((m) => m.redraw()));
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+const ShapeMarker = L.CircleMarker.extend({
+  _updatePath() {
+    const r = this._renderer;
+    if (!r._drawing || this._empty()) return;
+    const ctx = r._ctx;
+    const p = this._point;
+    const rad = this._radius;
+    const c = mapColours();
+    ctx.save();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    switch (this.options.shape) {
+      case "broken": {
+        const s = rad * 0.92;
+        if (ctx.roundRect) ctx.roundRect(p.x - s, p.y - s, 2 * s, 2 * s, 2.5);
+        else ctx.rect(p.x - s, p.y - s, 2 * s, 2 * s);
+        ctx.fillStyle = c.broken; ctx.fill();
+        ctx.strokeStyle = c.surface; ctx.stroke();
+        break;
+      }
+      case "partial":
+        ctx.arc(p.x, p.y, rad - 0.5, 0, 2 * Math.PI);
+        ctx.fillStyle = c.surface; ctx.fill();
+        ctx.strokeStyle = c.partial; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - rad + 0.5);
+        ctx.arc(p.x, p.y, rad - 0.5, -Math.PI / 2, Math.PI / 2);
+        ctx.closePath();
+        ctx.fillStyle = c.partial; ctx.fill();
+        break;
+      case "dark":
+        ctx.arc(p.x, p.y, rad - 1.5, 0, 2 * Math.PI);
+        ctx.fillStyle = c.surface; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = c.dark; ctx.stroke();
+        break;
+      default:
+        ctx.arc(p.x, p.y, rad, 0, 2 * Math.PI);
+        ctx.fillStyle = c.working; ctx.fill();
+        ctx.strokeStyle = c.surface; ctx.stroke();
+    }
+    ctx.restore();
+  },
+});
+
+function normaliseNetwork(raw) {
+  return raw.sites.map((l) => {
+    const chargers = l.e.map(([ref, status, kw, plugs]) => ({
+      id: null, ref: String(ref || ""), status, kw, plugs: plugs || [], sockets: [status], state: evseState(status),
+      plug_counts: Object.fromEntries((plugs || []).map((p) => [p, 1])),
+    }));
+    const n = chargers.length;
+    const w = chargers.filter((c) => c.state === "working").length;
+    const b = chargers.filter((c) => c.state === "broken").length;
+    return {
+      id: `${raw.id}:${l.id}`, net: raw.id, operator: raw.operator, checked_ms: raw.t_ms,
+      name: l.n, place: l.a, area: "", lat: l.lat, lon: l.lon,
+      state: w === n ? "working" : w ? "mixed" : b ? "down" : "dark",
+      kw: Math.max(0, ...chargers.map((c) => c.kw || 0)) || null,
+      chargers,
+    };
+  });
+}
+
+async function loadNetwork(id) {
+  const entry = networkIndex.find((f) => f.id === id);
+  if (!entry || !entry.map) return;
+  const res = await fetch(entry.map.file, { cache: "no-cache" });
+  if (!res.ok) return;
+  const raw = await res.json();
+  netData.set(id, { operator: raw.operator, t_ms: raw.t_ms, sites: normaliseNetwork(raw) });
+}
+
+function renderNetworks() {
+  for (const [id, net] of netData) {
+    let group = netLayers.get(id);
+    if (!group) { group = L.layerGroup(); netLayers.set(id, group); }
+    group.clearLayers();
+    if (!showsNet(id)) { group.remove(); continue; }
+    for (const s of net.sites) {
+      const m = new ShapeMarker([s.lat, s.lon], {
+        renderer: netCanvas, radius: (s.kw || 0) >= 50 ? 7.5 : 5.5, shape: SITE_SHAPE[s.state] || "dark",
+      });
+      m.on("click", () => { openCard(s.id); keepClearOfSheet(m.getLatLng()); });
+      markers.set(s.id, { marker: m, site: s });
+      if (visible(s)) group.addLayer(m);
+    }
+    group.addTo(map);
+  }
+}
+
+// Every site on the map now, from every network shown.
+function allSites() {
+  const out = [];
+  if (showsNet("cps") && lastData) out.push(...lastData.sites);
+  for (const [id, net] of netData) if (showsNet(id)) out.push(...net.sites);
+  return out;
+}
+
+function netState(id) {
+  const f = networkIndex.find((x) => x.id === id);
+  return f ? f.state : "live";
+}
+
+function renderNetworkPicker() {
+  const sel = document.getElementById("network");
+  const keep = network;
+  sel.textContent = "";
+  sel.append(el("option", { value: "cps", text: "ChargePlace Scotland" }));
+  for (const f of networkIndex) {
+    if (f.id === "cps") continue;
+    const label = f.map ? `${f.operator} (${nf0.format(f.map.sites)} sites)`
+      : `${f.operator}: ${f.state === "refused" ? "turning checks away" : "no data yet"}`;
+    sel.append(el("option", { value: f.id, text: label, disabled: f.map ? null : "" }));
+  }
+  sel.append(el("option", { value: "all", text: "All networks" }));
+  sel.value = keep;
+}
+
+async function setNetwork(id) {
+  network = id;
+  document.getElementById("network").value = id;
+  const want = networkIndex.filter((f) => f.id !== "cps" && f.map && showsNet(f.id)).map((f) => f.id);
+  await Promise.all(want.filter((x) => !netData.has(x)).map(loadNetwork));
+  if (lastData) renderMap(lastData);
+  renderNotice(lastData);
+  if (sheetMode === "card" && openLoc && !(markers.get(openLoc) && visible(markers.get(openLoc).site))) closeSheet();
+  if (sheetMode === "list" && ref) renderNearby();
+  fitSites(id === "cps" ? null : allSites());
+}
+
+function fitSites(sites) {
+  if (!sites) { if (lastData) fitFirstView(lastData); return; }
+  if (!sites.length) return;
+  const q = (arr, p) => arr[Math.min(arr.length - 1, Math.max(0, Math.round(p * (arr.length - 1))))];
+  const lats = sites.map((s) => s.lat).sort((a, b) => a - b);
+  const lons = sites.map((s) => s.lon).sort((a, b) => a - b);
+  const bounds = L.latLngBounds([q(lats, 0.01), q(lons, 0.01)], [q(lats, 0.99), q(lons, 0.99)]);
+  map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12, animate: !reduceMotion });
+}
+
+function otherStatusText(site) {
+  const n = site.chargers.length;
+  const count = (s) => site.chargers.filter((c) => c.status === s).length;
+  if (n === 1) return NET_STATUS[site.chargers[0].status] || LABEL[site.chargers[0].state];
+  const free = count("AVAILABLE");
+  const working = site.chargers.filter((c) => c.state === "working").length;
+  if (free) return `${free} of ${n} free`;
+  if (count("CHARGING") === n) return "All in use";
+  if (working) return `${working} of ${n} working`;
+  return site.state === "dark" ? `None of ${n} reporting` : `None of ${n} working`;
+}
+
+function otherCardBody(site) {
+  const box = el("div", { class: "pop" });
+  if (site.place) box.append(el("p", { class: "pop-place", title: site.place, text: site.place }));
+  const stale = netState(site.net) !== "live";
+  box.append(el("p", { class: "pop-meta", text: `Run by ${site.operator}. ${stale ? "Last known status" : "Status"} at ${when(site.checked_ms)}.` }));
+  const line = el("div", { class: "card-line" },
+    el("p", { class: "pop-status" }, shapeEl(SITE_SHAPE[site.state] || "dark"), el("span", { text: otherStatusText(site) })));
+  const plugs = sitePlugs(site);
+  if (plugs.length) {
+    const ul = el("ul", { class: "plugs", "aria-label": "Plugs" });
+    for (const [plug, n] of plugs) ul.append(el("li", {}, `${plug} `, el("b", { text: `×${n}` })));
+    line.append(ul);
+  }
+  box.append(line);
+  box.append(el("div", { class: "pop-actions" },
+    el("a", { class: "btn primary", href: directionsUrl(site), target: "_blank", rel: "noopener", text: "Directions" })));
+  if (site.chargers.length > 1) {
+    const list = el("ul", { class: "pop-chargers" });
+    for (const c of site.chargers) {
+      const bits = [c.kw ? `${nf0.format(c.kw)} kW` : null, c.plugs.join(", ") || null].filter(Boolean).join(", ");
+      list.append(el("li", {}, shapeEl(c.state),
+        el("span", { class: "pop-state", text: `${NET_STATUS[c.status] || LABEL[c.state]}, ${c.ref}` }),
+        el("span", { class: "pop-detail", text: bits ? `${bits}.` : "" })));
+    }
+    const details = el("details", { class: "card-chargers" }, el("summary", { text: `${site.chargers.length} sockets here` }), list);
+    details.open = chargersOpen;
+    details.addEventListener("toggle", () => { chargersOpen = details.open; });
+    box.append(details);
+  }
+  box.append(el("p", { class: "pop-foot", text: `Chargewatch checks ${site.operator}'s open data every 15 minutes, but doesn't keep each charger's history yet.` }));
+  return box;
+}
+
 function visible(site) {
+  if (!showsNet(site.net || "cps")) return false;
   if (site.state === "silent" && !showQuiet) return false;
   if (speed === "rapid" && (site.kw || 0) < 50) return false;
   return true;
@@ -248,6 +470,7 @@ function renderMap(d) {
     markers.set(s.id, { marker: m, site: s });
     if (visible(s)) m.addTo(siteLayer);
   }
+  renderNetworks();
   if (sheetMode === "card" && openLoc && markers.has(openLoc)) openCard(openLoc, { refresh: true });
 }
 
@@ -337,7 +560,7 @@ function renderNotice(d) {
   const box = document.getElementById("feed-notice");
   const o = d.feed_outage;
   box.hidden = !o;
-  document.getElementById("map-asof").hidden = !o;
+  renderAsOf(d);
   if (!o) return;
   box.textContent = "";
   box.append(
@@ -349,7 +572,25 @@ function renderNotice(d) {
       " may still be up to date.",
     ),
   );
-  document.getElementById("map-asof").textContent = `Last known status, ${when(o.start_ms)}`;
+}
+
+function renderAsOf(d) {
+  const pill = document.getElementById("map-asof");
+  const notes = [];
+  if (showsNet("cps") && d && d.feed_outage) {
+    notes.push(network === "cps" ? `Last known status, ${when(d.feed_outage.start_ms)}` : `ChargePlace Scotland: last known ${when(d.feed_outage.start_ms)}`);
+  }
+  if (network !== "cps") {
+    const shown = [...netData].filter(([id]) => showsNet(id));
+    if (shown.length === 1) {
+      const [id, net] = shown[0];
+      notes.push(`${net.operator}: ${netState(id) === "live" ? "checked" : "last known"} ${timeFmt.format(net.t_ms)}`);
+    } else if (shown.length) {
+      notes.push(`Other networks checked ${timeFmt.format(Math.max(...shown.map(([, n]) => n.t_ms)))}`);
+    }
+  }
+  pill.hidden = !notes.length;
+  pill.textContent = notes.join(". ");
 }
 
 function renderClock(d) {
@@ -1086,7 +1327,7 @@ function setReference(r) {
 function renderNearby() {
   if (!ref || !lastData) return [];
   const rapid = speed === "rapid";
-  const nearest = lastData.sites
+  const nearest = allSites()
     .filter((s) => (s.state === "working" || s.state === "mixed") && (!rapid || (s.kw || 0) >= 50))
     .map((site) => ({ site, m: distanceM(ref.lat, ref.lon, site.lat, site.lon) }))
     .sort((a, b) => a.m - b.m)
@@ -1180,7 +1421,7 @@ function siteResults(q) {
   if (!lastData || q.length < 2) return [];
   const low = q.toLowerCase();
   const scored = [];
-  for (const s of lastData.sites) {
+  for (const s of allSites()) {
     const name = s.name.toLowerCase();
     const hay = `${name} ${(s.place || "").toLowerCase()} ${(s.area || "").toLowerCase()}`;
     const refHit = s.chargers.some((c) => c.ref.toLowerCase() === low);
@@ -1292,6 +1533,7 @@ async function load() {
       }
     }
     lastData = body;
+    await refreshNetworks();
     renderWindows(body);
     document.getElementById("silent-days").textContent = body.silent_days;
     renderNotice(body);
@@ -1317,6 +1559,20 @@ async function load() {
   }
 }
 
+async function refreshNetworks() {
+  try {
+    const res = await fetch("api/watchdog.json", { cache: "no-cache" });
+    if (!res.ok) return;
+    networkIndex = (await res.json()).feeds || [];
+    renderNetworkPicker();
+    const shown = networkIndex.filter((f) => f.id !== "cps" && f.map && showsNet(f.id)).map((f) => f.id);
+    await Promise.all(shown.map(loadNetwork));
+  } catch (e) {
+    // The other networks are extra: the map works without them.
+  }
+}
+
+document.getElementById("network").addEventListener("change", (e) => setNetwork(e.target.value));
 document.querySelectorAll(".seg button").forEach((btn) => btn.addEventListener("click", () => setSpeed(btn.dataset.speed)));
 document.getElementById("show-quiet").addEventListener("click", () => setShowQuiet(!showQuiet));
 

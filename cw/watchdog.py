@@ -25,7 +25,7 @@ import urllib.parse
 import urllib.request
 
 from .health import MIN_REPORTING, MINUTE, RECOVER_SHARE, STUCK_MINUTES, WIPE_SHARE, wipe_time
-from .sources import parse_time_ms
+from .sources import PLUGS, _power_kw, parse_time_ms
 
 HERE = os.path.dirname(__file__)
 REGISTRY = os.path.join(HERE, "data", "uk_feeds.json")
@@ -161,6 +161,43 @@ def summarise(locations):
     return counts, rows
 
 
+def map_sites(locations):
+    """A compact copy of a network's chargers for the map: one entry per location, with
+    each socket's reference, status, power and plugs."""
+    out = []
+    for loc in locations:
+        if not isinstance(loc, dict) or loc.get("publish") is False:
+            continue
+        coords = loc.get("coordinates") or {}
+        try:
+            lat, lon = float(coords.get("latitude")), float(coords.get("longitude"))
+        except (TypeError, ValueError):
+            continue
+        if not (49 < lat < 61 and -9 < lon < 2.5):
+            continue   # outside the UK, or a placeholder position
+        evses = []
+        for e in loc.get("evses") or []:
+            status = str(e.get("status") or "UNKNOWN").upper()
+            if status in GONE:
+                continue
+            conns = e.get("connectors") or []
+            plugs = sorted({PLUGS.get(c.get("standard"), c.get("standard") or "") for c in conns} - {""})
+            ref = e.get("evse_id") or e.get("physical_reference") or e.get("uid") or ""
+            evses.append([str(ref)[-24:], status, _power_kw(conns), plugs])
+        if not evses:
+            continue
+        bits = []
+        for part in (loc.get("address"), loc.get("city"), loc.get("postal_code")):
+            for piece in str(part or "").split(","):
+                piece = piece.strip()
+                if piece and piece.lower() not in (b.lower() for b in bits):
+                    bits.append(piece)
+        place = ", ".join(bits)
+        out.append({"id": str(loc.get("id")), "n": (loc.get("name") or loc.get("address") or "Charge point").strip(),
+                    "a": place, "lat": round(lat, 6), "lon": round(lon, 6), "e": evses})
+    return out
+
+
 # ---------- judging each look
 
 class Watchdog:
@@ -270,6 +307,11 @@ def run_checks(store, cfg, registry=None, log=print):
         if tracked and tracked["feed"] == feed["id"] and not dog.health.get(feed["id"]) and info["ok"]:
             seed = tracked
         dog.check(feed["id"], t, info, counts, rows, seed=seed)
+        if info["ok"] and feed["id"] != "cps":   # the map already has ChargePlace Scotland in full
+            sites = map_sites(locations)
+            with store.lock, store.conn:
+                store.conn.execute("INSERT OR REPLACE INTO feed_sites(feed, t_ms, data) VALUES (?, ?, ?)",
+                                   (feed["id"], t, json.dumps(sites, separators=(",", ":"))))
         log(f"{feed['operator']}: {'ok' if info['ok'] else info['error']}, {info['pages']} pages, "
             f"{counts.get('evses', 0)} sockets, {info['ms'] / 1000:.1f}s")
 
@@ -368,6 +410,10 @@ def build_watchdog(conn, now=None, registry=None):
             "windows": windows,
             "strip": {"start": start, "step": HOUR, "cells": strip},
         })
+    snaps = {f: (t, json.loads(data)) for f, t, data in conn.execute("SELECT feed, t_ms, data FROM feed_sites")}
+    for f in feeds:
+        if f["id"] in snaps:
+            f["map"] = {"t_ms": snaps[f["id"]][0], "sites": len(snaps[f["id"]][1]), "file": f"api/network-{f['id']}.json"}
     return {
         "now_ms": now,
         "first_check_ms": first,
@@ -376,3 +422,14 @@ def build_watchdog(conn, now=None, registry=None):
         "feeds": feeds,
         "closed": registry.get("closed", []),
     }
+
+
+def network_files(conn, registry=None):
+    """Each watched network's chargers, as the map loads them: {feed id: data}."""
+    registry = registry or load_registry()
+    names = {f["id"]: f["operator"] for f in registry["feeds"]}
+    out = {}
+    for feed, t, data in conn.execute("SELECT feed, t_ms, data FROM feed_sites"):
+        if feed in names:
+            out[feed] = {"id": feed, "operator": names[feed], "t_ms": t, "sites": json.loads(data)}
+    return out

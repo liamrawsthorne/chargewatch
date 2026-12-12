@@ -153,9 +153,12 @@ def cmd_export(cfg, folder):
             with open(os.path.join(folder, "api", f"state-{window}.json"), "w", encoding="utf-8") as fh:
                 json.dump(state, fh, separators=(",", ":"))
         details = chargers_mod.build(conn, cfg)
-        from cw.watchdog import build_watchdog
+        from cw.watchdog import build_watchdog, network_files
         with open(os.path.join(folder, "api", "watchdog.json"), "w", encoding="utf-8") as fh:
             json.dump(build_watchdog(conn), fh, separators=(",", ":"))
+        for feed_id, data in network_files(conn).items():
+            with open(os.path.join(folder, "api", f"network-{feed_id}.json"), "w", encoding="utf-8") as fh:
+                json.dump(data, fh, separators=(",", ":"))
     finally:
         conn.close()
     site = cfg.get("site_url") or ""

@@ -47,6 +47,9 @@ CREATE TABLE IF NOT EXISTS feed_checks (
 );
 CREATE INDEX IF NOT EXISTS feed_checks_feed_t ON feed_checks(feed, t_ms);
 
+-- Each watched network's chargers at its latest good check, for the map.
+CREATE TABLE IF NOT EXISTS feed_sites (feed TEXT PRIMARY KEY, t_ms INTEGER, data TEXT);
+
 -- Watchdog outages: a feed down (not answering), frozen or reset.
 CREATE TABLE IF NOT EXISTS watch_outages (
     id INTEGER PRIMARY KEY, feed TEXT, kind TEXT,
